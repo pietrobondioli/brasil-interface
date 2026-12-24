@@ -67,7 +67,7 @@
     {
       "id": "cfop.R3",
       "text": {
-        "pt-BR": "Um valor é válido quando, depois de R1 e R2, é um dos 619 códigos da tabela, isto é, uma linha com nota de código (\"Classificam-se neste código\"). As 76 linhas de grupo (por exemplo `1.100` e `5.900`, com nota \"Classificam-se neste grupo\") não são códigos (DEC-112)",
+        "pt-BR": "Um valor é válido quando, depois de R1 e R2, é um dos 619 códigos da tabela, com nota de código (\"Classificam-se neste código\"). As 76 linhas de grupo (por exemplo `1.100` e `5.900`, com nota \"Classificam-se neste grupo\") não são códigos (DEC-112)",
         "en": "A value is valid when, after R1 and R2, it is one of the 619 codes of the table, that is a row with a code note (\"Classificam-se neste código\"). The 76 group rows (for example `1.100` and `5.900`, with the note \"Classificam-se neste grupo\") are not codes (DEC-112)"
       },
       "provenance": "official",
@@ -82,7 +82,7 @@
     {
       "id": "cfop.R4",
       "text": {
-        "pt-BR": "`get` devolve o registro do código: `code` na forma `X.XXX`, `description` (a redação em vigor), `direction` (`inbound` ou `outbound`, pelo primeiro dígito: 1, 2 e 3 entram; 5, 6 e 7 saem) e `destination` (`state`, `otherStates` ou `abroad`, pelo primeiro dígito: 1 e 5 para o Estado; 2 e 6 para outros Estados; 3 e 7 para o exterior). Devolve `none` quando R3 não vale (C-NULL-1)",
+        "pt-BR": "`get` devolve o registro do código: a forma `X.XXX`, a descrição em vigor e o grupo, que é entrada ou saída e o destino: Estado, outros Estados ou exterior. Devolve `none` quando R3 não vale (C-NULL-1)",
         "en": "`get` returns the code's record: `code` in the `X.XXX` form, `description` (the wording in force), `direction` (`inbound` or `outbound`, from the first digit: 1, 2 and 3 come in; 5, 6 and 7 go out) and `destination` (`state`, `otherStates` or `abroad`, from the first digit: 1 and 5 within the State; 2 and 6 other States; 3 and 7 abroad). It returns `none` when R3 does not hold (C-NULL-1)"
       },
       "provenance": "official",

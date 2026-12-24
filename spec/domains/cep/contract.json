@@ -99,7 +99,7 @@
     {
       "id": "cep.R5",
       "text": {
-        "pt-BR": "`isValid` devolve `true` se e só se o valor cumpre R1-R3. Nunca lança erro por causa do valor. Checagem de faixa por UF só entra depois que `data.cepRanges` for lido",
+        "pt-BR": "`isValid` devolve `true` se e só se o valor cumpre R1-R3. Nunca lança erro por causa do valor. Não checa as faixas por UF: quem faz isso é `cep.getState` (R19)",
         "en": "`isValid` returns `true` if and only if the value meets R1-R3. It never raises an error because of the value. A check against UF ranges only comes in after `data.cepRanges` is read"
       },
       "provenance": "convention",
@@ -132,7 +132,7 @@
     {
       "id": "cep.R8",
       "text": {
-        "pt-BR": "`generate` escolhe o número dentro de uma faixa de UF conhecida. Hoje isso não é garantido, porque `data.cepRanges` não foi lido. Até lá, a única garantia é R7",
+        "pt-BR": "`generate` escolhe o número dentro de uma faixa de UF conhecida. Isso não é garantido: `generate` não sorteia a partir de `data.cepRanges` (DEC-153). A única garantia é R7",
         "en": "`generate` picks a number inside a range of a known UF. This is not guaranteed today, because `data.cepRanges` was not read. Until then, the only guarantee is R7"
       },
       "provenance": "consensus",
@@ -147,7 +147,7 @@
     {
       "id": "cep.R9",
       "text": {
-        "pt-BR": "`getAddressInfo` normaliza o valor (R1-R3) antes de qualquer chamada de rede. Valor inválido devolve `invalid_input` sem rede",
+        "pt-BR": "`getAddressInfo` conta primeiro o valor cru: mais de 256 code points, antes do `trim`, devolve `invalid_input` sem rede (C-NORM-8). Depois normaliza o valor (R1-R3). Valor inválido devolve `invalid_input` sem rede",
         "en": "`getAddressInfo` normalises the value (R1-R3) before any network call. An invalid value returns `invalid_input` with no network call"
       },
       "provenance": "convention",
@@ -181,7 +181,7 @@
     {
       "id": "cep.R12",
       "text": {
-        "pt-BR": "Erros de rede usam C-ERR-2: `network`, `timeout`, `rate_limited` (429, com `retryAfter` quando vier), `upstream` (5xx ou corpo fora do esquema) e `not_found` (404 do provedor, quando a função não devolve `none`). `auth` não se aplica, porque nenhum dos dois provedores pede chave. Repetição: no máximo 2 tentativas, só em `network`, `timeout`, 502, 503 e 504, com recuo",
+        "pt-BR": "Erros de rede usam C-ERR-2: `network`, `timeout`, `rate_limited` (429, com `retryAfter` quando vier), `upstream` (5xx; um 400 de qualquer dos provedores, porque o valor já foi conferido antes da chamada (R9); qualquer outro status sem tipo próprio; ou corpo fora do esquema) e `not_found` (404 do provedor, quando a função não devolve `none`). `auth` não se aplica, porque nenhum dos dois provedores pede chave. Repetição: no máximo 2 tentativas, só em `network`, `timeout`, 502, 503 e 504, com recuo",
         "en": "Network errors use C-ERR-2: `network`, `timeout`, `rate_limited` (429, with `retryAfter` when given), `upstream` (5xx or a body outside the schema) and `not_found` (404 from the provider, when the function does not give `none`). `auth` does not apply, because neither provider asks for a key. Retries: at most 2, only on `network`, `timeout`, 502, 503 and 504, with backoff"
       },
       "provenance": "convention",

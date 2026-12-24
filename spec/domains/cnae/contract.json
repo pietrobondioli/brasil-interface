@@ -40,7 +40,7 @@
     {
       "id": "cnae.R1",
       "text": {
-        "pt-BR": "Um código de subclasse tem sete dígitos ASCII. Todos os 1.332 registros têm id de sete dígitos, e nenhum id se repete",
+        "pt-BR": "Um código de subclasse tem sete dígitos. Todos os 1.332 registros têm id de sete dígitos, e nenhum id se repete",
         "en": "A subclass code has seven ASCII digits. All 1,332 records have a seven-digit id, and no id repeats"
       },
       "provenance": "official",

@@ -58,7 +58,7 @@
     {
       "id": "passport.R1",
       "text": {
-        "pt-BR": "Depois da normalização, o número tem 8 caracteres, com seis dígitos nas posições 3 a 8",
+        "pt-BR": "Depois da normalização, o número tem 8 caracteres, com seis dígitos nas posições 3 a 8. Outros tamanhos e outras posições de dígito são inválidos",
         "en": "After normalisation the number has 8 characters, with six digits in places 3 to 8"
       },
       "provenance": "official",
@@ -73,7 +73,7 @@
     {
       "id": "passport.R2",
       "text": {
-        "pt-BR": "Só se R1 vale: as letras nas posições 1 e 2 são A a Z em ASCII. Qualquer outro caractere nessas posições (símbolo, quebra de linha, dígito, letra acentuada) dá R2",
+        "pt-BR": "Só se R1 vale: as letras nas posições 1 e 2 são ASCII `A` a `Z`. Qualquer outro caractere nessas posições (símbolo, quebra de linha, dígito, letra acentuada) dá R2",
         "en": "Only if R1 holds: the letters in places 1 and 2 are ASCII A to Z. Any other character in those places (a symbol, a newline, a digit, an accented letter) gives R2"
       },
       "provenance": "consensus",
@@ -88,7 +88,7 @@
     {
       "id": "passport.R3",
       "text": {
-        "pt-BR": "O número não tem dígito verificador, então não se faz nenhuma conta com os dígitos",
+        "pt-BR": "O número não tem dígito verificador. Por isso nenhuma conta de dígito é feita sobre ele",
         "en": "The number has no check digit, so no digit arithmetic is done on it"
       },
       "provenance": "consensus",
@@ -103,7 +103,7 @@
     {
       "id": "passport.R4",
       "text": {
-        "pt-BR": "O checksum da MRZ da OACI não é verificado. Ele precisa da MRZ inteira, que a biblioteca não recebe (DEC-60)",
+        "pt-BR": "O checksum do MRZ (padrão ICAO) não é conferido. Ele precisa do MRZ completo, que esta biblioteca não recebe (DEC-60)",
         "en": "The ICAO MRZ checksum is not checked. It needs the full MRZ, which this library does not receive (DEC-60)"
       },
       "provenance": "convention",
@@ -130,7 +130,7 @@
     {
       "id": "passport.R7",
       "text": {
-        "pt-BR": "`generate` sorteia duas letras de A a Z e seis dígitos. O valor gerado sempre passa em `isValid`",
+        "pt-BR": "`generate` sorteia duas letras de `A` a `Z` e seis dígitos. O valor gerado sempre passa em `isValid`",
         "en": "`generate` draws two letters from A to Z and six digits. The generated value always passes `isValid`"
       },
       "provenance": "convention",

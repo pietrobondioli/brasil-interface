@@ -20,7 +20,7 @@
     {
       "id": "email.R1",
       "text": {
-        "pt-BR": "O valor é aparado (C-NORM-2) depois do teto de R2 e antes de qualquer outra checagem. A limpeza de campo de entrada do WHATWG também tira espaços ASCII, mas isso não faz parte da validade",
+        "pt-BR": "O valor é aparado (C-NORM-2) depois do teto de R2 e antes de qualquer outra checagem. A limpeza de campo de entrada do WHATWG também tira espaços ASCII do início e do fim, mas isso não faz parte da definição de validade",
         "en": "After the R2 cap, the value is trimmed (C-NORM-2) before any other check. WHATWG input-field cleaning also strips ASCII spaces, but that is not part of validity"
       },
       "provenance": "convention",
@@ -38,7 +38,7 @@
     {
       "id": "email.R3",
       "text": {
-        "pt-BR": "O valor é válido quando casa com a produção `email` do WHATWG: um `@`, uma parte local de um ou mais caracteres de `atext` ou `.`, e um domínio de um ou mais rótulos unidos por `.`. Expressão regular como na fonte: ^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$",
+        "pt-BR": "O valor é válido quando casa com a produção `email` do WHATWG: um `@`, uma parte local de um ou mais caracteres de `atext` ou `.`, e um domínio de um ou mais rótulos unidos por `.`. Expressão regular como na fonte: `^[a-zA-Z0-9.!#$%&'*+/=?^_`{\\|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$`",
         "en": "The value is valid when it matches the WHATWG `email` production: one `@`, a local part of one or more characters from `atext` or `.`, and a domain of one or more labels joined by `.`. Regular expression as in the source: ^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$"
       },
       "provenance": "consensus",
@@ -83,7 +83,7 @@
     {
       "id": "email.R6",
       "text": {
-        "pt-BR": "Pontos são permitidos em qualquer lugar da parte local: no início, no fim ou repetidos (`.a@example.com`, `a..b@example.com`). Segue a gramática do WHATWG `1*( atext / \".\" )`. A RFC 5322 proíbe",
+        "pt-BR": "Pontos são permitidos em qualquer lugar da parte local: no início, no fim ou repetidos (`.a@example.com`, `a..b@example.com`). Segue a gramática do WHATWG `1*( atext / \".\" )`. A RFC 5322 proíbe (Ponto em aberto 2)",
         "en": "Dots are allowed anywhere in the local part: first, last or repeated (`.a@example.com`, `a..b@example.com`). This follows the WHATWG grammar `1*( atext / \".\" )`. RFC 5322 forbids it"
       },
       "provenance": "consensus",
@@ -113,7 +113,7 @@
     {
       "id": "email.R8",
       "text": {
-        "pt-BR": "Só caracteres ASCII são aceitos. Letras não ASCII na parte local ou no domínio tornam o valor inválido. Rótulos punycode (`xn--...`) passam, por serem ASCII. A prosa do WHATWG diz que o conjunto de caracteres é Unicode, mas a expressão regular é só ASCII. Seguimos a expressão",
+        "pt-BR": "Só caracteres ASCII são aceitos. Letras não ASCII na parte local ou no domínio tornam o valor inválido. Rótulos punycode (`xn--...`) passam, por serem ASCII. A prosa do WHATWG diz que o conjunto de caracteres é Unicode, mas a expressão regular é só ASCII. Seguimos a expressão (Ponto em aberto 3)",
         "en": "Only ASCII characters are accepted. Non-ASCII letters in the local part or the domain make the value invalid. Punycode labels (`xn--...`) pass, as ASCII. The WHATWG prose says the character set is Unicode, but the regular expression is ASCII only. We follow the expression"
       },
       "provenance": "consensus",

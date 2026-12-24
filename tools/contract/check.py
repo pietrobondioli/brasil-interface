@@ -38,6 +38,25 @@ def run_case(case: dict[str, Any]) -> str | None:
     return None if got == exp["returns"] else f"expected {exp['returns']!r}, got {got!r}"
 
 
+RULE_ROW = re.compile(r"^\| `([A-Za-z0-9]+\.R[0-9]+)` \| (.*?) \| ")
+
+
+def rule_text_problems() -> list[str]:
+    """Each contract rule's pt-BR text is copied from its rules.pt-br.md (normative); list every rule that differs.
+
+    A rule row with no contract rule yet is not a text drift; the traceability check covers it."""
+    problems = []
+    for md in sorted((interp.ROOT / "spec/domains").glob("*/rules.pt-br.md")):
+        rows = {m.group(1): m.group(2) for m in map(RULE_ROW.match, md.read_text(encoding="utf-8").splitlines()) if m}
+        rules = {r["id"]: r.get("text", {}).get("pt-BR") for r in interp.load(md.parent.name).get("rules", [])}
+        for rid in sorted(rules):
+            if rid not in rows:
+                problems.append(f"{rid}: in contract.json, not in rules.pt-br.md")
+            elif rules[rid] != rows[rid]:
+                problems.append(f"{rid}: pt-BR text in contract.json differs from rules.pt-br.md")
+    return problems
+
+
 def main(domains: list[str]) -> None:
     """Run the cases of each domain, print every gap and failure, and exit 1 when a case fails."""
     bad = gaps = ok = 0
@@ -54,6 +73,9 @@ def main(domains: list[str]) -> None:
                 sys.stdout.write(f"FAIL {case['id']} {case['args']!r}: {err}\n")
             else:
                 ok += 1
+    for problem in rule_text_problems():
+        bad += 1
+        sys.stdout.write(f"FAIL rule text: {problem}\n")
     sys.stdout.write(f"{ok} pass, {bad} fail, {gaps} not answerable from the contract\n")
     sys.exit(1 if bad else 0)
 

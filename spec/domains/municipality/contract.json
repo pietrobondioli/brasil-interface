@@ -43,7 +43,7 @@
     {
       "id": "municipality.R1",
       "text": {
-        "pt-BR": "O código do IBGE tem 7 dígitos ASCII. Os 5.571 códigos da DTB 2025 têm 7 dígitos, e os dois primeiros são o código da UF.",
+        "pt-BR": "O código do IBGE tem 7 dígitos ASCII. Os 5.571 códigos da DTB 2025 têm 7 dígitos, e os dois primeiros são o código da UF",
         "en": "The IBGE code has 7 ASCII digits. The 5,571 DTB 2025 codes have 7 digits, and the first two are the UF code."
       },
       "provenance": "official",
@@ -63,7 +63,7 @@
     {
       "id": "municipality.R2",
       "text": {
-        "pt-BR": "getCodeByName exige a UF. UF que não atende C-NORM-9, ou que não é uma das 27 siglas, dá invalid_argument. DEC-45.",
+        "pt-BR": "`getCodeByName` exige a UF. UF que não atende C-NORM-9, ou que não é uma das 27 siglas, dá `invalid_argument`. DEC-45",
         "en": "getCodeByName requires the UF. A UF that fails C-NORM-9, or is not one of the 27 siglas, gives invalid_argument. DEC-45."
       },
       "provenance": "convention",
@@ -78,7 +78,7 @@
     {
       "id": "municipality.R3",
       "text": {
-        "pt-BR": "Antes de comparar, o nome passa por: (1) trim (C-NORM-2); (2) cada sequência de espaço de C-NORM-2 dentro do nome vira um U+0020; (3) letras acentuadas da tabela de C-NORM-10 viram a letra sem acento, e ASCII A-Z vira minúscula, junto com as letras da tabela. Mesmo passo para a entrada e para os dados. Sem NFD.",
+        "pt-BR": "Antes de comparar, o nome passa por três passos, nesta ordem: (1) `trim` (C-NORM-2); (2) cada sequência de caracteres de espaço de C-NORM-2 dentro do nome vira um espaço U+0020; (3) cada letra com acento da tabela de C-NORM-10 vira a letra sem acento, e cada letra ASCII A-Z vira minúscula, junto com as letras da tabela. Os dois lados (entrada e dados) passam pelo mesmo passo. Sem NFD: letra decomposta não dobra. Letra fora do ASCII e da tabela não muda de caixa",
         "en": "Before comparing, the name goes through: (1) trim (C-NORM-2); (2) each run of C-NORM-2 space characters inside the name becomes one U+0020; (3) accented letters of the C-NORM-10 table become the unaccented letter, and ASCII A-Z become lower case, together with the table letters. Same steps for input and data. No NFD."
       },
       "provenance": "convention",
@@ -93,7 +93,7 @@
     {
       "id": "municipality.R4",
       "text": {
-        "pt-BR": "Dentro de uma UF, o nome normalizado (R3) casa com no máximo um município. Conferido na DTB 2025: nenhuma colisão.",
+        "pt-BR": "Dentro de uma UF, o nome normalizado (R3) casa com no máximo um município. Conferido na DTB 2025: 5.571 linhas, nenhum par colide na mesma UF, mesmo sem acento e sem caixa",
         "en": "Inside one UF, the normalised name (R3) matches at most one municipality. Checked on the DTB 2025: no collision."
       },
       "provenance": "convention",
@@ -108,7 +108,7 @@
     {
       "id": "municipality.R5",
       "text": {
-        "pt-BR": "Chave bem formada sem casamento dá none (C-NULL-1). Também dão none: nome vazio depois do trim, nome que não é texto, nome com mais de 256 pontos de código no texto cru (C-NORM-8) e nome com caracteres que não existem em município. O nome nunca gera erro.",
+        "pt-BR": "Chave bem formada sem casamento dá `none` (C-NULL-1). Também dão `none`: nome que fica vazio depois do `trim`, nome que não é texto, nome com mais de 256 pontos de código no texto antes do `trim` (C-NORM-8) e nome com caracteres que não aparecem em nenhum município (dígitos, pontuação). O nome nunca gera erro, como o código em R7",
         "en": "A well-formed key with no match gives none (C-NULL-1). Also none: an empty name after trim, a name that is not text, a name with more than 256 code points in the raw text (C-NORM-8), and a name with characters that appear in no municipality. The name never raises an error."
       },
       "provenance": "convention",
@@ -123,7 +123,7 @@
     {
       "id": "municipality.R6",
       "text": {
-        "pt-BR": "O resultado de getCodeByName é o código de 7 dígitos como texto, ou none. DEC-45.",
+        "pt-BR": "O resultado de `getCodeByName` é o código de 7 dígitos como texto, ou `none`. DEC-45",
         "en": "The result of getCodeByName is the 7-digit code as text, or none. DEC-45."
       },
       "provenance": "convention",
@@ -138,7 +138,7 @@
     {
       "id": "municipality.R7",
       "text": {
-        "pt-BR": "getByCode: trim (C-NORM-2) na chave. Se o resultado não são exatamente 7 dígitos ASCII (C-NORM-4), a chave é malformada e o resultado é none. Separadores não são removidos. Nunca dá erro (C-NULL-1).",
+        "pt-BR": "`getByCode`: o `trim` (C-NORM-2) é aplicado à chave. Se o resultado não são exatamente 7 dígitos ASCII (C-NORM-4), a chave é malformada e o resultado é `none`. Separadores não são removidos: `3550.308` é `none`. Código de 7 dígitos que não está na tabela também dá `none`. Nunca dá erro (C-NULL-1)",
         "en": "getByCode: trim (C-NORM-2) on the key. If the result is not exactly 7 ASCII digits (C-NORM-4), the key is malformed and the result is none. Separators are not removed. It never raises an error (C-NULL-1)."
       },
       "provenance": "convention",
@@ -153,7 +153,7 @@
     {
       "id": "municipality.R8",
       "text": {
-        "pt-BR": "A tabela data.municipalities tem uma linha por município da planilha DTB 2025 (5.571 linhas): code, name e uf, como publicados. Ordem: código ascendente. dataVersion 2025-12-31.",
+        "pt-BR": "A tabela `data.municipalities` tem uma linha por município da planilha DTB 2025 (5.571 linhas), com `code` (código como publicado), `name` (nome como publicado, sem edição) e `uf` (sigla, R9). Ordem: código ascendente (C-NULL-2). `dataVersion` 2025-12-31 (data-base da planilha)",
         "en": "The table data.municipalities has one row per municipality of the DTB 2025 sheet (5,571 rows): code, name and uf, as published. Order: code ascending. dataVersion 2025-12-31."
       },
       "provenance": "official",
@@ -168,7 +168,7 @@
     {
       "id": "municipality.R9",
       "text": {
-        "pt-BR": "A coluna uf é a sigla da UF cujo id em /estados é igual aos dois primeiros dígitos do código. Os nomes de UF da planilha conferem com /estados nas 27 UFs.",
+        "pt-BR": "A coluna `uf` é a sigla da UF cujo `id` em `/estados` é igual aos dois primeiros dígitos do código do município (ex.: `id` 35 é SP). Os nomes de UF da planilha conferem com os nomes de `/estados` nas 27 UFs",
         "en": "The uf column is the sigla of the UF whose id in /estados equals the first two digits of the code. The UF names in the sheet match /estados for all 27 UFs."
       },
       "provenance": "official",

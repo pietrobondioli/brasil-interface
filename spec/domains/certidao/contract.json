@@ -47,7 +47,7 @@
     {
       "id": "certidao.R2",
       "text": {
-        "pt-BR": "A forma com máscara tem `.` após o 6º dígito, `.` após o 7º e `-` antes dos dois últimos. Esses são os únicos separadores aceitos, e só nessas posições. Qualquer outro separador, ou um separador em outro lugar, torna o valor inválido (DEC-292)",
+        "pt-BR": "A forma com máscara tem `.` após o 6º dígito, `.` após o 7º e `-` antes dos dois últimos. Esses são os únicos separadores aceitos, e só nessas posições. Qualquer outro separador, ou um separador em outro lugar, torna o valor inválido",
         "en": "The masked form has `.` after the 6th digit, `.` after the 7th, and `-` before the last two digits. Those separators are the only ones accepted, and only in those places. Any other separator, or a separator elsewhere, makes the value invalid (DEC-292)"
       },
       "provenance": "official",

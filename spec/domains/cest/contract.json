@@ -67,7 +67,7 @@
     {
       "id": "cest.R2",
       "text": {
-        "pt-BR": "Posições 1 e 2: segmento do bem. Posições 3 a 5: item dentro do segmento. Posições 6 e 7: especificação do item",
+        "pt-BR": "Posições 1 e 2: segmento do bem. Posições 3 a 5: item do segmento. Posições 6 e 7: especificação do item",
         "en": "Positions 1 and 2: segment of the good. Positions 3 to 5: item within the segment. Positions 6 and 7: specification of the item"
       },
       "provenance": "official",
@@ -136,7 +136,7 @@
     {
       "id": "cest.R7",
       "text": {
-        "pt-BR": "`format` devolve `SS.III.SS` a partir de um valor que satisfaz R1 e R3. Não confere a lista de segmentos nem os itens em vigor (C-SIG-2)",
+        "pt-BR": "`format` devolve `SS.III.SS` a partir de um valor que satisfaz R1 e R3. Não confere R4 e R5 (C-SIG-2)",
         "en": "`format` returns `SS.III.SS` from a value that satisfies R1 and R3. It does not check the list of segments or the items in force (C-SIG-2)"
       },
       "provenance": "official",
@@ -151,7 +151,7 @@
     {
       "id": "cest.R8",
       "text": {
-        "pt-BR": "`parse` devolve a forma canônica (7 dígitos) de um valor que satisfaz R1 e R3. Não confere a lista de segmentos nem os itens em vigor (C-SIG-2)",
+        "pt-BR": "`parse` devolve a forma canônica (7 dígitos) de um valor que satisfaz R1 e R3. Não confere R4 e R5 (C-SIG-2)",
         "en": "`parse` returns the canonical form (7 digits) of a value that satisfies R1 and R3. It does not check the list of segments or the items in force (C-SIG-2)"
       },
       "provenance": "convention",
