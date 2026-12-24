@@ -23,7 +23,7 @@ const LIMITS: &[(&str, &str, &str)] = &[
     (
         "cnpj",
         "cnpj.R13",
-        "6 and A, or any two values a multiple of 11 apart, can swap unnoticed",
+        "in positions 1-12, 6 and A, or values a multiple of 11 apart, can swap unnoticed",
     ),
     (
         "cpf",
@@ -134,7 +134,10 @@ pub fn run(matches: &ArgMatches, json: bool) -> ExitCode {
                 return output::line(&text).unwrap_or(ExitCode::FAILURE);
             }
             let (kind, function, message) = failure.parts();
-            eprintln!("{function}: {kind}: {message}");
+            eprintln!(
+                "{}",
+                output::escape(&format!("{function}: {kind}: {message}"))
+            );
             ExitCode::FAILURE
         }
     }
@@ -149,7 +152,18 @@ pub fn run(matches: &ArgMatches, json: bool) -> ExitCode {
 pub fn call(domain: &str, args: &[Value], options: &Map<String, Value>) -> Result<Value, Failure> {
     let id = format!("{domain}.{OP}");
     let Some(entry) = DOMAINS.iter().find(|(name, _)| *name == domain) else {
-        return Err(Failure::request(id, "this domain has no check digit"));
+        // A domain of the spec without a check digit, or a name that is no domain at all.
+        let spec_domain = generated::COMMANDS
+            .iter()
+            .copied()
+            .flatten()
+            .any(|c| c.domain == domain);
+        let message = if spec_domain {
+            "this domain has no check digit".to_owned()
+        } else {
+            format!("no function {id} for this tool")
+        };
+        return Err(Failure::request(id, message));
     };
     if !options.is_empty() {
         return Err(Failure::request(id, "explain takes no options"));
@@ -307,14 +321,16 @@ impl Report {
     }
 
     fn to_text(&self) -> String {
-        let mut out = format!("{} {}\n", self.domain, self.value);
+        let mut out = format!("{} {}\n", self.domain, output::escape(&self.value));
         if let Some((name, rule, text)) = self.mode() {
             line(&mut out, rule, &format!("{name} mode: {text}"));
         }
         for check in &self.checks {
             self.write_check(&mut out, check);
         }
-        if self.checks.is_empty() {
+        // Only a valid value can be said to have no check digit. A value that fails without one, such
+        // as a CNS whose first digit is wrong (cns.R3), says what failed in its rule line.
+        if self.checks.is_empty() && self.valid {
             out.push_str("\nThis value has no check digit.\n");
         }
         if !self.rules.is_empty() {
@@ -454,14 +470,14 @@ fn position(position: Option<usize>) -> String {
 /// A line of text after its rule id.
 fn line(out: &mut String, rule: &str, text: &str) {
     // Writing to a String cannot fail.
-    let _ = writeln!(out, "  {rule:<16} {text}");
+    let _ = writeln!(out, "  {rule:<16} {}", output::escape(text));
 }
 
 /// A table row: its name, then one cell per input.
 fn row<T>(out: &mut String, name: &str, items: &[T], cell: impl Fn(&T) -> String) {
     let _ = write!(out, "    {name:<10}");
     for item in items {
-        let _ = write!(out, "{:>4} ", cell(item));
+        let _ = write!(out, "{:>4} ", output::escape(&cell(item)));
     }
     out.truncate(out.trim_end().len());
     out.push('\n');
