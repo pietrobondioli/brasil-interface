@@ -134,8 +134,10 @@ fn run_tool(
     let args = arguments.get("args").and_then(Value::as_array);
     let args = args.ok_or_else(|| Failure::request(id, "args must be an array"))?;
     let empty = Map::new();
+    // A null options value is not given (DEC-334), as a null option value is.
     let options = arguments
         .get("options")
+        .filter(|value| !value.is_null())
         .map_or(Some(&empty), Value::as_object);
     let options = options.ok_or_else(|| Failure::request(id, "options must be an object"))?;
     if options.contains_key(BASE_URL) {

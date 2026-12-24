@@ -304,6 +304,36 @@ fn the_mcp_tool_inspect_explains() -> TestResult {
     Ok(())
 }
 
+/// A CNS whose first digit is wrong has check digits, so the text does not say it has none. Its
+/// rule line says what failed.
+#[test]
+fn a_value_that_fails_without_a_check_digit_says_what_failed() -> TestResult {
+    let (code, stdout, _) = text(&["cns", "312345678901234"])?;
+    assert_eq!(code, Some(1));
+    assert!(!stdout.contains("no check digit"), "{stdout}");
+    assert!(stdout.contains("cns.R3"), "{stdout}");
+    assert!(stdout.contains("FAILS"), "{stdout}");
+    assert!(stdout.ends_with("\nnot valid\n"), "{stdout}");
+    Ok(())
+}
+
+/// `null` as options is not given (DEC-334), and a domain that is no spec domain names no function.
+#[test]
+fn a_null_options_is_not_given_and_an_unknown_domain_has_no_explain() -> TestResult {
+    let (is_error, value) = inspect(&json!({
+        "domain": "cpf", "op": "explain", "args": ["17286809725"], "options": null
+    }))?;
+    assert_eq!(is_error, json!(false));
+    assert_eq!(value["valid"], true);
+    let (is_error, error) = inspect(&json!({ "domain": "nope", "op": "explain", "args": ["x"] }))?;
+    assert_eq!(is_error, json!(true));
+    assert_eq!(
+        error["error"]["message"],
+        "no function nope.explain for this tool"
+    );
+    Ok(())
+}
+
 #[test]
 fn the_mcp_schemas_list_the_domains() -> TestResult {
     let tools = mcp("tools/list", &json!({ "_meta": meta() }))?;
