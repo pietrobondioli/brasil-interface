@@ -232,7 +232,7 @@ fn a_domain_without_a_check_digit_exits_2_with_the_list() -> TestResult {
     let (code, _, stderr) = text(&["ie", "110042490114"])?;
     assert_eq!(code, Some(2));
     assert!(stderr.contains("<uf>"), "{stderr}");
-    let (code, _, stderr) = text(&["cpf", "52998224725", "SP"])?;
+    let (code, _, stderr) = text(&["cpf", "17286809725", "SP"])?;
     assert_eq!(code, Some(2));
     assert!(stderr.contains("cpf takes no state"), "{stderr}");
     Ok(())

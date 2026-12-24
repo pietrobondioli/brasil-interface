@@ -399,7 +399,7 @@
       "fn": "cfop.format",
       "args": ["5x02"],
       "expect": {"error": {"kind": "invalid_input", "rule": "cfop.R1"}},
-      "rules": ["cfop.R2"],
+      "rules": ["cfop.R1", "cfop.R2"],
       "source": {"kind": "convention", "rule": "C-NORM-4"}
     },
     {

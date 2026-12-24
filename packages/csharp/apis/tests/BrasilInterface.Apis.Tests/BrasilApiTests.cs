@@ -5,16 +5,16 @@ namespace BrasilInterface.Apis.Tests;
 /// <summary>The brasilApi functions on a scripted transport: the URLs, the replies and the errors of each rule (brasilApi.R1 to R20).</summary>
 public class BrasilApiTests
 {
-    private const string CnpjJson = """{"cnpj":"00000000000191","razao_social":"BANCO DO BRASIL SA","nome_fantasia":"","descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":null,"municipio":"BRASILIA","uf":"DF","cep":"70073901"}""";
+    private const string CnpjJson = """{"cnpj":"00344163000191","razao_social":"EMPRESA EXEMPLO SA","nome_fantasia":"","descricao_situacao_cadastral":"ATIVA","data_inicio_atividade":null,"municipio":"BRASILIA","uf":"DF","cep":"70000000"}""";
     private const string CptecJson = """{"cidade":"SAO PAULO","estado":"SP","atualizado_em":"2026-12-22","clima":[{"data":"2026-12-22","condicao":"pn","condicao_desc":"Sol","min":18,"max":30,"indice_uv":10},{"data":"2026-12-23","condicao":"c","condicao_desc":"Chuva","min":null,"max":null,"indice_uv":1}]}""";
 
     [Fact]
     public async Task CnpjReadsTheRecordAndStripsTheSeparators()
     {
         using var script = new Script(Script.Reply(200, CnpjJson));
-        CnpjInfo info = await BrasilApi.CnpjAsync("00.000.000/0001-91", null, script.Http);
-        Assert.Equal("https://brasilapi.com.br/api/cnpj/v1/00000000000191", script.Uris[0]);
-        Assert.Equal(new CnpjInfo("00000000000191", "BANCO DO BRASIL SA", "", "ATIVA", null, "BRASILIA", "DF", "70073901"), info);
+        CnpjInfo info = await BrasilApi.CnpjAsync("00.344.163/0001-91", null, script.Http);
+        Assert.Equal("https://brasilapi.com.br/api/cnpj/v1/00344163000191", script.Uris[0]);
+        Assert.Equal(new CnpjInfo("00344163000191", "EMPRESA EXEMPLO SA", "", "ATIVA", null, "BRASILIA", "DF", "70000000"), info);
     }
 
     [Fact]
@@ -303,12 +303,12 @@ public class BrasilApiTests
         error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.NcmAsync("84713012", null, ncm.Http));
         Assert.Equal(ApiErrorKind.Upstream, error.Kind);
 
-        using var cnpj = new Script(Script.Reply(200, CnpjJson.Replace("\"70073901\"", "\"1234567\"", StringComparison.Ordinal)));
-        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.CnpjAsync("00000000000191", null, cnpj.Http));
+        using var cnpj = new Script(Script.Reply(200, CnpjJson.Replace("\"70000000\"", "\"1234567\"", StringComparison.Ordinal)));
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.CnpjAsync("00344163000191", null, cnpj.Http));
         Assert.Equal(ApiErrorKind.Upstream, error.Kind);
 
-        using var letter = new Script(Script.Reply(200, CnpjJson.Replace("\"70073901\"", "\"7007390x\"", StringComparison.Ordinal)));
-        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.CnpjAsync("00000000000191", null, letter.Http));
+        using var letter = new Script(Script.Reply(200, CnpjJson.Replace("\"70000000\"", "\"7007390x\"", StringComparison.Ordinal)));
+        error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.CnpjAsync("00344163000191", null, letter.Http));
         Assert.Equal(ApiErrorKind.Upstream, error.Kind);
     }
 

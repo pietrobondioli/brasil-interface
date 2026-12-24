@@ -691,6 +691,7 @@
         }
       },
       "rules": [
+        "bcbPtax.R1",
         "bcbPtax.R8"
       ],
       "source": {

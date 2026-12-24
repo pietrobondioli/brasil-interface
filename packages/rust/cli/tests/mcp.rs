@@ -243,7 +243,7 @@ fn latest_protocol_exposes_output_schemas_and_structured_content() -> TestResult
 
     let result = session.call(
         "validate",
-        &json!({ "domain": "cpf", "op": "isValid", "args": ["529.982.247-25"] }),
+        &json!({ "domain": "cpf", "op": "isValid", "args": ["172.868.097-25"] }),
     )?;
     assert_eq!(result.get("isError"), Some(&json!(false)), "{result}");
     assert_eq!(
@@ -261,7 +261,7 @@ fn calls_reach_the_library() -> TestResult {
     for (tool, arguments, want) in [
         (
             "validate",
-            json!({ "domain": "cpf", "op": "isValid", "args": ["529.982.247-25"] }),
+            json!({ "domain": "cpf", "op": "isValid", "args": ["172.868.097-25"] }),
             json!(true),
         ),
         (

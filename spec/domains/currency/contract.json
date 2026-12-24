@@ -1631,6 +1631,7 @@
         }
       },
       "rules": [
+        "currency.R1",
         "currency.R2"
       ],
       "source": {
@@ -1653,6 +1654,7 @@
         }
       },
       "rules": [
+        "currency.R1",
         "currency.R2"
       ],
       "source": {
@@ -1719,6 +1721,7 @@
         }
       },
       "rules": [
+        "currency.R1",
         "currency.R2"
       ],
       "source": {
@@ -1741,6 +1744,7 @@
         }
       },
       "rules": [
+        "currency.R1",
         "currency.R2"
       ],
       "source": {
@@ -1763,6 +1767,7 @@
         }
       },
       "rules": [
+        "currency.R1",
         "currency.R14"
       ],
       "source": {
@@ -1787,6 +1792,7 @@
         }
       },
       "rules": [
+        "currency.R1",
         "currency.R19"
       ],
       "source": {
@@ -1809,6 +1815,7 @@
         }
       },
       "rules": [
+        "currency.R1",
         "currency.R19"
       ],
       "source": {
@@ -1981,6 +1988,7 @@
         }
       },
       "rules": [
+        "currency.R1",
         "currency.R2"
       ],
       "source": {
@@ -2003,6 +2011,7 @@
         }
       },
       "rules": [
+        "currency.R1",
         "currency.R2"
       ],
       "source": {
@@ -2061,6 +2070,7 @@
         }
       },
       "rules": [
+        "currency.R1",
         "currency.R19"
       ],
       "source": {

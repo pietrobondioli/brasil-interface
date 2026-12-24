@@ -13,8 +13,8 @@ FORMATTED_LENGTH = 14
 
 def test_is_valid_accepts_separators_and_rejects_wrong_digit() -> None:
     """Separators are removed (R2); a wrong second check digit fails (R4)."""
-    assert cpf.is_valid("529.982.247-25")
-    assert not cpf.is_valid("52998224726")
+    assert cpf.is_valid("172.868.097-25")
+    assert not cpf.is_valid("17286809726")
 
 
 def test_all_same_digits_are_invalid() -> None:
@@ -24,8 +24,8 @@ def test_all_same_digits_are_invalid() -> None:
 
 def test_format_and_obfuscate() -> None:
     """The mask is `ddd.ddd.ddd-dd`; obfuscate hides positions 1-3 and 10-11 (R8)."""
-    assert cpf.format("52998224725") == "529.982.247-25"
-    assert cpf.format("52998224725", obfuscate=True) == "***.982.247-**"
+    assert cpf.format("17286809725") == "172.868.097-25"
+    assert cpf.format("17286809725", obfuscate=True) == "***.868.097-**"
 
 
 def test_generate_is_valid_and_formatted_on_request() -> None:
@@ -38,9 +38,9 @@ def test_generate_is_valid_and_formatted_on_request() -> None:
 
 
 def test_generate_retries_an_all_same_draw(draws: Callable[[str], None]) -> None:
-    """Nine zeros give 00000000000, which R5 rejects; the next draw gives 52998224725."""
-    draws("0" * 9 + "529982247")
-    assert cpf.generate() == "52998224725"
+    """Nine zeros give 00000000000, which R5 rejects; the next draw gives 17286809725."""
+    draws("0" * 9 + "172868097")
+    assert cpf.generate() == "17286809725"
 
 
 def test_get_info_returns_region_states() -> None:
@@ -53,22 +53,22 @@ def test_get_info_returns_region_states() -> None:
 def test_non_bool_option_is_invalid_argument() -> None:
     """A wrong-type option value raises invalid_argument (C-OPT-2), it is not read as true."""
     with pytest.raises(BrasilInterfaceError) as ctx:
-        cpf.format("52998224725", obfuscate=cast("bool", "yes"))
+        cpf.format("17286809725", obfuscate=cast("bool", "yes"))
     assert ctx.value.kind == ErrorKind.INVALID_ARGUMENT
 
 
 def test_get_info_rejects_bad_check_digit() -> None:
     """A wrong check digit is invalid_check_digit, not invalid_input."""
     with pytest.raises(BrasilInterfaceError) as ctx:
-        cpf.get_info("52998224726")
+        cpf.get_info("17286809726")
     assert ctx.value.kind == ErrorKind.INVALID_CHECK_DIGIT
 
 
 def test_get_info_names_the_check_digit_that_is_wrong() -> None:
     """DV1 wrong is cpf.R3; DV2 wrong is cpf.R4 (both come from the same check)."""
     with pytest.raises(BrasilInterfaceError) as first:
-        cpf.get_info("52998224735")
+        cpf.get_info("91642478735")
     assert first.value.rule == "cpf.R3"
     with pytest.raises(BrasilInterfaceError) as second:
-        cpf.get_info("52998224726")
+        cpf.get_info("17286809726")
     assert second.value.rule == "cpf.R4"

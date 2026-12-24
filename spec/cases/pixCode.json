@@ -496,7 +496,8 @@
     }
    },
    "rules": [
-    "pixCode.R21"
+    "pixCode.R21",
+    "pixCode.R22"
    ],
    "source": {
     "kind": "convention",
@@ -577,7 +578,8 @@
     }
    },
    "rules": [
-    "pixCode.R21"
+    "pixCode.R21",
+    "pixCode.R22"
    ],
    "source": {
     "kind": "convention",
@@ -820,7 +822,7 @@
    "id": "pixCode.build.0032",
    "fn": "pixCode.build",
    "args": [
-    "52998224725"
+    "17286809725"
    ],
    "expect": {
     "error": {
@@ -1262,6 +1264,7 @@
     }
    },
    "rules": [
+    "pixCode.R3",
     "pixCode.R30"
    ],
    "source": {
@@ -2800,11 +2803,11 @@
     "returns": false
    },
    "rules": [
-    "pixCode.R21"
+    "pixCode.R22"
    ],
    "source": {
     "kind": "derived",
-    "rule": "pixCode.R21"
+    "rule": "pixCode.R22"
    }
   }
  ]

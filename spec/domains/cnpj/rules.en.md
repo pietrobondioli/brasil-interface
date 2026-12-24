@@ -73,10 +73,10 @@ Worked example (`12.ABC.345/01DE-35`, FAQ Q14):
 - R6: 1·6 + 2·5 + 17·4 + 18·3 + 19·2 + 3·9 + 4·8 + 5·7 + 0·6 + 1·5 + 20·4 + 21·3 + 3·2 = 424. r2 = 424 mod 11 = 6. DV2 = 11 − 6 = 5.
 - Check digits `35` match: valid.
 
-Worked example on the r = 10 branch (`11.222.333/0001-81`, numeric, derived):
+Worked example on the r = 10 branch (`82.694.276/0001-81`, numeric, derived):
 
-- R5: s1 = 102, r1 = 3, DV1 = 8.
-- R6: s2 = 120, r2 = 10, DV2 = 11 − 10 = 1. Check digits `81`: valid.
+- R5: s1 = 223, r1 = 3, DV1 = 8.
+- R6: s2 = 252, r2 = 10, DV2 = 11 − 10 = 1. Check digits `81`: valid.
 
 Worked example on the r = 1 branch (`12.345.678/000A-08`, FAQ Q23/Q24):
 
@@ -93,12 +93,12 @@ Worked example on the r = 1 branch (`12.345.678/000A-08`, FAQ Q23/Q24):
 - `"１２ABC34501DE35"` (fullwidth digit) or Arabic-Indic digits: invalid (C-NORM-4).
 - `"12ABC34501DE3"` (13 characters) or `"12ABC34501DE350"` (15): invalid (R1). No padding, no truncation.
 - `"12ABC34501DEA5"`: a letter in a check digit position, invalid (R1).
-- `"00.000.000/0001-91"`: leading zeros are significant. Valid (R5, R6, derived). Leading zeros matter (C-NORM-1).
+- `"00.344.163/0001-91"`: leading zeros are significant. Valid (R5, R6, derived). Leading zeros matter (C-NORM-1).
 - A numeric value passed as a number to a dynamic-language API: `isValid` false, others `invalid_input` (C-NORM-1).
-- `"11222333000181"`: numeric, valid (R8). `"11222333000182"`: wrong DV2, invalid (R6).
-- `"40000000000106"`: DV1 uses r = 0 (R5, `dr-a1` row): valid.
+- `"82694276000181"`: numeric, valid (R8). `"82694276000182"`: wrong DV2, invalid (R6).
+- `"58421167000106"`: DV1 uses r = 0 (R5, `dr-a1` row): valid.
 - All-same base, for example `"00000000000000"` (DV `00`) and `"11111111111180"` (DV `80`): both pass R5 and R6 arithmetically. No source states a rule for CNPJ. Left open (Open points 4).
-- `"61222333000150"` and `"A1222333000150"`: both valid, same check digits (R13).
+- `"77104757000150"` and `"A1222333000150"`: both valid, same check digits (R13).
 - A value longer than 256 characters: `isValid` false without further work (C-NORM-8).
 - `"12ABC34501DE35"` with `formatted` not set: `generate` and `parse` use canonical form.
 
@@ -109,7 +109,7 @@ Worked example on the r = 1 branch (`12.345.678/000A-08`, FAQ Q23/Q24):
 | `12.ABC.345/01DE-35` | isValid | true | R1-R7 | official | `rfb-faq-cnpj-alfa` Q14 (sums 459, 424). Read from the FAQ text |
 | `12.345.678/000A-08` | isValid | true | R1-R7 (r1 = 1 → 0) | official | `rfb-faq-cnpj-alfa` Q23/Q24 (read from the FAQ text) |
 | `00.000.000/E08G-12` | isValid | true | R5 (r1 = 10 → 1), R6 | secondary | `dr-a1`: real CNPJ, issued 31/07/2026. Not checked against a Tier 1 source |
-| `11.222.333/0001-81` | isValid | true | R8, R5 (r1 = 3), R6 (r2 = 10) | derived | computed from R5, R6 |
+| `82.694.276/0001-81` | isValid | true | R8, R5 (r1 = 3), R6 (r2 = 10) | derived | computed from R5, R6 |
 | `AA.345.678/0003-86` | isValid | true | R1-R7 | derived | computed from R5, R6 (s1 = 366, r1 = 3 → 8; s2 = 412, r2 = 5 → 6). Not labelled official: the FAQ text we read prints `29` (Open points 1) |
 | `12ABC34501DE35` | parse | `12ABC34501DE35` | R10 | convention | C-NORM-6 |
 | `12abc34501de35` | isValid | true | R3 (folds to `12ABC34501DE35`) | convention | DEC-13, C-NORM-5 |
@@ -121,10 +121,10 @@ Worked example on the r = 1 branch (`12.345.678/000A-08`, FAQ Q23/Q24):
 | `12.ABC.345/01DE-36` | isValid | false | R6 | derived | DV2 must be 5 |
 | `12ABC34501DE35` | getInfo | `{ root: "12ABC345", branch: "01DE", checkDigits: "35" }` | R12 | derived | split only; field names: DEC-310 |
 | `12ABC34501DE36` | getInfo | error `invalid_check_digit` | C-SIG-6 | convention | n/a |
-| `61.222.333/0001-50` and `A1.222.333/0001-50` | isValid | true / true | R13 | derived | computed from R5, R6 (both DV1 = 5, DV2 = 0, r2 = 1 → 0) |
-| `40.000.000/0001-06` | isValid | true | R5 (r1 = 0) | derived | computed from R5, R6 with the `dr-a1` row r < 2 → 0 |
+| `77.104.757/0001-50` and `A1.222.333/0001-50` | isValid | true / true | R13 | derived | computed from R5, R6 (both DV1 = 5, DV2 = 0, r2 = 1 → 0) |
+| `58.421.167/0001-06` | isValid | true | R5 (r1 = 0) | derived | computed from R5, R6 with the `dr-a1` row r < 2 → 0 |
 | `12ABC345F1DE35` | isValid | true | R13 | derived | known limit: `0` → `F` at position 9 of `12ABC34501DE35` keeps both DVs. Not a must-fail case |
-| `00.000.000/0001-91` | isValid | true | R5, R6 (leading zeros) | derived | computed from R5, R6 |
+| `00.344.163/0001-91` | isValid | true | R5, R6 (leading zeros) | derived | computed from R5, R6 |
 | generated value | generate | 14 characters, `isValid` true | R11 | model | property (oracle), no fixed vector |
 | `{formatted: true}` | generate | matches `^[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-[0-9]{2}$` and `isValid` true | R11, R9 | model | property |
 

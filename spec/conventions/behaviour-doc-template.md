@@ -61,7 +61,7 @@ Bullet list. Each bullet: input, result, which rule decides it, and whether that
 
 | Input | Function | Result | Rules | Case source kind | Source |
 |---|---|---|---|---|---|
-| `529.982.247-25` | isValid | true | R1-R4 | derived | computed from R2, R3 |
+| `172.868.097-25` | isValid | true | R1-R4 | derived | computed from R2, R3 |
 
 Case source kinds: official, secondary, derived, model, convention (C-PROV-3). Never label a derived vector as official. Never use a vector a source shows to be wrong (for example the CNJ annex examples).
 

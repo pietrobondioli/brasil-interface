@@ -105,6 +105,7 @@
     }
    },
    "rules": [
+    "voterId.R6",
     "voterId.R11"
    ],
    "source": {
@@ -125,6 +126,7 @@
     }
    },
    "rules": [
+    "voterId.R1",
     "voterId.R11"
    ],
    "source": {
@@ -145,6 +147,7 @@
     }
    },
    "rules": [
+    "voterId.R4",
     "voterId.R11"
    ],
    "source": {
@@ -965,7 +968,7 @@
    "id": "voterId.isValid.0041",
    "fn": "voterId.isValid",
    "args": [
-    52998224725
+    17286809725
    ],
    "expect": {
     "returns": false
@@ -1087,7 +1090,7 @@
    "id": "voterId.parse.0002",
    "fn": "voterId.parse",
    "args": [
-    52998224725
+    17286809725
    ],
    "expect": {
     "error": {
