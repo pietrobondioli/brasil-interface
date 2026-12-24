@@ -3,11 +3,17 @@
 // Runs the covered tests (all but skip-coverage) as four PHPUnit processes at once, then merges their
 // path coverage into build/clover.xml, the file bin/check-coverage.php reads. A shard owns whole units:
 // a test class, or a spec family of a conformance class. The units are dealt out by size.
+//
+// With a directory argument (relative to packages/php), every test runs, skip-coverage ones too, and the
+// merged coverage and JUnit times go where Infection reads them: DIR/coverage-xml/index.xml and DIR/junit.xml
+// (infection --coverage=DIR --skip-initial-tests). Infection's initial run is the whole suite in one process;
+// this is the same run in four.
 
 declare(strict_types=1);
 
 use SebastianBergmann\CodeCoverage\CodeCoverage;
 use SebastianBergmann\CodeCoverage\Report\Clover;
+use SebastianBergmann\CodeCoverage\Report\Xml\Facade;
 
 require __DIR__ . '/../vendor/autoload.php';
 
@@ -61,13 +67,38 @@ function load(string $file): CodeCoverage
     return $coverage;
 }
 
+/**
+ * One JUnit report: the test suites of every shard, under one testsuites root.
+ *
+ * @param list<string> $shards
+ * @param non-empty-string $target
+ */
+function junit(array $shards, string $target): void
+{
+    $out = new DOMDocument('1.0', 'UTF-8');
+    $root = $out->appendChild($out->createElement('testsuites'));
+    foreach ($shards as $shard) {
+        $doc = new DOMDocument();
+        if ($shard === '' || $doc->load($shard) === false || $doc->documentElement === null) {
+            fwrite(STDERR, "covered: cannot read {$shard}\n");
+            exit(1);
+        }
+        foreach ($doc->documentElement->childNodes as $node) {
+            $root->appendChild($out->importNode($node, true));
+        }
+    }
+    $out->save($target);
+}
+
 $root = dirname(__DIR__);
+$infection = isset($argv[1]) ? $root . '/' . $argv[1] : null;
 $cov = $root . '/build/cov';
 $phpunit = PHP_BINARY . ' -d auto_prepend_file=' . escapeshellarg($root . '/bin/load-src.php')
     . ' ' . escapeshellarg($root . '/vendor/bin/phpunit');
 $run = 'cd ' . escapeshellarg($root) . ' && XDEBUG_MODE=coverage ' . $phpunit;
+$select = $infection === null ? ' --exclude-group skip-coverage' : '';
 
-exec($run . ' --list-tests --exclude-group skip-coverage 2>&1', $listed, $code);
+exec($run . ' --list-tests' . $select . ' 2>&1', $listed, $code);
 if ($code !== 0) {
     fwrite(STDERR, "covered: cannot list the tests\n");
     exit(1);
@@ -98,7 +129,8 @@ if (!is_dir($cov)) {
 $procs = [];
 foreach ($units as $i => $alternatives) {
     $filter = escapeshellarg('~(?:' . implode('|', $alternatives) . ')~');
-    $command = $run . ' --exclude-group skip-coverage --filter ' . $filter
+    $junit = $infection === null ? '' : ' --log-junit ' . escapeshellarg("{$cov}/{$i}.junit.xml");
+    $command = $run . $select . ' --filter ' . $filter . $junit
         . ' --coverage-php ' . escapeshellarg("{$cov}/{$i}.cov")
         . ' > ' . escapeshellarg("{$cov}/{$i}.log") . ' 2>&1';
     $procs[$i] = proc_open($command, [], $pipes);
@@ -122,6 +154,17 @@ $merged = load("{$cov}/0.cov");
 for ($i = 1; $i < SHARDS; $i++) {
     $merged->merge(load("{$cov}/{$i}.cov"));
 }
+
+if ($infection !== null) {
+    if (!is_dir($infection . '/coverage-xml')) {
+        mkdir($infection . '/coverage-xml', 0777, true);
+    }
+    (new Facade('12.5.50'))->process($merged, $infection . '/coverage-xml');
+    junit(array_map(static fn(int $i): string => "{$cov}/{$i}.junit.xml", range(0, SHARDS - 1)), $infection . '/junit.xml');
+    printf("covered: %d tests in %d shards written to %s\n", count($names), SHARDS, $argv[1]);
+    exit(0);
+}
+
 (new Clover())->process($merged, $root . '/build/clover.xml');
 
 $total = conditionals($root . '/build/clover.xml');

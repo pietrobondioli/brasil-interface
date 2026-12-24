@@ -31,14 +31,19 @@ test: ## Every test with no coverage driver, then the covered group under Xdebug
 # DIFF_BASE=<ref> (a branch run): mutate only the lines changed since that ref, and write no score.
 # SHARD=k/n (k counts from 0; the workflow runs one job per part): mutate only the files of part k of n, see scripts/php_mutation_parts.py.
 # Infection refuses a file list together with --git-diff-lines, so a DIFF_BASE run ignores SHARD (the workflow runs it as one job).
-# Coverage is pcov (lines), loaded in the dev shell. Infection then sets no XDEBUG_MODE of its own, so XDEBUG_MODE=off here
-# leaves Xdebug inactive for the initial run and the mutant runs. A mutant that Infection skips for time is not killed: it
-# stays in the total. A run with no mutant fails, so an empty part cannot pass.
-mutation: install ## Infection over src/ and apis/src (infection.json5), writes mutation.json as {killed, total}, exit 0 on survivors (needs Xdebug for the coverage run)
+# The coverage is infection-coverage: every test in four shards, not Infection's initial run (the whole suite in one process).
+# The mutant runs have no Xdebug (XDEBUG_MODE=off). A mutant Infection skips for time is not killed: it stays in the total.
+# A run with no mutant fails, so an empty part cannot pass.
+mutation: install infection-coverage ## Infection over src/ and apis/src (infection.json5), writes mutation.json as {killed, total}, exit 0 on survivors
 	mkdir -p build
 	paths=""; if [ -n "$(SHARD)" ] && [ -z "$(DIFF_BASE)" ]; then paths="$$(python3 -I $(ROOT)/scripts/php_mutation_parts.py $(SHARD))"; fi; \
-	XDEBUG_MODE=off php -d memory_limit=1G $(BIN)/infection --threads=max --no-progress --only-covering-test-cases --logger-summary-json=build/infection-summary.json --logger-json=build/infection.json $(if $(DIFF_BASE),--git-diff-lines --git-diff-base="$(DIFF_BASE)") -- $$paths
+	XDEBUG_MODE=off php -d memory_limit=1G $(BIN)/infection --threads=max --no-progress --only-covering-test-cases --skip-initial-tests --coverage=build/infection-coverage --logger-summary-json=build/infection-summary.json --logger-json=build/infection.json $(if $(DIFF_BASE),--git-diff-lines --git-diff-base="$(DIFF_BASE)") -- $$paths
 	[ -n "$(DIFF_BASE)" ] || php -r '$$s = json_decode(file_get_contents("build/infection-summary.json"), true)["stats"]; $$total = $$s["totalMutantsCount"] - $$s["ignoredCount"] - $$s["syntaxErrorCount"]; if ($$total === 0) { fwrite(STDERR, "mutation: no mutant in this run\n"); exit(1); } file_put_contents("mutation.json", json_encode(["killed" => $$s["killedCount"] + $$s["timeOutCount"], "total" => $$total]) . "\n");'
+
+# The coverage Infection reads, build/infection-coverage/{coverage-xml,junit.xml}: every test, in four shards (bin/covered.php).
+infection-coverage: install ## Coverage for Infection: every test in four shards, as coverage-xml and junit.xml (needs Xdebug)
+	mkdir -p build
+	php -d memory_limit=-1 bin/covered.php build/infection-coverage
 
 conformance: ## Shared runner (every case of core, then of apis), then fresh-oracle fuzz of core
 	cd $(ROOT) && python3 -E -s -m tools.conformance.run $(CURDIR)
@@ -51,4 +56,4 @@ pack: ## Archive both packages as Packagist would; fail if a runner or test modu
 
 ci: install validate fmt lint test conformance pack ## Everything CI runs for this unit
 
-.PHONY: help pack install validate fmt lint test mutation conformance ci
+.PHONY: help pack install validate fmt lint test mutation infection-coverage conformance ci
