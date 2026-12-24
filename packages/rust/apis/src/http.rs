@@ -75,7 +75,8 @@ fn names_one_host(authority: &ureq::http::uri::Authority) -> bool {
     }
     // A bracketed host is an IPv6 address (DEC-350), and only a port may follow its `]`.
     let literal_ok = text.strip_prefix('[').is_none_or(|rest| {
-        rest.split_once(']').is_some_and(|(literal, _)| literal.parse::<Ipv6Addr>().is_ok())
+        rest.split_once(']')
+            .is_some_and(|(literal, _)| literal.parse::<Ipv6Addr>().is_ok())
     });
     if !literal_ok {
         return false;
