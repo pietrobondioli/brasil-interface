@@ -30,7 +30,7 @@ func TestGenerateIsValid(t *testing.T) {
 // digit and is redrawn; the next nine digits are the base 523618983.
 func TestGenerateRedrawsAnAllSameNumber(t *testing.T) {
 	t.Parallel()
-	script := append(make([]byte, 9), 6, 2, 4, 7, 2, 9, 2, 7, 6)
+	script := append(make([]byte, 9), 5, 2, 3, 6, 1, 8, 9, 8, 3)
 	if got := cnh.GenerateFrom(bytes.NewReader(script)); got != "52361898337" {
 		t.Fatalf("GenerateFrom = %q, want 52361898337", got)
 	}
