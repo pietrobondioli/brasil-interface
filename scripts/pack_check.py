@@ -11,25 +11,31 @@ respond, readers, registry, registry_<area> or <Area>Registry. These are the gen
 the eval programs: the packaging excludes of every package must leave them out.
 Java, C#, Go and Rust are checked by their own pack targets, each as its registry receives the package.
 
-A package that holds the CBO table (spec/data/cbo.json, DEC-121) must also hold cbo.NOTICE.md (DEC-203). The
-archive is read for two values of one table row; with -, only the paths are known, so the file name of the
-generated table is used instead.
+A package that holds a table whose licence in spec/data asks for a notice must also hold that table's
+notice, <table>.NOTICE.md (DEC-203): cbo.NOTICE.md for the CBO table, banks.NOTICE.md for the bank table.
+The licence says which tables these are; ROWS says how to find each one in a package. The archive is read
+for one row of the table, its two values in one member. With -, only the paths are known, so the file
+name of the generated table is used instead.
 """
 
 import io
+import json
 import re
 import sys
 import tarfile
 import zipfile
 from pathlib import Path, PurePosixPath
 
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "spec/data"
 TEST_ONLY = re.compile(r"(eval|respond|readers|registry(_\w+)?|\w+registry)", re.IGNORECASE)
 NESTED = ("data.tar.gz", "contents.tar.gz")
 TREE = re.compile(r"^[│ ]*[├└]── (.+?)(?: \([^)]*\))?$")
-# One row of spec/data/cbo.json: its code and its title.
-CBO_ROW = ("251205", "Economista")
-CBO_TABLE_NAME = re.compile(r"cbo.*data|data.*cbo", re.IGNORECASE)
-NOTICE = "cbo.NOTICE.md"
+# One row of each table with a notice duty: its code and its title, ASCII only, since a package may escape accents.
+ROWS = {
+    "cbo": ("251205", "Economista"),
+    "banks": ("00000208", "BRB - BCO DE BRASILIA S.A."),
+}
 
 
 def is_test_only(path: str) -> bool:
@@ -57,26 +63,50 @@ def members(name: str, data: bytes) -> list[tuple[str, bytes | None]]:
     return files
 
 
-def has_row(data: bytes) -> bool:
-    """Whether the bytes hold one row of the table, in UTF-8 or UTF-16 (C# keeps its strings as UTF-16)."""
-    return all(v.encode() in data or v.encode("utf-16-le") in data for v in CBO_ROW)
+def notice_tables() -> dict[str, tuple[str, str]]:
+    """Return the tables whose licence in spec/data asks for a notice, each with its row (DEC-203)."""
+    tables: dict[str, tuple[str, str]] = {}
+    for path in sorted(DATA.glob("*.json")):
+        licence = str(json.loads(path.read_text(encoding="utf-8")).get("licence", ""))
+        if "notice" in licence.lower():
+            if path.stem not in ROWS:
+                sys.exit(f"pack_check: spec/data/{path.name} asks for a notice, and pack_check has no row for it")
+            tables[path.stem] = ROWS[path.stem]
+    return tables
 
 
-def holds_cbo_table(files: list[tuple[str, bytes | None]]) -> bool:
-    """Whether a package holds the CBO table: a file has its row's code and title, or (listing) is named for it."""
-    return any(has_row(data) if data is not None else CBO_TABLE_NAME.search(PurePosixPath(p).name) for p, data in files)
+def table_file(stem: str) -> re.Pattern[str]:
+    """Return the name of a table's generated file in a package, such as cbo_data.dart or bank_data.dart."""
+    word = stem.removesuffix("s")
+    return re.compile(rf"{word}.*data|data.*{word}", re.IGNORECASE)
 
 
-def lacks_notice(files: list[tuple[str, bytes | None]]) -> bool:
-    """Whether a package holds the CBO table without cbo.NOTICE.md (DEC-203)."""
-    return holds_cbo_table(files) and not any(PurePosixPath(p).name == NOTICE for p, _ in files)
+def has_row(data: bytes, row: tuple[str, str]) -> bool:
+    """Whether the bytes hold the row, in UTF-8 or UTF-16 (C# keeps its strings as UTF-16)."""
+    return all(v.encode() in data or v.encode("utf-16-le") in data for v in row)
+
+
+def holds_table(files: list[tuple[str, bytes | None]], row: tuple[str, str], name: re.Pattern[str]) -> bool:
+    """Whether a package holds a table: a file has its row, or (listing) is named for it."""
+    return any(has_row(data, row) if data is not None else name.search(PurePosixPath(p).name) for p, data in files)
+
+
+def lacks_notices(files: list[tuple[str, bytes | None]], tables: dict[str, tuple[str, str]]) -> list[str]:
+    """Return the tables a package holds without their notice (DEC-203)."""
+    names = {PurePosixPath(p).name for p, _ in files}
+    return [
+        stem
+        for stem, row in tables.items()
+        if holds_table(files, row, table_file(stem)) and f"{stem}.NOTICE.md" not in names
+    ]
 
 
 def main(argv: list[str]) -> int:
-    """Print each test-only path of each archive; exit 1 if there is one or an archive is empty."""
+    """Print each test-only path of each archive; exit 1 if there is one, an archive is empty or a notice is missing."""
     if not argv:
         sys.stderr.write(__doc__ or "")
         return 2
+    tables = notice_tables()
     failed = False
     for arg in argv:
         files: list[tuple[str, bytes | None]]
@@ -89,10 +119,10 @@ def main(argv: list[str]) -> int:
             sys.stderr.write(f"{arg}: test-only module packed: {p}\n")
         if not files:
             sys.stderr.write(f"{arg}: empty archive\n")
-        notice = lacks_notice(files)
-        if notice:
-            sys.stderr.write(f"{arg}: holds the CBO table and no {NOTICE}\n")
-        failed = failed or bool(bad) or not files or notice
+        missing = lacks_notices(files, tables)
+        for stem in missing:
+            sys.stderr.write(f"{arg}: holds the {stem} table and no {stem}.NOTICE.md\n")
+        failed = failed or bool(bad) or not files or bool(missing)
     return 1 if failed else 0
 
 

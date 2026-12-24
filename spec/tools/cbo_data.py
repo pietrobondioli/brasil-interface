@@ -20,9 +20,11 @@ CSV = ROOT / "spec/evidence/mte-cbo-ocupacao.csv"
 INDEX = ROOT / "spec/evidence/index.json"
 OUT = ROOT / "spec/data/cbo.json"
 NOTICE = ROOT / "spec/data/cbo.NOTICE.md"
-# Every package that bundles the table ships a copy of the notice (DEC-203, cbo.NOTICE.md in the table's DEC-121).
+BANKS_NOTICE = ROOT / "spec/data/banks.NOTICE.md"
+# Every package that bundles a table ships a copy of its notice (DEC-203): the CBO table's notice (DEC-121)
+# and the bank table's (DEC-66). Each entry is (copy, notice it must equal).
 NOTICE_COPIES = [
-    ROOT / p
+    (ROOT / p, NOTICE)
     for p in (
         "packages/ts/cbo.NOTICE.md",
         "packages/python/cbo.NOTICE.md",
@@ -35,6 +37,20 @@ NOTICE_COPIES = [
         "packages/elixir/cbo.NOTICE.md",
         "packages/rust/core/cbo.NOTICE.md",
         "docs/src/lib/cbo.NOTICE.md",
+    )
+] + [
+    (ROOT / p, BANKS_NOTICE)
+    for p in (
+        "packages/ts/banks.NOTICE.md",
+        "packages/python/banks.NOTICE.md",
+        "packages/ruby/banks.NOTICE.md",
+        "packages/go/brasilinterface/bank/banks.NOTICE.md",
+        "packages/java/src/main/resources/banks.NOTICE.md",
+        "packages/csharp/banks.NOTICE.md",
+        "packages/php/banks.NOTICE.md",
+        "packages/dart/banks.NOTICE.md",
+        "packages/elixir/banks.NOTICE.md",
+        "packages/rust/core/banks.NOTICE.md",
     )
 ]
 CSV_HEADER = ["CODIGO", "TITULO"]
@@ -96,14 +112,14 @@ def main() -> None:
     text = build()
     if "--write" in sys.argv:
         OUT.write_bytes(text.encode("utf-8"))
-        for copy in NOTICE_COPIES:
-            copy.write_bytes(NOTICE.read_bytes())
+        for copy, notice in NOTICE_COPIES:
+            copy.write_bytes(notice.read_bytes())
         sys.stdout.write(f"wrote {OUT.relative_to(ROOT)} and {len(NOTICE_COPIES)} notice copies\n")
         return
-    for copy in NOTICE_COPIES:
-        if not copy.exists() or copy.read_bytes() != NOTICE.read_bytes():
+    for copy, notice in NOTICE_COPIES:
+        if not copy.exists() or copy.read_bytes() != notice.read_bytes():
             sys.exit(
-                f"cbo_data: {copy.relative_to(ROOT)} is missing or not equal to spec/data/cbo.NOTICE.md; run --write"
+                f"cbo_data: {copy.relative_to(ROOT)} is missing or not equal to {notice.relative_to(ROOT)}; run --write"
             )
     if OUT.read_bytes() != text.encode("utf-8"):
         sys.exit(

@@ -1,12 +1,13 @@
 """Tests that pack_check finds test-only modules in every archive kind, nested archives included."""
 
 import io
+import json
 import tarfile
 import zipfile
 from pathlib import Path
 
 import pytest
-from pack_check import is_test_only, main
+from pack_check import is_test_only, main, notice_tables
 
 
 def tar(files: dict[str, bytes]) -> bytes:
@@ -91,19 +92,47 @@ def test_a_pub_tree_on_stdin_is_read(monkeypatch: pytest.MonkeyPatch, capsys: py
 
 
 CBO_TABLE = b'["251205", "Economista"],\n'
+BANK_TABLE = b'["00000208", "BRB - BCO DE BRASILIA S.A."],\n'
 
 
 def test_a_package_with_the_cbo_table_needs_the_notice(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     path = tmp_path / "a.tgz"
     path.write_bytes(tar({"package/dist/cboCbo.js": CBO_TABLE}))
     assert main([str(path)]) == 1
-    assert "holds the CBO table and no cbo.NOTICE.md" in capsys.readouterr().err
+    assert "holds the cbo table and no cbo.NOTICE.md" in capsys.readouterr().err
 
 
 def test_a_package_with_the_cbo_table_and_its_notice_passes(tmp_path: Path) -> None:
     path = tmp_path / "a.tgz"
     path.write_bytes(tar({"package/dist/cboCbo.js": CBO_TABLE, "package/cbo.NOTICE.md": b"x"}))
     assert main([str(path)]) == 0
+
+
+def test_a_package_with_the_bank_table_needs_the_banks_notice(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = tmp_path / "a.tgz"
+    path.write_bytes(tar({"package/dist/bankBanks.js": BANK_TABLE}))
+    assert main([str(path)]) == 1
+    assert "holds the banks table and no banks.NOTICE.md" in capsys.readouterr().err
+
+
+def test_a_package_with_the_bank_table_and_its_notice_passes(tmp_path: Path) -> None:
+    path = tmp_path / "a.tgz"
+    path.write_bytes(tar({"package/dist/bankBanks.js": BANK_TABLE, "package/banks.NOTICE.md": b"x"}))
+    assert main([str(path)]) == 0
+
+
+def test_the_notice_of_one_table_does_not_stand_for_the_other(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    path = tmp_path / "a.tgz"
+    both = {"package/dist/cboCbo.js": CBO_TABLE, "package/dist/bankBanks.js": BANK_TABLE}
+    path.write_bytes(tar({**both, "package/cbo.NOTICE.md": b"x"}))
+    assert main([str(path)]) == 1
+    err = capsys.readouterr().err
+    assert "holds the banks table and no banks.NOTICE.md" in err
+    assert "holds the cbo table" not in err
 
 
 def test_a_package_without_the_cbo_table_needs_no_notice(tmp_path: Path) -> None:
@@ -120,16 +149,35 @@ def test_the_listing_names_a_cbo_table_file(
     assert "no cbo.NOTICE.md" in capsys.readouterr().err
 
 
+def test_the_listing_names_a_bank_table_file(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr("sys.stdin", io.StringIO("├── lib/src/generated/bank_data.dart\n"))
+    assert main(["-"]) == 1
+    assert "no banks.NOTICE.md" in capsys.readouterr().err
+
+
 def test_a_nupkg_with_the_utf16_cbo_table_needs_the_notice(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     dll = "251205".encode("utf-16-le") + "Economista".encode("utf-16-le")
     path = tmp_path / "brasil.nupkg"
     with zipfile.ZipFile(path, "w") as z:
         z.writestr("lib/net8.0/BrasilInterface.dll", dll)
     assert main([str(path)]) == 1
-    assert "holds the CBO table and no cbo.NOTICE.md" in capsys.readouterr().err
+    assert "holds the cbo table and no cbo.NOTICE.md" in capsys.readouterr().err
     with zipfile.ZipFile(path, "a") as z:
         z.writestr("cbo.NOTICE.md", "aviso")
     assert main([str(path)]) == 0
+
+
+def test_the_tables_whose_licence_asks_for_a_notice_are_cbo_and_banks() -> None:
+    assert set(notice_tables()) == {"banks", "cbo"}
+
+
+def test_a_table_whose_licence_asks_for_a_notice_needs_a_row(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    (tmp_path / "zip.json").write_text(json.dumps({"licence": "MIT; a notice travels with it"}), encoding="utf-8")
+    monkeypatch.setattr("pack_check.DATA", tmp_path)
+    with pytest.raises(SystemExit, match=r"zip\.json asks for a notice"):
+        notice_tables()
 
 
 def test_a_pub_listing_with_no_tree_fails(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:

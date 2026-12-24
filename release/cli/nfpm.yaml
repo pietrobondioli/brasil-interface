@@ -19,3 +19,5 @@ contents:
     dst: /usr/share/doc/brasili/LICENSE
   - src: packages/rust/core/cbo.NOTICE.md
     dst: /usr/share/doc/brasili/cbo.NOTICE.md
+  - src: packages/rust/core/banks.NOTICE.md
+    dst: /usr/share/doc/brasili/banks.NOTICE.md

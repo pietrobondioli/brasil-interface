@@ -39,14 +39,15 @@ exclude = ["_eval.py", "_registry*.py"]
 
 [tool.hatch.build.targets.sdist]
 only-include = ["src", "README.md"]
-# The license lives at the repo root; both sdist and wheel carry it. The CBO table notice (DEC-203) too.
-force-include = { "../../LICENSE" = "LICENSE", "cbo.NOTICE.md" = "cbo.NOTICE.md" }
+# The license lives at the repo root; both sdist and wheel carry it. The CBO and bank table notices (DEC-203) too.
+force-include = { "../../LICENSE" = "LICENSE", "cbo.NOTICE.md" = "cbo.NOTICE.md", "banks.NOTICE.md" = "banks.NOTICE.md" }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/brasil_interface"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "cbo.NOTICE.md" = "brasil_interface/cbo.NOTICE.md"
+"banks.NOTICE.md" = "brasil_interface/banks.NOTICE.md"
 
 [tool.ruff]
 line-length = 100
