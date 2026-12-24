@@ -21,6 +21,9 @@ export function isValid(value: string): boolean {
 /** The record of a code, or `null` when the value is not one of the 915 codes (C-NULL-1). Never throws. */
 export function get(value: string): NbsInfo | null {
   const s = canonical(value, SHAPE);
+  if (s === undefined) {
+    return null;
+  }
   const row = rows.find(([code]) => code === s);
   return row === undefined ? null : { code: row[0], title: row[1] };
 }

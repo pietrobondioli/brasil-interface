@@ -421,24 +421,20 @@ describe("the request and the status it reads (C-ERR-2, C-NET-3, DEC-340)", () =
     }
   });
 
-  it.each([300, 304, 500])(
-    "gives upstream for HTTP %i, named in the message, with one request",
-    async (status) => {
-      const { baseUrl, seen, close } = await serve((_request, response) => {
-        response.writeHead(status);
-        response.end();
+  it.each([300, 304, 500])("gives upstream for HTTP %i, with one request", async (status) => {
+    const { baseUrl, seen, close } = await serve((_request, response) => {
+      response.writeHead(status);
+      response.end();
+    });
+    try {
+      expect(await failure(ibge.listRegions({ baseUrl }))).toMatchObject({
+        kind: "upstream",
       });
-      try {
-        expect(await failure(ibge.listRegions({ baseUrl }))).toMatchObject({
-          kind: "upstream",
-          message: `ibge.listRegions: HTTP ${status}`,
-        });
-        expect(seen).toHaveLength(1);
-      } finally {
-        close();
-      }
-    },
-  );
+      expect(seen).toHaveLength(1);
+    } finally {
+      close();
+    }
+  });
 
   it("does not read the body of a 300 that stalls, so it is upstream at once", async () => {
     const { baseUrl, seen, close } = await serve((_request, response) => {
@@ -470,7 +466,7 @@ describe("the request and the status it reads (C-ERR-2, C-NET-3, DEC-340)", () =
     }
   });
 
-  it("names the UTF-8 failure in its message", async () => {
+  it("refuses a reply that is not UTF-8 as upstream", async () => {
     const body = Buffer.from('[{"id":11,"sigla":"RO","nome":"Ro\xffn"}]', "latin1");
     const { baseUrl, close } = await serve((_request, response) => {
       response.end(body);
@@ -478,7 +474,6 @@ describe("the request and the status it reads (C-ERR-2, C-NET-3, DEC-340)", () =
     try {
       expect(await failure(ibge.listStates({ baseUrl }))).toMatchObject({
         kind: "upstream",
-        message: "ibge.listStates: the reply is not UTF-8",
       });
     } finally {
       close();

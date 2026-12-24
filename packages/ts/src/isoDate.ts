@@ -1,6 +1,7 @@
 /** Calendar days as whole numbers: days since 1970-01-01, Gregorian, with no time or time zone. */
 
 const DAY_MS = 86_400_000;
+const ISO = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/u;
 
 /** The day of an ISO date known to exist. */
 export function dayOf(iso: string): number {
@@ -22,11 +23,11 @@ export function inRange(day: number): boolean {
 
 /** The day of a value, or undefined when it is not the ISO date of a real day (C-SIG-10). */
 export function parseDay(value: unknown): number | undefined {
-  if (typeof value !== "string") {
+  if (typeof value !== "string" || !ISO.test(value)) {
     return undefined;
   }
   const day = dayOf(value);
-  // Date.parse can roll 30 February over to March, so the day must print back as it came. Only an ISO date does.
+  // Date.parse can roll 30 February over to March, so the day must print back as it came.
   return inRange(day) && isoDate(day) === value ? day : undefined;
 }
 

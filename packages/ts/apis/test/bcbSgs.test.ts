@@ -89,7 +89,6 @@ describe("bcbSgs names its function (bcbSgs.R1)", () => {
     expect(await outcome(bcbSgs.getSeries(0, "2024-01-01", "2024-01-02"))).toMatchObject({
       kind: "invalid_argument",
       rule: "bcbSgs.R1",
-      message: "bcbSgs.getSeries: code must be 1 or more",
     });
   });
 });

@@ -60,3 +60,23 @@ describe("date, holidays that depend on the year and the scope (date.R5, R13, R1
     );
   });
 });
+
+describe("date, the ISO form only (C-SIG-10, date.R2)", () => {
+  it("refuses a signed or expanded year, which Date.parse reads as a day", () => {
+    for (const value of ["+010000-01", "-000001-01", "+275760-09"]) {
+      expect(thrown(() => date.addBusinessDays(value, 1))).toMatchObject({
+        kind: "invalid_input",
+        rule: "date.R2",
+      });
+      expect(date.isHoliday(value)).toBe(false);
+    }
+  });
+
+  it("refuses an object with no prototype as a value, not a throw", () => {
+    expect(date.isHoliday(Object.create(null) as never)).toBe(false);
+    expect(thrown(() => date.addBusinessDays(Object.create(null) as never, 1))).toMatchObject({
+      kind: "invalid_input",
+      rule: "date.R2",
+    });
+  });
+});

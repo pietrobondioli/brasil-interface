@@ -33,13 +33,13 @@ function toInfo([code, description, category]: Row): LegalNatureInfo {
 /** Whether the value is one of the 92 codes of the table, after R6 and R8 (R3, R9). Never throws. */
 export function isValid(value: string): boolean {
   const s = canonical(value, SHAPE);
-  return rows.some((r) => r[0] === s);
+  return s !== undefined && rows.some((r) => r[0] === s);
 }
 
 /** The record of a code, or `null` when the value is not one of the 92 codes (R4, C-NULL-1). Never throws. */
 export function get(value: string): LegalNatureInfo | null {
   const s = canonical(value, SHAPE);
-  const row = rows.find((r) => r[0] === s);
+  const row = s === undefined ? undefined : rows.find((r) => r[0] === s);
   return row === undefined ? null : toInfo(row);
 }
 

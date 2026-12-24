@@ -916,6 +916,27 @@
    }
   },
   {
+   "id": "date.addBusinessDays.0044",
+   "fn": "date.addBusinessDays",
+   "args": [
+    "-000001-01",
+    1
+   ],
+   "expect": {
+    "error": {
+     "kind": "invalid_input",
+     "rule": "date.R2"
+    }
+   },
+   "rules": [
+    "date.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-10"
+   }
+  },
+  {
    "fn": "date.convertToWords",
    "args": [
     "2024-01-01"
@@ -4920,6 +4941,23 @@
    "tags": [
     "pending-decision"
    ]
+  },
+  {
+   "id": "date.isHoliday.0068",
+   "fn": "date.isHoliday",
+   "args": [
+    "+010000-01"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "date.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-SIG-10"
+   }
   },
   {
    "id": "date.subBusinessDays.0001",

@@ -37,6 +37,9 @@ export function isValid(value: string): boolean {
 /** The record of a code, or `null` when the value is not one of the 619 codes (C-NULL-1). Never throws. */
 export function get(value: string): CfopInfo | null {
   const s = canonical(value, SHAPE);
+  if (s === undefined) {
+    return null;
+  }
   const row = rows.find(([code]) => code.replace(".", "") === s);
   return row === undefined
     ? null

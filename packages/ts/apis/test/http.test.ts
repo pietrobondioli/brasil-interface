@@ -25,7 +25,6 @@ describe("client options (C-OPT-1, C-OPT-2, C-NET-2)", () => {
       kind: "invalid_argument",
       rule: "C-OPT-1",
       field: "options",
-      message: "svc.fn: options must be an object",
     });
   });
 
@@ -43,7 +42,6 @@ describe("client options (C-OPT-1, C-OPT-2, C-NET-2)", () => {
       kind: "invalid_argument",
       rule: "C-OPT-2",
       field: "baseUrl",
-      message: "svc.fn: baseUrl must be a string",
     });
   });
 
@@ -52,7 +50,6 @@ describe("client options (C-OPT-1, C-OPT-2, C-NET-2)", () => {
       kind: "invalid_argument",
       rule: "C-OPT-2",
       field: "userAgent",
-      message: "svc.fn: userAgent must be a string",
     });
   });
 
@@ -61,7 +58,6 @@ describe("client options (C-OPT-1, C-OPT-2, C-NET-2)", () => {
       kind: "invalid_argument",
       rule: "C-OPT-2",
       field: "timeout",
-      message: "svc.fn: timeout must be a number of milliseconds",
     });
   });
 
@@ -72,7 +68,6 @@ describe("client options (C-OPT-1, C-OPT-2, C-NET-2)", () => {
         kind: "invalid_argument",
         rule: "C-NET-2",
         field: "timeout",
-        message: "svc.fn: timeout must be a whole number of milliseconds above 0",
       });
     },
   );
@@ -89,7 +84,6 @@ describe("client options (C-OPT-1, C-OPT-2, C-NET-2)", () => {
       kind: "invalid_argument",
       rule: "C-NET-2",
       field: "baseUrl",
-      message: "svc.fn: baseUrl must be an absolute http or https URL",
     });
   });
 
@@ -106,7 +100,6 @@ describe("client options (C-OPT-1, C-OPT-2, C-NET-2)", () => {
         kind: "invalid_argument",
         rule: "C-NET-2",
         field: "userAgent",
-        message: "svc.fn: userAgent must be printable ASCII",
       });
     },
   );

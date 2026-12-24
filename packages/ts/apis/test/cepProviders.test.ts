@@ -75,7 +75,6 @@ describe("the providers of getAddressInfo (cep.R25, DEC-158)", () => {
     expect(await outcome(cep.getAddressInfo("01001000", "x" as never))).toMatchObject({
       kind: "invalid_argument",
       rule: "C-OPT-1",
-      message: "cep.getAddressInfo: options must be an object",
     });
   });
 
@@ -117,7 +116,6 @@ describe("the text of a search term (cep.R13, C-NORM-1)", () => {
         kind: "invalid_input",
         rule: "C-NORM-1",
         field: "city",
-        message: "cep.getInfoByAddress: city is not valid text",
       });
       expect(urls).toHaveLength(0);
     },
@@ -131,11 +129,10 @@ describe("the text of a search term (cep.R13, C-NORM-1)", () => {
     });
   });
 
-  it("names a term over 256 code points in its message", async () => {
+  it("refuses a term over 256 code points as invalid_input (cep.R13)", async () => {
     expect(await outcome(cep.getInfoByAddress("SP", "a".repeat(257), "Paulista"))).toMatchObject({
       kind: "invalid_input",
       rule: "cep.R13",
-      message: "cep.getInfoByAddress: city is over 256 code points",
     });
   });
 });

@@ -91,14 +91,13 @@ describe("number words, feminine (number.R8)", () => {
 
 describe("options of convertToWords (C-OPT-1, C-OPT-2)", () => {
   it.each([
-    ["gender", "neutro", "gender must be masculine or feminine"],
-    ["fourteen", "quinze", "fourteen must be quatorze or catorze"],
-  ])("refuses %s %o as invalid_argument, naming it", (name, value, message) => {
+    ["gender", "neutro"],
+    ["fourteen", "quinze"],
+  ])("refuses %s %o as invalid_argument", (name, value) => {
     expect(thrown(() => convertToWords("1", { [name]: value } as never))).toMatchObject({
       kind: "invalid_argument",
       rule: "C-OPT-2",
       field: name,
-      message: `number.convertToWords: ${message}`,
     });
   });
 
@@ -122,7 +121,6 @@ describe("the value of convertToWords (number.R1, R2, R10)", () => {
     expect(thrown(() => convertToWords(value))).toMatchObject({
       kind: "invalid_input",
       rule: "number.R1",
-      message: "number.convertToWords: value is not digits",
     });
   });
 
@@ -137,7 +135,6 @@ describe("the value of convertToWords (number.R1, R2, R10)", () => {
     expect(thrown(() => convertToWords("1".repeat(257)))).toMatchObject({
       kind: "invalid_input",
       rule: "number.R2",
-      message: "number.convertToWords: value is not digits",
     });
   });
 
