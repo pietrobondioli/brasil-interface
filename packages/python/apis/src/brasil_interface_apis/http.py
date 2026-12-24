@@ -39,7 +39,6 @@ MAX_WAIT: Final = 2_147_483_647  # the largest Retry-After wait, in seconds (DEC
 DEADLINE_PASSED: Final = "the deadline has passed"
 # A 2xx or 404 body over 32 MiB, before decoding, is upstream (DEC-340).
 MAX_BODY: Final = 33_554_432
-MAX_SAFE_INTEGER: Final = 2**53 - 1  # the largest integer a reply may carry as a count (C-ERR-2)
 NOT_FOUND_OR_OK: Final = (*SUCCESS, NOT_FOUND_STATUS)
 MONTHS: Final = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 FULL_YEAR_DIGITS: Final = 4
