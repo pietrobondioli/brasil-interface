@@ -173,6 +173,9 @@ func cepOf(function, value string) (string, error) {
 	if client.OverCap(value) {
 		return "", client.Refuse(function, apis.KindInvalidInput, "cep", "cep.R1", "cep is over 256 code points")
 	}
+	if !utf8.ValidString(value) {
+		return "", client.Refuse(function, apis.KindInvalidInput, "cep", "C-NORM-1", "cep is not valid text")
+	}
 	key := client.Plain(value, ".- ")
 	if !eightDigits.MatchString(key) {
 		return "", client.Refuse(function, apis.KindInvalidInput, "cep", wrongCepRule(key), "cep is not 8 digits")

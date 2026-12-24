@@ -1,9 +1,9 @@
 package eval
 
 import (
-	"bytes"
 	"encoding/json"
 	"errors"
+	"maps"
 	"slices"
 
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
@@ -17,17 +17,6 @@ var pixFields = []string{"pixKey", "merchantName", "merchantCity", "amount", "tx
 // field that is not text (pixCode.R34).
 const rulePixField = "pixCode.R34"
 
-// pixInput is the record of pixCode.build, each field raw, so a missing field, a null and a wrong type can be told
-// apart. A missing field is an empty raw.
-type pixInput struct {
-	PixKey       json.RawMessage `json:"pixKey"`
-	MerchantName json.RawMessage `json:"merchantName"`
-	MerchantCity json.RawMessage `json:"merchantCity"`
-	Amount       json.RawMessage `json:"amount"`
-	Txid         json.RawMessage `json:"txid"`
-	Description  json.RawMessage `json:"description"`
-}
-
 // argPixInput is argument i, the record of pixCode.build. The checks run in the spec's order: a key the record does
 // not declare is C-OPT-1, then the first field that is missing or null (when required) or not text is R34. A library
 // rule on an earlier field still wins over that R34, so the answer is the first failing field.
@@ -35,14 +24,14 @@ func argPixInput(a []any, i int) (pixcode.Input, error) {
 	if i >= len(a) {
 		return pixcode.Input{}, errors.New("missing argument")
 	}
-	if _, ok := a[i].(map[string]any); !ok {
+	rec, ok := a[i].(map[string]any)
+	if !ok {
 		return pixcode.Input{}, invalidArgError{field: "fields", rule: rulePixField, message: "fields is not an object"}
 	}
-	raw, err := pixRecord(a[i])
+	values, err := pixRecord(rec)
 	if err != nil {
 		return pixcode.Input{}, err
 	}
-	values := []json.RawMessage{raw.PixKey, raw.MerchantName, raw.MerchantCity, raw.Amount, raw.Txid, raw.Description}
 	text, first := pixTexts(values)
 	in := pixcode.Input{
 		PixKey: orEmpty(text[0]), MerchantName: orEmpty(text[1]), MerchantCity: orEmpty(text[2]),
@@ -57,16 +46,22 @@ func argPixInput(a []any, i int) (pixcode.Input, error) {
 	return in, invalidArgError{field: pixFields[first], rule: rulePixField, message: "bad " + pixFields[first]}
 }
 
-// pixRecord decodes the record, which came from JSON. The only refusal is a key the record does not declare.
-func pixRecord(v any) (pixInput, error) {
-	b, _ := json.Marshal(v) // v came from JSON, so it always marshals
-	dec := json.NewDecoder(bytes.NewReader(b))
-	dec.DisallowUnknownFields()
-	var raw pixInput
-	if err := dec.Decode(&raw); err != nil {
-		return raw, invalidArgError{field: unknownField(err), rule: ruleUnknownOption, message: "unknown field"}
+// pixRecord is the raw JSON of each field of pixCode.build in pixFields order, empty when the field is absent. A key
+// the record does not declare is C-OPT-1, the first one in sorted order. The keys are matched exactly: decoding into
+// a struct would also match "pixkey" to pixKey, since encoding/json ignores case.
+func pixRecord(rec map[string]any) ([]json.RawMessage, error) {
+	for _, key := range slices.Sorted(maps.Keys(rec)) {
+		if !slices.Contains(pixFields, key) {
+			return nil, invalidArgError{field: key, rule: ruleUnknownOption, message: "unknown field"}
+		}
 	}
-	return raw, nil
+	values := make([]json.RawMessage, len(pixFields))
+	for k, name := range pixFields {
+		if v, ok := rec[name]; ok {
+			values[k], _ = json.Marshal(v) // v came from JSON, so it always marshals
+		}
+	}
+	return values, nil
 }
 
 // pixTexts is the text of each field, nil when the field is absent, not given (an optional field that is null) or not

@@ -42,7 +42,7 @@ pub struct LicensePlateFormat {
 }
 
 /// Trim, drop the separators, fold ASCII case, then check the characters: a symbol anywhere is
-/// `licensePlate.R2`, then any other letter or digit outside `A-Z0-9` is `licensePlate.R3`. The length
+/// `licensePlate.R2`, then any other letter or digit outside `A-Z0-9` is `licensePlate.R1`. The length
 /// (`licensePlate.R1`) comes last, the ts `brokenRule` order.
 const SHAPE: Shape = Shape {
     separators: &['-', ' '],

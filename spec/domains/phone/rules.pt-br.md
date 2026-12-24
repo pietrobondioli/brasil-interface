@@ -110,6 +110,10 @@ Fonte: `dr-a11` (status cited: a tabela vem de uma compilação secundária). As
 
 Exclusões (`dr-a11`): os candidatos são 11 a 99 (89 códigos). Ficam de fora todo código que termina em 0 (20, 30, 40, 50, 60, 70, 80, 90) e os 14 códigos 23, 25, 26, 29, 36, 39, 52, 56, 57, 58, 59, 72, 76, 78. 89 - 8 - 14 = 67. Códigos fora de 11 a 99 (por exemplo `10`) não são DDDs.
 
+## Mudança conhecida, ainda não em vigor
+
+Em 01/03/2027 entram as faixas da Res. Anatel 777/2025 (arts. 21-22, Acórdão 202/2025): fixo `2` a `5` (STFC, `phone.R5`), móvel `8` e `9` (SMP, `phone.R4`) e `6` (SCM). Até essa data valem as faixas da Res. 749/2022 acima, e `isValid`, `format` e `generate` seguem essas. Nenhuma regra com data existe ainda (C-SIG-11). Como codificar a mudança está no ponto em aberto 9.
+
 ## Casos de borda
 
 - `""` e `"   "`: `isValid` falso; `format` e `parse` lançam `invalid_input`. Regra: C-SIG-1 e R1. Convenção.

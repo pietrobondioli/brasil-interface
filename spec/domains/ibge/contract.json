@@ -1725,6 +1725,231 @@
         "rule": "C-NORM-3"
       },
       "fixture": "sem-requisicao"
+    },
+    {
+      "id": "ibge.getMunicipality.0012",
+      "fn": "ibge.getMunicipality",
+      "args": [
+        "\t1400100\t"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "ibgeCode": "1400100",
+          "name": "Boa Vista",
+          "uf": "RR"
+        }
+      },
+      "rules": [
+        "ibge.R2",
+        "ibge.R5",
+        "ibge.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "fixture": "municipio-boa-vista",
+      "tags": [
+        "tab"
+      ]
+    },
+    {
+      "id": "ibge.getMunicipality.0013",
+      "fn": "ibge.getMunicipality",
+      "args": [
+        " 1400100 "
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "ibgeCode": "1400100",
+          "name": "Boa Vista",
+          "uf": "RR"
+        }
+      },
+      "rules": [
+        "ibge.R2",
+        "ibge.R5",
+        "ibge.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "fixture": "municipio-boa-vista",
+      "tags": [
+        "nbsp"
+      ]
+    },
+    {
+      "id": "ibge.getMunicipality.0014",
+      "fn": "ibge.getMunicipality",
+      "args": [
+        "1400\t100"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "ibge.R2"
+        }
+      },
+      "rules": [
+        "ibge.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "fixture": "sem-requisicao",
+      "tags": [
+        "tab",
+        "inside"
+      ]
+    },
+    {
+      "id": "ibge.getMunicipality.0015",
+      "fn": "ibge.getMunicipality",
+      "args": [
+        "                                                                                                                                                                                                                                                         1400100"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "ibgeCode": "1400100",
+          "name": "Boa Vista",
+          "uf": "RR"
+        }
+      },
+      "rules": [
+        "ibge.R2",
+        "ibge.R5",
+        "ibge.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "fixture": "municipio-boa-vista",
+      "tags": [
+        "cap-edge"
+      ]
+    },
+    {
+      "id": "ibge.getCnae.0006",
+      "fn": "ibge.getCnae",
+      "args": [
+        "4929\t902"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "ibge.R2"
+        }
+      },
+      "rules": [
+        "ibge.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      },
+      "fixture": "sem-requisicao",
+      "tags": [
+        "tab",
+        "inside"
+      ]
+    },
+    {
+      "id": "ibge.getCnae.0007",
+      "fn": "ibge.getCnae",
+      "args": [
+        " 4929902 "
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "code": "4929902",
+          "description": "TRANSPORTE RODOVIÁRIO COLETIVO DE PASSAGEIROS, SOB REGIME DE FRETAMENTO, INTERMUNICIPAL, INTERESTADUAL E INTERNACIONAL",
+          "classCode": "49299",
+          "observations": [
+            "Esta subclasse compreende - o transporte rodoviário coletivo de passageiros, sob regime de fretamento no âmbito intermunicipal, fora da região metropolitana, interestadual e internacional",
+            "Esta subclasse NÃO compreende - a locação de automóveis com motorista ou condutor (4923-0/02)\r\n- o transporte especializado na locomoção de estudantes da rede pública ou privada (4924-8/00)\r\n- a locação de automóveis sem motorista ou condutor (7711-0/00)"
+          ]
+        }
+      },
+      "rules": [
+        "ibge.R2",
+        "ibge.R6",
+        "ibge.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-2"
+      },
+      "fixture": "cnae-4929902",
+      "tags": [
+        "nbsp"
+      ]
+    },
+    {
+      "id": "ibge.getCnae.0008",
+      "fn": "ibge.getCnae",
+      "args": [
+        "                                                                                                                                                                                                                                                         4929902"
+      ],
+      "options": {},
+      "expect": {
+        "returns": {
+          "code": "4929902",
+          "description": "TRANSPORTE RODOVIÁRIO COLETIVO DE PASSAGEIROS, SOB REGIME DE FRETAMENTO, INTERMUNICIPAL, INTERESTADUAL E INTERNACIONAL",
+          "classCode": "49299",
+          "observations": [
+            "Esta subclasse compreende - o transporte rodoviário coletivo de passageiros, sob regime de fretamento no âmbito intermunicipal, fora da região metropolitana, interestadual e internacional",
+            "Esta subclasse NÃO compreende - a locação de automóveis com motorista ou condutor (4923-0/02)\r\n- o transporte especializado na locomoção de estudantes da rede pública ou privada (4924-8/00)\r\n- a locação de automóveis sem motorista ou condutor (7711-0/00)"
+          ]
+        }
+      },
+      "rules": [
+        "ibge.R2",
+        "ibge.R6",
+        "ibge.R9"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "fixture": "cnae-4929902",
+      "tags": [
+        "cap-edge"
+      ]
+    },
+    {
+      "id": "ibge.getCnae.0009",
+      "fn": "ibge.getCnae",
+      "args": [
+        "                                                                                                                                                                                                                                                          4929902"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "invalid_argument",
+          "rule": "ibge.R2"
+        }
+      },
+      "rules": [
+        "ibge.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-8"
+      },
+      "fixture": "sem-requisicao",
+      "tags": [
+        "cap-edge"
+      ]
     }
   ]
 }

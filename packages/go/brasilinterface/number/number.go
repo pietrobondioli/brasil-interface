@@ -6,6 +6,7 @@ package number
 import (
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
@@ -96,6 +97,9 @@ func ConvertToWords(value string, opts ...ConvertToWordsOption) (string, error) 
 	const fn = "number.convertToWords"
 	text, ok := norm.Bounded(value)
 	if !ok {
+		if !utf8.ValidString(value) {
+			return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", "number.R1", "value is not valid UTF-8")
+		}
 		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", "number.R2", "value is over 256 code points")
 	}
 	if text == "" || !norm.Digits(text) {

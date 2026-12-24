@@ -125,3 +125,22 @@ func TestGetInfoReadsAURLWithoutAScheme(t *testing.T) {
 		}
 	}
 }
+
+// A payload that is not valid UTF-8 is not a value (C-NORM-1): the length rule, as in Ruby, Elixir and PHP.
+func TestGetInfoRefusesInvalidUTF8AsR1(t *testing.T) {
+	t.Parallel()
+	for _, code := range []string{withTemplate(pix()) + "\xff", "\xc3" + withTemplate(pix())} {
+		if _, err := pixcode.GetInfo(code); ruleOfError(t, err) != "pixCode.R1" {
+			t.Errorf("GetInfo(%q) rule = %s, want pixCode.R1", code, ruleOfError(t, err))
+		}
+	}
+}
+
+func ruleOfError(t *testing.T, err error) string {
+	t.Helper()
+	var e *brasilinterface.Error
+	if !errors.As(err, &e) {
+		t.Fatalf("err = %v, want a library error", err)
+	}
+	return e.Rule
+}

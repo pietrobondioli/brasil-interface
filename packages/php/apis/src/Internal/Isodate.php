@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace BrasilInterface\Apis\Internal;
 
+use DateInterval;
 use DateTimeImmutable;
 use DateTimeZone;
 
@@ -11,7 +12,6 @@ use DateTimeZone;
 final class Isodate
 {
     private const ISO = '/\A[0-9]{4}-[0-9]{2}-[0-9]{2}\z/';
-    private const DAY = 86400;
 
     /** The day of a value that is the ISO date of a real day from 0001-01-01 to 9999-12-31, or null. */
     public static function parseDay(mixed $value): ?int
@@ -25,7 +25,13 @@ final class Isodate
             return null;
         }
 
-        return \intdiv($date->getTimestamp(), self::DAY);
+        return self::dayOf($date);
+    }
+
+    /** The day number of a real date from 0001-01-01 to 9999-12-31, already checked by the caller. */
+    public static function ofDate(int $year, int $month, int $day): int
+    {
+        return self::dayOf(new DateTimeImmutable(\sprintf('%04d-%02d-%02d', $year, $month, $day), new DateTimeZone('UTC')));
     }
 
     /** The ISO date of a day. */
@@ -37,11 +43,27 @@ final class Isodate
     /** The same day ten years later; 29 February gives 1 March. */
     public static function tenYearsLater(int $day): int
     {
-        return \intdiv(self::at($day)->modify('+10 years')->getTimestamp(), self::DAY);
+        return self::dayOf(self::at($day)->modify('+10 years'));
+    }
+
+    /** The day number of a date: days since 1970-01-01, negative before it. Days stay small ints on 32-bit PHP. */
+    private static function dayOf(DateTimeImmutable $date): int
+    {
+        $span = self::epoch()->diff($date);
+        $days = $span->days;
+
+        return $span->invert === 1 ? -$days : $days;
     }
 
     private static function at(int $day): DateTimeImmutable
     {
-        return new DateTimeImmutable('@' . ($day * self::DAY));
+        $shift = new DateInterval('P' . \abs($day) . 'D');
+
+        return $day < 0 ? self::epoch()->sub($shift) : self::epoch()->add($shift);
+    }
+
+    private static function epoch(): DateTimeImmutable
+    {
+        return new DateTimeImmutable('1970-01-01', new DateTimeZone('UTC'));
     }
 }

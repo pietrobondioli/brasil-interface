@@ -34,7 +34,7 @@ Quais itens estão em vigor depois das notas de alteração é resolvido pela ta
 
 - `cest`: o código canônico (`0100100`).
 - `segment`: o nome do segmento no Anexo I (`spec/data/cestSegments.json`).
-- `items`: os itens em vigor do código, em ordem numérica de anexo (V antes de IX, IX antes de X) e, dentro de cada anexo, em ordem numérica de item (1.0 antes de 10.0). Cada item tem `annex` (algarismos romanos, `II`), `item` (como consta no anexo, `1.0`), `ncm` (lista de textos, regra R9) e `description`.
+- `items`: os itens em vigor do código, em ordem numérica de anexo (V antes de IX, IX antes de X) e, dentro de cada anexo, em ordem numérica de item (1.0 antes de 10.0). Cada item tem `annex` (algarismos romanos, `II`), `item` (como consta no anexo, `1.0`; os itens `24.0` e `30.1` saem sem o ponto final que o anexo imprime, ver `spec/data/cest.changes.md`), `ncm` (lista de textos, regra R9) e `description`.
 
 Um código em dois anexos devolve os dois itens, mesmo quando são iguais. Um código sem linha em vigor devolve `none`.
 

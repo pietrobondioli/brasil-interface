@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module BrasilInterface
-  # CNPJ: company number, numeric or alphanumeric (cnpj.R1 to cnpj.R14).
+  # CNPJ: company number, numeric or alphanumeric (cnpj.R1 to cnpj.R13).
   module Cnpj
     SHAPE = Normalise::Shape.new(rule: "cnpj.R1", separators: " ./-", pattern: /\A[0-9A-Z]{12}[0-9]{2}\z/, upper: true,
       steps: Normalise::Steps.new(symbol: "cnpj.R2", alphabet: "cnpj.R1", length: "cnpj.R1", chars: /[A-Z0-9]/))

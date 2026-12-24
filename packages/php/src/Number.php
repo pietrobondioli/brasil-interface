@@ -50,7 +50,7 @@ final class Number
             return 'zero';
         }
 
-        return self::wordsOf((int) $digits, $gender, $fourteen->value);
+        return self::wordsOf(\str_pad($digits, self::MAX_DIGITS, '0', \STR_PAD_LEFT), $gender, $fourteen->value);
     }
 
     /** The trimmed digits, or invalid_input: number.R2 for a value over the cap, number.R1 for any other wrong value. */
@@ -69,14 +69,14 @@ final class Number
         return $digits;
     }
 
-    /** The words of a whole number from 1 to 10^12 - 1, with the joins of number.R6. */
-    private static function wordsOf(int $n, Gender $gender, string $fourteen): string
+    /** The words of the 12 digits `$digits`, from the largest class down, with the joins of number.R6. Each class is three digits, so no int holds the whole number (32-bit PHP). */
+    private static function wordsOf(string $digits, Gender $gender, string $fourteen): string
     {
         $groups = [];
-        foreach (self::CLASSES as [$power, $one, $plural]) {
-            $value = \intdiv($n, $power) % 1000;
+        foreach (self::CLASSES as $k => [, $one, $plural]) {
+            $value = (int) \substr($digits, 3 * $k, 3);
             if ($value > 0) {
-                $scale = $power <= 1000 ? $gender : Gender::Masculine;
+                $scale = $k >= 2 ? $gender : Gender::Masculine;
                 $text = $value === 1 && $one !== '' ? $one : self::classWords($value, $scale, $fourteen) . $plural;
                 $groups[] = [$value, $text];
             }

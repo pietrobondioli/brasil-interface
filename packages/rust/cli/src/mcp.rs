@@ -16,7 +16,7 @@ use serde_json::{Map, Value};
 
 use crate::call::{self, Failure, Request};
 use crate::explain;
-use crate::generated::{COMMANDS, MCP_TOOLS};
+use crate::generated::{COMMANDS, MCP_TOOLS, McpTool};
 
 const API_TOOL: &str = "api_call";
 /// The tool that also has the op `explain`, which is no spec function (DEC-360).
@@ -60,23 +60,10 @@ impl ServerHandler for Brasili {
         let tools = MCP_TOOLS
             .iter()
             .filter(|tool| tool.name != API_TOOL || self.allow_network)
-            .map(|tool| {
-                Tool::new(
-                    tool.name,
-                    tool.description.clone(),
-                    parse_schema(&tool.input_schema),
-                )
-                .with_raw_output_schema(parse_schema(&tool.output_schema))
-                .with_annotations(
-                    ToolAnnotations::new()
-                        .read_only(true)
-                        .destructive(false)
-                        .idempotent(tool.idempotent)
-                        .open_world(tool.open_world),
-                )
-            })
-            .collect();
-        std::future::ready(Ok(ListToolsResult::with_all_items(tools)))
+            .map(tool_of)
+            .collect::<Result<Vec<Tool>, ErrorData>>()
+            .map(ListToolsResult::with_all_items);
+        std::future::ready(tools)
     }
 
     fn call_tool(
@@ -149,6 +136,48 @@ fn run_tool(
     call::run(&Request { id, args, options })
 }
 
-fn parse_schema(raw: &str) -> Arc<Map<String, Value>> {
-    Arc::new(serde_json::from_str(raw).unwrap_or_default())
+/// The MCP tool of a generated tool. A schema that is not JSON fails the list, not an empty schema.
+fn tool_of(tool: &McpTool) -> Result<Tool, ErrorData> {
+    Ok(Tool::new(
+        tool.name,
+        tool.description.clone(),
+        parse_schema(&tool.input_schema)?,
+    )
+    .with_raw_output_schema(parse_schema(&tool.output_schema)?)
+    .with_annotations(
+        ToolAnnotations::new()
+            .read_only(true)
+            .destructive(false)
+            .idempotent(tool.idempotent)
+            .open_world(tool.open_world),
+    ))
+}
+
+fn parse_schema(raw: &str) -> Result<Arc<Map<String, Value>>, ErrorData> {
+    serde_json::from_str(raw).map(Arc::new).map_err(|error| {
+        ErrorData::internal_error(format!("tool schema is not JSON: {error}"), None)
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn tool(input_schema: &str, output_schema: &str) -> McpTool {
+        McpTool {
+            name: "test",
+            description: String::new(),
+            idempotent: true,
+            open_world: false,
+            input_schema: input_schema.to_owned(),
+            output_schema: output_schema.to_owned(),
+        }
+    }
+
+    #[test]
+    fn a_schema_that_is_not_json_fails_the_tool_not_an_empty_schema() {
+        assert!(tool_of(&tool("{", "{}")).is_err());
+        assert!(tool_of(&tool("{}", "{")).is_err());
+        assert!(tool_of(&tool("{}", "{}")).is_ok());
+    }
 }

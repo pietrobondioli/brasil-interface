@@ -110,6 +110,10 @@ Source: `dr-a11` (status cited: the table comes from a secondary compilation). T
 
 Exclusions (`dr-a11`): the candidates are 11 to 99 (89 codes). Out: every code ending in 0 (20, 30, 40, 50, 60, 70, 80, 90) and the 14 codes 23, 25, 26, 29, 36, 39, 52, 56, 57, 58, 59, 72, 76, 78. 89 - 8 - 14 = 67. Codes outside 11 to 99 (for example `10`) are not DDDs.
 
+## Known future change, not yet in force
+
+On 1 March 2027 the ranges of Anatel Res. 777/2025 (arts. 21-22, Acórdão 202/2025) take effect: fixed `2` to `5` (STFC, `phone.R5`), mobile `8` and `9` (SMP, `phone.R4`) and `6` (SCM). Until then the Res. 749/2022 ranges above hold, and `isValid`, `format` and `generate` follow them. No rule with a date exists yet (C-SIG-11). How to encode the change is open point 9.
+
 ## Edge cases
 
 - `""` and `"   "`: `isValid` false; `format` and `parse` raise `invalid_input`. Rule: C-SIG-1 and R1. Convention.

@@ -47,7 +47,7 @@ final class Text
         return $uf;
     }
 
-    /** A code of seven ASCII digits, or invalid_argument (ibge.R2). Text that is too long or not UTF-8 is invalid_input first (DEC-342, DEC-345). */
+    /** A code of seven ASCII digits, or invalid_argument (ibge.R2). Text over 256 code points is invalid_argument first; text that is not UTF-8 is invalid_input (C-NORM-1, DEC-342, DEC-345). */
     public static function codeOf(string $fn, mixed $value): string
     {
         if (!self::withinCap($value)) {

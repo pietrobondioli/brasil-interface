@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface"
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/internal/norm"
@@ -105,7 +106,7 @@ func Parse(value string) (string, error) {
 	const fn = "currency.parse"
 	s, ok := norm.Bounded(value)
 	if !ok {
-		return "", norm.Fail(brasilinterface.KindInvalidInput, fn, "", "currency.R23", "value is over 256 code points")
+		return "", tooLong(fn, value)
 	}
 	m := displayRe.FindStringSubmatch(s)
 	if m == nil {
@@ -123,6 +124,14 @@ func Parse(value string) (string, error) {
 		whole = "0"
 	}
 	return whole + "." + m[2], nil
+}
+
+// tooLong is the rule of a value that is not valid UTF-8 (R20) or is over the cap (R23).
+func tooLong(fn, value string) error {
+	if !utf8.ValidString(value) {
+		return norm.Fail(brasilinterface.KindInvalidInput, fn, "", "currency.R20", "value is not valid UTF-8")
+	}
+	return norm.Fail(brasilinterface.KindInvalidInput, fn, "", "currency.R23", "value is over 256 code points")
 }
 
 // reais is the integer part in words, with its currency word. Zero has none (currency.R8, R15).

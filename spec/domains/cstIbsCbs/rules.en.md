@@ -27,7 +27,7 @@ What the sources do not settle: the CST code list in the Informe's spreadsheet, 
 | `cstIbsCbs.get` | lookup | `(value: string) -> record or none` | none | none (C-NULL-1) |
 | `cstIbsCbs.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) |
 
-A record is `{code, description}`: the three-digit code and its description as printed.
+A record is `{code, description, validFrom, validUntil}`: the three-digit code, its description as printed, and its validity (`validFrom`, `validUntil`; `validUntil` is null while the row is in force).
 
 ## Normalisation
 

@@ -32,8 +32,8 @@ pub struct NbsInfo {
     pub title: String,
 }
 
-/// Drop the dots and spaces, then check nine digits with the first of them 1 (`nbs.R4`). Every
-/// shape error names `nbs.R4`.
+/// Drop the dots and spaces, then check nine digits with the first of them 1 (`nbs.R1`). Every
+/// shape error names `nbs.R1`.
 fn canonical(function: &'static str, value: &str) -> Result<String, Error> {
     let digits = norm::canonical(function, value, &SHAPE)?;
     if digits.starts_with('1') {
@@ -69,7 +69,7 @@ pub fn get(value: &str) -> Option<NbsInfo> {
 ///
 /// # Errors
 ///
-/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value breaks `nbs.R4`.
+/// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value breaks `nbs.R1`.
 pub fn format(value: &str) -> Result<String, Error> {
     Ok(mask(MASK, &canonical("nbs.format", value)?))
 }

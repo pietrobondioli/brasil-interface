@@ -291,15 +291,15 @@ public final class PixCode {
    * and the amount, txid and description are checked only when they are there.
    */
   private static void checkFields(PixCodeInput fields) {
-    if (fields == null
-        || fields.amount() == null
-        || fields.txid() == null
-        || fields.description() == null) {
+    if (fields == null) {
       throw badField("fields", "pixCode.R34");
     }
     requireText("pixKey", fields.pixKey(), PIX_KEY, "pixCode.R33", false);
     requireText("merchantName", fields.merchantName(), MERCHANT_NAME, "pixCode.R24", true);
     requireText("merchantCity", fields.merchantCity(), MERCHANT_CITY, "pixCode.R25", true);
+    if (fields.amount() == null || fields.txid() == null || fields.description() == null) {
+      throw badField("fields", "pixCode.R34");
+    }
     fields.amount().ifPresent(PixCode::checkAmount);
     fields.txid().ifPresent(t -> requireText("txid", t, TXID, "pixCode.R20", false));
     fields

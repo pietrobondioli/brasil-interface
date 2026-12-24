@@ -24,7 +24,7 @@ defmodule BrasilInterface.Suframa do
     end
   end
 
-  @doc "Return the 9-digit form (suframa.R3). The prefix and the check digit are not checked."
+  @doc "Return the 9-digit form (suframa.R3). The check digit is not checked, but a prefix of 00 is refused (suframa.R4)."
   @spec format(String.t()) :: {:ok, String.t()} | {:error, Error.t()}
   def format(value) do
     shaped("suframa.format", value)

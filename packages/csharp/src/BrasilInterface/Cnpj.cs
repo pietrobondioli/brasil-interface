@@ -64,7 +64,7 @@ public static class Cnpj
     public static string Format(string? value) =>
         Digits.Mask(MaskPattern, Canonical(value) ?? throw Normalise.Invalid("cnpj.format", value, ShapeOf));
 
-    /// <summary>The CNPJ without the punctuation; raises invalid_argument for a value that is not one.</summary>
+    /// <summary>The CNPJ without the punctuation; raises invalid_input for a value that is not one.</summary>
     public static string Parse(string? value) =>
         Canonical(value) ?? throw Normalise.Invalid("cnpj.parse", value, ShapeOf);
 

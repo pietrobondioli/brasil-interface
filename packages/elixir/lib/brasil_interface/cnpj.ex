@@ -1,7 +1,7 @@
 # Copyright 2023-2026 Pietro Bondioli
 defmodule BrasilInterface.Cnpj do
   @moduledoc """
-  CNPJ: company number, numeric or alphanumeric since 07/2026 (cnpj.R1 to cnpj.R14).
+  CNPJ: company number, numeric or alphanumeric since 07/2026 (cnpj.R1 to cnpj.R13).
 
   Letters are allowed in positions 1-12 and are upper-cased before the check.
   """

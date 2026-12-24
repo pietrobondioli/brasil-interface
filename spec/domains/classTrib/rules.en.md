@@ -27,7 +27,7 @@ What the sources do not settle: the exact version (v1.70 or v1.71), and the code
 | `classTrib.get` | lookup | `(value: string) -> record or none` | none | none (C-NULL-1) |
 | `classTrib.isValid` | predicate | `(value: string) -> bool` | none | none (returns `false`) |
 
-A record is `{code, description, cst}`: the six-digit code, its description as printed, and its CST code (the first three digits).
+A record is `{code, description, cst, validFrom, validUntil}`: the six-digit code, its description as printed, its CST code (the first three digits), and its validity (`validFrom`, `validUntil`; `validUntil` is null while the row is in force).
 
 ## Normalisation
 

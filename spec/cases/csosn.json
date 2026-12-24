@@ -299,6 +299,110 @@
     "kind": "convention",
     "rule": "C-NORM-7"
    }
+  },
+  {
+   "id": "csosn.isValid.0018",
+   "fn": "csosn.isValid",
+   "args": [
+    "\t101\t"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "csosn.R2",
+    "csosn.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "tab"
+   ]
+  },
+  {
+   "id": "csosn.isValid.0019",
+   "fn": "csosn.isValid",
+   "args": [
+    " 101 "
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "csosn.R2",
+    "csosn.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "nbsp"
+   ]
+  },
+  {
+   "id": "csosn.isValid.0020",
+   "fn": "csosn.isValid",
+   "args": [
+    "1\t01"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "csosn.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   },
+   "tags": [
+    "tab",
+    "inside"
+   ]
+  },
+  {
+   "id": "csosn.isValid.0021",
+   "fn": "csosn.isValid",
+   "args": [
+    "                                                                                                                                                                                                                                                             101"
+   ],
+   "expect": {
+    "returns": true
+   },
+   "rules": [
+    "csosn.R2",
+    "csosn.R3"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [
+    "cap-edge"
+   ]
+  },
+  {
+   "id": "csosn.isValid.0022",
+   "fn": "csosn.isValid",
+   "args": [
+    "                                                                                                                                                                                                                                                              101"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "csosn.R1"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [
+    "cap-edge"
+   ]
   }
  ]
 }

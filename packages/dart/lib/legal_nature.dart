@@ -63,7 +63,7 @@ String? getDescription(String value) => get(value)?.description;
 String format(String value) =>
     mask('ddd-d', canonicalOrThrow('legalNature.format', value, _shape));
 
-/// The 4-digit canonical form of [value] (R13). Checks the shape only, not the
+/// The 4-digit canonical form of [value] (R12). Checks the shape only, not the
 /// table.
 String parse(String value) =>
     canonicalOrThrow('legalNature.parse', value, _shape);
