@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 use SebastianBergmann\CodeCoverage\CodeCoverage;
 use SebastianBergmann\CodeCoverage\Report\Clover;
+use PHPUnit\Runner\Version;
 use SebastianBergmann\CodeCoverage\Report\Xml\Facade;
 
 require __DIR__ . '/../vendor/autoload.php';
@@ -166,16 +167,6 @@ for ($i = 1; $i < SHARDS; $i++) {
     $merged->merge(load("{$cov}/{$i}.cov"));
 }
 
-if ($infection !== null) {
-    if (!is_dir($infection . '/coverage-xml')) {
-        mkdir($infection . '/coverage-xml', 0777, true);
-    }
-    (new Facade('12.5.50'))->process($merged, $infection . '/coverage-xml');
-    junit(array_map(static fn(int $i): string => "{$cov}/{$i}.junit.xml", range(0, SHARDS - 1)), $infection . '/junit.xml');
-    printf("covered: %d tests in %d shards written to %s\n", count($names), SHARDS, $argv[1]);
-    exit(0);
-}
-
 (new Clover())->process($merged, $root . '/build/clover.xml');
 
 $total = conditionals($root . '/build/clover.xml');
@@ -186,6 +177,16 @@ for ($i = 0; $i < SHARDS; $i++) {
             exit(1);
         }
     }
+}
+
+if ($infection !== null) {
+    if (!is_dir($infection . '/coverage-xml')) {
+        mkdir($infection . '/coverage-xml', 0777, true);
+    }
+    (new Facade(Version::id()))->process($merged, $infection . '/coverage-xml');
+    junit(array_map(static fn(int $i): string => "{$cov}/{$i}.junit.xml", range(0, SHARDS - 1)), $infection . '/junit.xml');
+    printf("covered: %d tests in %d shards written to %s\n", count($names), SHARDS, $argv[1]);
+    exit(0);
 }
 
 printf("covered: %d tests in %d shards merged into build/clover.xml\n", count($names), SHARDS);

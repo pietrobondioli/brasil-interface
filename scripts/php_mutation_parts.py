@@ -8,6 +8,10 @@ counting lines put two of them alone in parts, with no mutant. Files go largest 
 so far (ties: the lowest part, then the path), so the split is a pure function of the files and every job computes the
 same one. A part with no file is an error, not an empty list: Infection would mutate everything.
 
+The paths are absolute and real. Infection matches a positional path as an unanchored regex on each file's real path, so
+a relative "src/Date.php" also matches "apis/src/Date.php", and the file would run in two parts. An absolute path holds
+the whole directory, so it matches its own file only.
+
 Usage: python3 -I scripts/php_mutation_parts.py K/N [PHP_DIR]   (K counts from 0; PHP_DIR defaults to packages/php)
 """
 
@@ -52,15 +56,21 @@ def parts(php: Path, count: int) -> list[list[str]]:
     return [sorted(group) for group in groups]
 
 
+def part_paths(php: Path, part: int, count: int) -> list[str]:
+    """Return the absolute real paths of part K of N, the positional paths Infection gets."""
+    php = php.resolve()
+    return [str(php / name) for name in parts(php, count)[part]]
+
+
 def main(argv: list[str]) -> int:
-    """Print the files of part K/N; return 1, and print nothing, when that part has no file."""
+    """Print the paths of part K/N; return 1, and print nothing, when that part has no file."""
     part, count = (int(number) for number in argv[1].split("/", 1))
     php = Path(argv[2]) if argv[2:] else PHP
-    files = parts(php, count)[part]
-    if not files:
+    paths = part_paths(php, part, count)
+    if not paths:
         sys.stderr.write(f"php_mutation_parts: part {part} of {count} has no file\n")
         return 1
-    sys.stdout.write("\n".join(files) + "\n")
+    sys.stdout.write("\n".join(paths) + "\n")
     return 0
 
 

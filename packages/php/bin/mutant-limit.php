@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 register_shutdown_function(static function (): void {
     $error = error_get_last();
-    if ($error !== null && str_contains($error['message'], 'memory')) {
+    if ($error !== null && $error['type'] === E_ERROR && str_starts_with($error['message'], 'Allowed memory size of')) {
         exit(1);
     }
 });

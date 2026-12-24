@@ -1,10 +1,16 @@
 """The PHP mutation parts: each source file in exactly one part, the same split every time, about the same work."""
 
 import json
+import re
 from pathlib import Path
 
 import pytest
-from php_mutation_parts import PHP, main, parts, sources, statements
+from php_mutation_parts import PHP, main, part_paths, parts, sources, statements
+
+
+def infection_selects(positional: list[str], real_path: str) -> bool:
+    """Infection's rule for a positional path: an unanchored match of the escaped path on the file's real path."""
+    return any(re.search(re.escape(path), real_path) for path in positional)
 
 
 def php_tree(tmp_path: Path, directories: list[str], files: dict[str, str]) -> Path:
@@ -22,6 +28,25 @@ def test_every_source_file_is_in_exactly_one_part(count: int) -> None:
     joined = [name for part in split for name in part]
     assert len(split) == count
     assert sorted(joined) == sources(PHP), "a file is missing or in two parts"
+
+
+@pytest.mark.parametrize("count", [1, 5])
+def test_infection_selects_every_source_in_exactly_one_part(count: int) -> None:
+    # Infection's own matching rule, on the paths the parts pass it: no file twice, no file left out.
+    php = PHP.resolve()
+    positional = [part_paths(php, part, count) for part in range(count)]
+    for name in sources(php):
+        real = str((php / name).resolve())
+        selected = [part for part, paths in enumerate(positional) if infection_selects(paths, real)]
+        assert len(selected) == 1, f"{name} is selected by parts {selected} of {count}"
+
+
+def test_a_relative_path_also_selects_a_file_with_the_same_suffix(tmp_path: Path) -> None:
+    # Why the parts pass absolute paths: "src/Date.php" matches apis/src/Date.php too (Gemini review, PR 84).
+    php = php_tree(tmp_path, ["src", "apis/src"], {"src/Date.php": "<?php\n", "apis/src/Date.php": "<?php\n"})
+    apis = str((php / "apis/src/Date.php").resolve())
+    assert infection_selects(["src/Date.php"], apis)
+    assert not infection_selects([str((php / "src/Date.php").resolve())], apis)
 
 
 def test_the_sources_are_read_from_infection_config(tmp_path: Path) -> None:
