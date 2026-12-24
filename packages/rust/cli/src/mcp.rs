@@ -178,5 +178,6 @@ mod tests {
     fn a_schema_that_is_not_json_fails_the_tool_not_an_empty_schema() {
         assert!(tool_of(&tool("{", "{}")).is_err());
         assert!(tool_of(&tool("{}", "{")).is_err());
+        assert!(tool_of(&tool("{}", "{}")).is_ok());
     }
 }
