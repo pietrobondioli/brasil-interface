@@ -14,6 +14,7 @@ public class EvalRecordTests
 
     [Theory]
     [InlineData("\"pixKey\":\"a b\",\"merchantCity\":5", "pixCode.R33", "pixKey")]
+    [InlineData("\"pixKey\":\"a b\"", "pixCode.R33", "pixKey")]
     [InlineData("\"pixKey\":\"\",\"amount\":10", "pixCode.R33", "pixKey")]
     [InlineData("\"merchantName\":\"Fulano\",\"merchantCity\":\"BRASILIA\"", "pixCode.R34", "pixKey")]
     [InlineData(Head + ",\"amount\":\"1.234\",\"txid\":5", "pixCode.R22", "amount")]
