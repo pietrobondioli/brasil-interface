@@ -7,6 +7,32 @@ namespace BrasilInterface.Tests;
 /// <summary>Rule behaviour the spec cases do not reach: boundaries, tie-breaks, accent folding, null options and Pix tampering.</summary>
 public class RuleTests
 {
+    [Fact]
+    public void TheYearBoundsTheUfHoldAndTheNationalScopeNameTheirRules()
+    {
+        Assert.Equal("date.R16", Thrown(() => BrDate.GetHolidays(0)).Rule);
+        Assert.Contains(BrDate.GetHolidays(1), h => h.Date == "0001-01-01");
+        Assert.True(BrDate.IsHoliday("0001-01-01"));
+        Assert.Equal(BrDate.DifferenceInBusinessDays("2026-12-23", "2026-12-28"), BrDate.DifferenceInBusinessDays("2026-12-23", "2026-12-28", null));
+        Assert.Contains(BrDate.GetHolidays(2026), h => h.Date == "2026-12-25" && h.Scope == "BR");
+
+        BrasilInterfaceException hold = Thrown(() => BrDate.IsHoliday("2026-12-25", new BrDate.IsHolidayOptions { Uf = "ES" }));
+        Assert.Equal(ErrorKind.Unsupported, hold.Kind);
+        Assert.Equal("date.R7", hold.Rule);
+    }
+
+    [Fact]
+    public void BusinessDayFunctionsTreatNullOptionsAsAbsentAndNameTheirRules()
+    {
+        Assert.Equal(BrDate.IsBusinessDay("2026-12-23"), BrDate.IsBusinessDay("2026-12-23", null));
+        Assert.Equal(BrDate.AddBusinessDays("2026-12-23", 1), BrDate.AddBusinessDays("2026-12-23", 1, null));
+        Assert.Equal(BrDate.SubBusinessDays("2026-12-23", 1), BrDate.SubBusinessDays("2026-12-23", 1, null));
+
+        Assert.Equal("date.R2", Thrown(() => BrDate.AddBusinessDays("2026-02-30", 1)).Rule);
+        Assert.Equal("date.R18", Thrown(() => BrDate.AddBusinessDays("9999-12-31", 1)).Rule);
+        Assert.Equal("date.R19", Thrown(() => BrDate.SubBusinessDays("0001-01-01", 1)).Rule);
+    }
+
     private static BrasilInterfaceException Thrown(Action action) => Assert.Throws<BrasilInterfaceException>(action);
 
     // Good Friday, two days before the Easter of published tables, over several centuries.

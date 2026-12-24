@@ -5,6 +5,14 @@ namespace BrasilInterface.Tests;
 /// <summary>number.convertToWords: the classes and joins, the options, and the raise of each rule.</summary>
 public class NumberTests
 {
+    [Fact]
+    public void ANonDigitValueNamesRuleR1()
+    {
+        var e = Assert.Throws<BrasilInterfaceException>(() => Number.ConvertToWords("1.5"));
+        Assert.Equal(ErrorKind.InvalidInput, e.Kind);
+        Assert.Equal("number.R1", e.Rule);
+    }
+
     private static readonly Number.ConvertToWordsOptions Feminine = new() { Gender = Gender.Feminine };
     private static readonly Number.ConvertToWordsOptions Catorze = new() { Fourteen = Fourteen.Catorze };
 

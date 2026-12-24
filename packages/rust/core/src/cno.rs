@@ -117,4 +117,14 @@ mod tests {
         assert_eq!(parse("2123456789160").unwrap_err().rule, "cno.R1");
         assert_eq!(parse(&"1".repeat(257)).unwrap_err().rule, "cno.R1");
     }
+
+    #[test]
+    fn explains_the_sum_as_tens_and_units() {
+        let mut recorder = Recorder::default();
+        explain("212345678916", &mut recorder).unwrap();
+        assert!(recorder.checks[0].steps.iter().any(|step| matches!(
+            step,
+            crate::explain::Step::Note { text, .. } if text == "tens and units of 213: 1 + 3 = 4"
+        )));
+    }
 }

@@ -9,7 +9,7 @@ defmodule BrasilInterface.CpfTest do
     assert Cpf.valid?(" 186 515 909 38 ")
     refute Cpf.valid?("172.868.097-26")
     refute Cpf.valid?("11111111111")
-    refute Cpf.valid?(52_998_224_725)
+    refute Cpf.valid?(61_200_000_030)
   end
 
   test "format masks the value and obfuscates on request" do

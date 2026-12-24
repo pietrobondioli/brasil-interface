@@ -82,8 +82,8 @@ Exemplo trabalhado (`35503082299999999000191000000000012326100000045674`, de `dr
 - O `id` com o prefixo, `NFS35503082299999999000191000000000012326100000045674` (53 caracteres): inválido (R1). A chave não tem o prefixo.
 - Chave de 49 ou 51 caracteres: inválida (R1). Sem preenchimento, sem corte.
 - `"35503082299999999000191000000000012326100000045674"` (válida, ver Exemplos).
-- CPF do emitente `355030821000529982247250000000000001260700001A1B22` (posição 9 `1`, posições 10-12 `000`): válido (R5, R8).
-- CPF do emitente sem os zeros, `355030821123529982247250000000000001260700001A1B20` (posições 10-12 diferentes de `000`; dígito 0 está correto): inválido (R5).
+- CPF do emitente `355030821000600000000600000000000001260700001A1B22` (posição 9 `1`, posições 10-12 `000`): válido (R5, R8).
+- CPF do emitente sem os zeros, `355030821123600000000600000000000001260700001A1B20` (posições 10-12 diferentes de `000`; dígito 0 está correto): inválido (R5).
 - CNPJ do emitente com letras, `35503082212ABC34501DE350000000000001260700001A1B23` (posições 10-23 `12ABC34501DE35`, letras nas 10-21, dígitos nas 22-23): válido (R5, R6, R8).
 - Letra nas posições 1-9 ou 24-40, por exemplo `A5503082...`: inválido (R4). Convenção.
 - Posição 9 igual a `3`: inválida (R5). Só `1` e `2` são tipos de identificador federal (dr-a16).
@@ -100,7 +100,7 @@ Exemplo trabalhado (`35503082299999999000191000000000012326100000045674`, de `dr
 | `35503082299999999000191000000000012326100000045674` | getInfo | `{municipalityCode: "3550308", environment: "2", federalIdKind: "2", federalId: "99999999000191", number: "0000000000123", yearMonth: "2026-10", series: "00000", randomCode: "4567", checkDigit: "4"}` | R9, R10 | secondary | leiaute de `nfse-nt-009-2026` §2.17 |
 | `35503082212ABC34501DE350000000000001260700001A1B23` | isValid | true | R5, R6, R8 | derived | CNPJ do emitente com letras, calculado com R8 |
 | `35503082212ABC34501DE350000000000001260700001A1B23` | getInfo | `{municipalityCode: "3550308", environment: "2", federalIdKind: "2", federalId: "12ABC34501DE35", number: "0000000000001", yearMonth: "2026-07", series: "00001", randomCode: "A1B2", checkDigit: "3"}` | R9, R10 | derived | leiaute de `nfse-nt-009-2026` §2.17 |
-| `355030821000529982247250000000000001260700001A1B22` | isValid | true | R5, R8 | derived | CPF do emitente, calculado com R8 |
+| `355030821000600000000600000000000001260700001A1B22` | isValid | true | R5, R8 | derived | CPF do emitente, calculado com R8 |
 | `31062001251235800000112230000000173023019580208160` | isValid | false | R8 | derived | um guia o dá como válido; o dígito verificador é 7, não 0 |
 | `NFS35503082299999999000191000000000012326100000045674` | isValid | false | R1 | convention | 53 caracteres |
 | `35503082299999999000191000000000012326100000045674` | parse | mesma string | R11 | convention | C-NORM-6 |

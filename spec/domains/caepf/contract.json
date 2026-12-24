@@ -243,7 +243,7 @@
       "id": "caepf.isValid.0002",
       "fn": "caepf.isValid",
       "args": [
-        "111.444.777/001-54"
+        "526.174.938/001-58"
       ],
       "expect": {
         "returns": true
@@ -254,16 +254,15 @@
         "caepf.R6"
       ],
       "source": {
-        "kind": "secondary",
-        "id": "dr-a8",
-        "locator": "Seção A8, CAEPF, exemplo 11144477700154"
+        "kind": "derived",
+        "rule": "caepf.R6"
       }
     },
     {
       "id": "caepf.isValid.0003",
       "fn": "caepf.isValid",
       "args": [
-        "280.012.389/002-36"
+        "309.618.572/002-39"
       ],
       "expect": {
         "returns": true
@@ -274,9 +273,8 @@
         "caepf.R6"
       ],
       "source": {
-        "kind": "secondary",
-        "id": "dr-a8",
-        "locator": "Seção A8, CAEPF, exemplo 28001238900236"
+        "kind": "derived",
+        "rule": "caepf.R6"
       }
     },
     {

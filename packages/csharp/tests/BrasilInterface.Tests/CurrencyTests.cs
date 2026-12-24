@@ -6,6 +6,21 @@ namespace BrasilInterface.Tests;
 public class CurrencyTests
 {
     [Theory]
+    [InlineData("100", "cem reais")]
+    [InlineData("1", "um real")]
+    public void AWholeAmountIsWrittenWithTheRealAndTheSingularAndTheHundredForm(string value, string words) =>
+        Assert.Equal(words, Currency.ConvertToWords(value));
+
+    [Fact]
+    public void AnIntegerPartOfOneTrillionIsOutOfRangeAndAMalformedFormatNamesRuleR1()
+    {
+        var over = Assert.Throws<BrasilInterfaceException>(() => Currency.ConvertToWords("1000000000000"));
+        Assert.Equal(ErrorKind.OutOfRange, over.Kind);
+        Assert.Equal("currency.R16", over.Rule);
+        Assert.Equal("currency.R1", Assert.Throws<BrasilInterfaceException>(() => Currency.Format("1,5")).Rule);
+    }
+
+    [Theory]
     [InlineData("R$ 1.234,56", "1234.56")]
     [InlineData("1.234,56", "1234.56")]
     [InlineData("1234,56", "1234.56")]

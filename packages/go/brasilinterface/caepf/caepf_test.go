@@ -30,7 +30,7 @@ func wantError(t *testing.T, err error, kind brasilinterface.Kind, fn, rule stri
 func TestIsValid(t *testing.T) {
 	t.Parallel()
 	for _, v := range []string{
-		sample, "111.444.777/001-54", "280.012.389/002-36", "000.000.000/006-16",
+		sample, "526.174.938/001-58", "309.618.572/002-39", "000.000.000/006-16",
 		"000.000.000/018-42", "123.456.789/999-78", " 123 456 789 001 00 ", "12345678900100",
 		"00000000000616", // dv1 is 0 because its remainder is 10
 	} {

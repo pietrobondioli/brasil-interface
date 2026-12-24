@@ -148,7 +148,7 @@
    "id": "nfseKey.isValid.0003",
    "fn": "nfseKey.isValid",
    "args": [
-    "355030821000529982247250000000000001260700001A1B22"
+    "355030821000600000000600000000000001260700001A1B22"
    ],
    "expect": {
     "returns": true
@@ -333,6 +333,23 @@
    "source": {
     "kind": "convention",
     "rule": "C-NORM-8"
+   }
+  },
+  {
+   "id": "nfseKey.isValid.0014",
+   "fn": "nfseKey.isValid",
+   "args": [
+    "35503082212ABC34501DEA50000000000001260700001A1B20"
+   ],
+   "expect": {
+    "returns": false
+   },
+   "rules": [
+    "nfseKey.R5"
+   ],
+   "source": {
+    "kind": "derived",
+    "rule": "nfseKey.R5"
    }
   },
   {

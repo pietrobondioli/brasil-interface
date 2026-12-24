@@ -42,6 +42,14 @@ class JsonTest {
   }
 
   @Test
+  void whitespaceAroundEveryTokenOfAnObjectOrArrayIsSkipped() {
+    assertEquals(Map.of(), Json.parseOrNone("{ }"));
+    assertEquals(Map.of("a", 1.0), Json.parseOrNone("{\"a\" : 1 }"));
+    assertEquals(List.of(), Json.parseOrNone("[ ]"));
+    assertEquals(List.of(1.0), Json.parseOrNone("[1 ]"));
+  }
+
+  @Test
   void replyNestedOver100LevelsIsNone() {
     assertNotSame(Json.NONE, Json.parseOrNone("[".repeat(100) + "]".repeat(100)));
     assertSame(Json.NONE, Json.parseOrNone("[".repeat(101) + "]".repeat(101)));

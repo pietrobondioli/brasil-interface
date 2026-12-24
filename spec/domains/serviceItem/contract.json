@@ -971,6 +971,25 @@
         "kind": "convention",
         "rule": "C-NORM-2"
       }
+    },
+    {
+      "id": "serviceItem.isValid.0029",
+      "fn": "serviceItem.isValid",
+      "args": [
+        "14.01"
+      ],
+      "expect": {
+        "returns": true
+      },
+      "rules": [
+        "serviceItem.R1",
+        "serviceItem.R2"
+      ],
+      "source": {
+        "kind": "official",
+        "id": "lc-116-2003",
+        "locator": "lista anexa, 14.01 Lubrificação, limpeza, lustração, revisão, carga e recarga, conserto"
+      }
     }
   ]
 }

@@ -119,7 +119,7 @@
       "provenance": "convention",
       "sources": []
     },
-    {
+      {
       "id": "legalProcess.R8",
       "text": {
         "pt-BR": "`format` devolve a máscara `NNNNNNN-DD.AAAA.J.TR.OOOO` para um valor que cumpre R1 e R2. Não roda R4 (C-SIG-2).",
@@ -316,7 +316,7 @@
       "id": "legalProcess.isValid.0001",
       "fn": "legalProcess.isValid",
       "args": [
-        "0122386-69.2025.1.00.0000"
+        "7244320-69.2025.1.00.0000"
       ],
       "expect": {
         "returns": true
@@ -327,9 +327,8 @@
         "legalProcess.R4"
       ],
       "source": {
-        "kind": "secondary",
-        "id": "dr-a19",
-        "locator": "section A19 (STF number, ADI 7898)"
+        "kind": "derived",
+        "rule": "legalProcess.R4"
       }
     },
     {
@@ -355,7 +354,7 @@
       "id": "legalProcess.isValid.0003",
       "fn": "legalProcess.isValid",
       "args": [
-        "0000100-34.2008.9.21.0000"
+        "8676168-34.2008.9.21.0000"
       ],
       "expect": {
         "returns": true
@@ -366,9 +365,8 @@
         "legalProcess.R4"
       ],
       "source": {
-        "kind": "secondary",
-        "id": "dr-a19",
-        "locator": "section A19 (br-validators vector, its reference 17)"
+        "kind": "derived",
+        "rule": "legalProcess.R4"
       }
     },
     {
@@ -411,7 +409,7 @@
       "id": "legalProcess.isValid.0006",
       "fn": "legalProcess.isValid",
       "args": [
-        "0122386-00.2025.1.00.0000"
+        "7244320-00.2025.1.00.0000"
       ],
       "expect": {
         "returns": false
@@ -519,7 +517,7 @@
       "id": "legalProcess.isValid.0012",
       "fn": "legalProcess.isValid",
       "args": [
-        "01223866920251000000"
+        "72443206920251000000"
       ],
       "expect": {
         "returns": true
@@ -537,7 +535,7 @@
       "id": "legalProcess.isValid.0013",
       "fn": "legalProcess.isValid",
       "args": [
-        "0122386-53.2025.0.00.0000"
+        "7244320-53.2025.0.00.0000"
       ],
       "expect": {
         "returns": true
@@ -555,7 +553,7 @@
       "id": "legalProcess.isValid.0014",
       "fn": "legalProcess.isValid",
       "args": [
-        " 0122386-69.2025.1.00.0000 "
+        " 7244320-69.2025.1.00.0000 "
       ],
       "expect": {
         "returns": true
@@ -573,7 +571,7 @@
       "id": "legalProcess.isValid.0015",
       "fn": "legalProcess.isValid",
       "args": [
-        "0122386/69.2025.1.00.0000"
+        "7244320/69.2025.1.00.0000"
       ],
       "expect": {
         "returns": false
@@ -590,7 +588,7 @@
       "id": "legalProcess.isValid.0016",
       "fn": "legalProcess.isValid",
       "args": [
-        "0122386-69.2025.1.00.000"
+        "7244320-69.2025.1.00.000"
       ],
       "expect": {
         "returns": false
@@ -607,7 +605,7 @@
       "id": "legalProcess.isValid.0017",
       "fn": "legalProcess.isValid",
       "args": [
-        "0122386-69.2025.1.0A.0000"
+        "7244320-69.2025.1.0A.0000"
       ],
       "expect": {
         "returns": false
@@ -624,7 +622,7 @@
       "id": "legalProcess.isValid.0018",
       "fn": "legalProcess.isValid",
       "args": [
-        "０１２２３８６-６９.2025.1.00.0000"
+        "８２５２８３１-３９.2025.1.00.0000"
       ],
       "expect": {
         "returns": false
@@ -675,10 +673,10 @@
       "id": "legalProcess.format.0001",
       "fn": "legalProcess.format",
       "args": [
-        "01223866920251000000"
+        "72443206920251000000"
       ],
       "expect": {
-        "returns": "0122386-69.2025.1.00.0000"
+        "returns": "7244320-69.2025.1.00.0000"
       },
       "rules": [
         "legalProcess.R8"
@@ -709,10 +707,10 @@
       "id": "legalProcess.format.0003",
       "fn": "legalProcess.format",
       "args": [
-        " 0122386-69.2025.1.00.0000 "
+        " 7244320-69.2025.1.00.0000 "
       ],
       "expect": {
-        "returns": "0122386-69.2025.1.00.0000"
+        "returns": "7244320-69.2025.1.00.0000"
       },
       "rules": [
         "legalProcess.R8"
@@ -726,7 +724,7 @@
       "id": "legalProcess.format.0004",
       "fn": "legalProcess.format",
       "args": [
-        "0122386-69.2025.1.00.000"
+        "7244320-69.2025.1.00.000"
       ],
       "expect": {
         "error": {
@@ -746,7 +744,7 @@
       "id": "legalProcess.format.0005",
       "fn": "legalProcess.format",
       "args": [
-        "0122386/69.2025.1.00.0000"
+        "7244320/69.2025.1.00.0000"
       ],
       "expect": {
         "error": {
@@ -882,10 +880,10 @@
       "id": "legalProcess.parse.0001",
       "fn": "legalProcess.parse",
       "args": [
-        "0122386-69.2025.1.00.0000"
+        "7244320-69.2025.1.00.0000"
       ],
       "expect": {
-        "returns": "01223866920251000000"
+        "returns": "72443206920251000000"
       },
       "rules": [
         "legalProcess.R1",
@@ -893,9 +891,8 @@
         "legalProcess.R10"
       ],
       "source": {
-        "kind": "secondary",
-        "id": "dr-a19",
-        "locator": "section A19 (STF number, ADI 7898)"
+        "kind": "derived",
+        "rule": "legalProcess.R4"
       },
       "tags": [
         "masked"
@@ -905,10 +902,10 @@
       "id": "legalProcess.parse.0002",
       "fn": "legalProcess.parse",
       "args": [
-        " 0122386-69.2025.1.00.0000 "
+        " 7244320-69.2025.1.00.0000 "
       ],
       "expect": {
-        "returns": "01223866920251000000"
+        "returns": "72443206920251000000"
       },
       "rules": [
         "legalProcess.R2",
@@ -926,10 +923,10 @@
       "id": "legalProcess.parse.0003",
       "fn": "legalProcess.parse",
       "args": [
-        "0122386 69 2025 1 00 0000"
+        "7244320 69 2025 1 00 0000"
       ],
       "expect": {
-        "returns": "01223866920251000000"
+        "returns": "72443206920251000000"
       },
       "rules": [
         "legalProcess.R2"
@@ -946,10 +943,10 @@
       "id": "legalProcess.parse.0004",
       "fn": "legalProcess.parse",
       "args": [
-        "01223866920251000000"
+        "72443206920251000000"
       ],
       "expect": {
-        "returns": "01223866920251000000"
+        "returns": "72443206920251000000"
       },
       "rules": [
         "legalProcess.R10"
@@ -963,10 +960,10 @@
       "id": "legalProcess.parse.0005",
       "fn": "legalProcess.parse",
       "args": [
-        "0122386-00.2025.1.00.0000"
+        "7244320-00.2025.1.00.0000"
       ],
       "expect": {
-        "returns": "01223860020251000000"
+        "returns": "72443200020251000000"
       },
       "rules": [
         "legalProcess.R10"
@@ -980,19 +977,18 @@
       "id": "legalProcess.parse.0006",
       "fn": "legalProcess.parse",
       "args": [
-        "0000100-34.2008.9.21.0000"
+        "8676168-34.2008.9.21.0000"
       ],
       "expect": {
-        "returns": "00001003420089210000"
+        "returns": "86761683420089210000"
       },
       "rules": [
         "legalProcess.R1",
         "legalProcess.R10"
       ],
       "source": {
-        "kind": "secondary",
-        "id": "dr-a19",
-        "locator": "section A19 (STF number, ADI 7898)"
+        "kind": "derived",
+        "rule": "legalProcess.R4"
       },
       "tags": [
         "leading-zeros"
@@ -1002,7 +998,7 @@
       "id": "legalProcess.parse.0007",
       "fn": "legalProcess.parse",
       "args": [
-        "0122386/69.2025.1.00.0000"
+        "7244320/69.2025.1.00.0000"
       ],
       "expect": {
         "error": {
@@ -1022,7 +1018,7 @@
       "id": "legalProcess.parse.0008",
       "fn": "legalProcess.parse",
       "args": [
-        "0122386-69.2025.1.00.000"
+        "7244320-69.2025.1.00.000"
       ],
       "expect": {
         "error": {
@@ -1042,7 +1038,7 @@
       "id": "legalProcess.parse.0009",
       "fn": "legalProcess.parse",
       "args": [
-        "0122386-69.2025.1.00.00000"
+        "7244320-69.2025.1.00.00000"
       ],
       "expect": {
         "error": {
@@ -1062,7 +1058,7 @@
       "id": "legalProcess.parse.0010",
       "fn": "legalProcess.parse",
       "args": [
-        "0122386-69.2025.1.00.000A"
+        "7244320-69.2025.1.00.000A"
       ],
       "expect": {
         "error": {
@@ -1082,7 +1078,7 @@
       "id": "legalProcess.parse.0011",
       "fn": "legalProcess.parse",
       "args": [
-        "０122386-69.2025.1.00.0000"
+        "８252831-39.2025.1.00.0000"
       ],
       "expect": {
         "error": {
@@ -1106,10 +1102,10 @@
       "id": "legalProcess.parse.0012",
       "fn": "legalProcess.parse",
       "args": [
-        "0122386-69.2025.1.00.0000　"
+        "7244320-69.2025.1.00.0000　"
       ],
       "expect": {
-        "returns": "01223866920251000000"
+        "returns": "72443206920251000000"
       },
       "rules": [
         "legalProcess.R2"
@@ -1126,10 +1122,10 @@
       "id": "legalProcess.parse.0013",
       "fn": "legalProcess.parse",
       "args": [
-        " 0122386-69.2025.1.00.0000"
+        " 7244320-69.2025.1.00.0000"
       ],
       "expect": {
-        "returns": "01223866920251000000"
+        "returns": "72443206920251000000"
       },
       "rules": [
         "legalProcess.R2"
@@ -1146,7 +1142,7 @@
       "id": "legalProcess.parse.0014",
       "fn": "legalProcess.parse",
       "args": [
-        "﻿0122386-69.2025.1.00.0000"
+        "﻿7244320-69.2025.1.00.0000"
       ],
       "expect": {
         "error": {
@@ -1170,7 +1166,7 @@
       "id": "legalProcess.parse.0015",
       "fn": "legalProcess.parse",
       "args": [
-        "\u001c0122386-69.2025.1.00.0000"
+        "\u001c7244320-69.2025.1.00.0000"
       ],
       "expect": {
         "error": {
@@ -1194,10 +1190,10 @@
       "id": "legalProcess.parse.0016",
       "fn": "legalProcess.parse",
       "args": [
-        "0122386-69.2025.1.00.0000\n"
+        "7244320-69.2025.1.00.0000\n"
       ],
       "expect": {
-        "returns": "01223866920251000000"
+        "returns": "72443206920251000000"
       },
       "rules": [
         "legalProcess.R2"
@@ -1214,10 +1210,10 @@
       "id": "legalProcess.parse.0017",
       "fn": "legalProcess.parse",
       "args": [
-        "0122386-69.2025.1.00.0000                                                                                                                                                                                                                                       "
+        "7244320-69.2025.1.00.0000                                                                                                                                                                                                                                       "
       ],
       "expect": {
-        "returns": "01223866920251000000"
+        "returns": "72443206920251000000"
       },
       "rules": [
         "legalProcess.R2"
@@ -1234,7 +1230,7 @@
       "id": "legalProcess.parse.0018",
       "fn": "legalProcess.parse",
       "args": [
-        "0122386-69.2025.1.00.0000                                                                                                                                                                                                                                        "
+        "7244320-69.2025.1.00.0000                                                                                                                                                                                                                                        "
       ],
       "expect": {
         "error": {
@@ -1303,7 +1299,7 @@
       "id": "legalProcess.parse.0021",
       "fn": "legalProcess.parse",
       "args": [
-        "0122386/69.2025.1.00.000"
+        "7244320/69.2025.1.00.000"
       ],
       "expect": {
         "error": {
@@ -1344,11 +1340,11 @@
       "id": "legalProcess.getInfo.0001",
       "fn": "legalProcess.getInfo",
       "args": [
-        "0122386-69.2025.1.00.0000"
+        "7244320-69.2025.1.00.0000"
       ],
       "expect": {
         "returns": {
-          "sequence": "0122386",
+          "sequence": "7244320",
           "checkDigits": "69",
           "year": "2025",
           "branch": "1",
@@ -1361,9 +1357,8 @@
         "legalProcess.R4"
       ],
       "source": {
-        "kind": "secondary",
-        "id": "dr-a19",
-        "locator": "section A19 (STF number, ADI 7898)"
+        "kind": "derived",
+        "rule": "legalProcess.R4"
       },
       "tags": [
         "masked"
@@ -1423,11 +1418,11 @@
       "id": "legalProcess.getInfo.0004",
       "fn": "legalProcess.getInfo",
       "args": [
-        "0000100-34.2008.9.21.0000"
+        "8676168-34.2008.9.21.0000"
       ],
       "expect": {
         "returns": {
-          "sequence": "0000100",
+          "sequence": "8676168",
           "checkDigits": "34",
           "year": "2008",
           "branch": "9",
@@ -1440,9 +1435,8 @@
         "legalProcess.R4"
       ],
       "source": {
-        "kind": "secondary",
-        "id": "dr-a19",
-        "locator": "section A19 (STF number, ADI 7898)"
+        "kind": "derived",
+        "rule": "legalProcess.R4"
       },
       "tags": [
         "leading-zeros"
@@ -1452,7 +1446,7 @@
       "id": "legalProcess.getInfo.0005",
       "fn": "legalProcess.getInfo",
       "args": [
-        "0122386-00.2025.1.00.0000"
+        "7244320-00.2025.1.00.0000"
       ],
       "expect": {
         "error": {
@@ -1518,7 +1512,7 @@
       "id": "legalProcess.getInfo.0008",
       "fn": "legalProcess.getInfo",
       "args": [
-        "0122386-69.2025.1.00.000"
+        "7244320-69.2025.1.00.000"
       ],
       "expect": {
         "error": {
@@ -1539,7 +1533,7 @@
       "id": "legalProcess.getInfo.0009",
       "fn": "legalProcess.getInfo",
       "args": [
-        "0122386/69.2025.1.00.0000"
+        "7244320/69.2025.1.00.0000"
       ],
       "expect": {
         "error": {
@@ -1560,7 +1554,7 @@
       "id": "legalProcess.getInfo.0010",
       "fn": "legalProcess.getInfo",
       "args": [
-        "0122386-69.2025.1.00.000A"
+        "7244320-69.2025.1.00.000A"
       ],
       "expect": {
         "error": {
@@ -1581,7 +1575,7 @@
       "id": "legalProcess.getInfo.0011",
       "fn": "legalProcess.getInfo",
       "args": [
-        "0122386-00.2025.1.00.000"
+        "7244320-00.2025.1.00.000"
       ],
       "expect": {
         "error": {
@@ -1779,11 +1773,11 @@
       "id": "legalProcess.getInfo.0019",
       "fn": "legalProcess.getInfo",
       "args": [
-        "0122386-96.2025.0.99.0000"
+        "7244320-96.2025.0.99.0000"
       ],
       "expect": {
         "returns": {
-          "sequence": "0122386",
+          "sequence": "7244320",
           "checkDigits": "96",
           "year": "2025",
           "branch": "0",
@@ -1807,7 +1801,7 @@
       "id": "legalProcess.parse.0023",
       "fn": "legalProcess.parse",
       "args": [
-        "0122386-69.2ा25.1.00.0000"
+        "7244320-69.2ा25.1.00.0000"
       ],
       "expect": {
         "error": {
@@ -1827,7 +1821,7 @@
       "id": "legalProcess.parse.0024",
       "fn": "legalProcess.parse",
       "args": [
-        "0122386-69.2²25.1.00.0000"
+        "7244320-69.2²25.1.00.0000"
       ],
       "expect": {
         "error": {
@@ -1847,7 +1841,7 @@
       "id": "legalProcess.parse.0025",
       "fn": "legalProcess.parse",
       "args": [
-        "0122386-69.2🙂25.1.00.0000"
+        "7244320-69.2🙂25.1.00.0000"
       ],
       "expect": {
         "error": {
@@ -1867,7 +1861,7 @@
       "id": "legalProcess.parse.0026",
       "fn": "legalProcess.parse",
       "args": [
-        "0122386-69.2A25.1.00.0000"
+        "7244320-69.2A25.1.00.0000"
       ],
       "expect": {
         "error": {
@@ -1887,7 +1881,7 @@
       "id": "legalProcess.parse.0027",
       "fn": "legalProcess.parse",
       "args": [
-        "0122386-69.2025.1.00.0000                                                                                                                                                                                                                                                                 "
+        "7244320-69.2025.1.00.0000                                                                                                                                                                                                                                                                 "
       ],
       "expect": {
         "error": {

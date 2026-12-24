@@ -18,7 +18,7 @@ final class LegalProcessTest extends TestCase
 
     public function testFormatRaisesInvalidInputWithTheRuleOfTheFailedCheck(): void
     {
-        $cases = [['', 'legalProcess.R1'], ['0122386-69.2025.1.00.000', 'legalProcess.R1'], ['0122386/69.2025.1.00.0000', 'legalProcess.R2']];
+        $cases = [['', 'legalProcess.R1'], ['7244320-69.2025.1.00.000', 'legalProcess.R1'], ['7244320/69.2025.1.00.0000', 'legalProcess.R2']];
         foreach ($cases as [$value, $rule]) {
             try {
                 LegalProcess::format($value);
@@ -41,12 +41,12 @@ final class LegalProcessTest extends TestCase
 
     public function testGenerateInsertsTheCheckDigitsAfterTheFirstSevenDigits(): void
     {
-        // Base 012238620251000000 has remainder 29 after `00`, so DD is 69.
-        $base = [0, 1, 2, 2, 3, 8, 6, 2, 0, 2, 5, 1, 0, 0, 0, 0, 0, 0];
+        // Base 724432020251000000 has remainder 29 after `00`, so DD is 69.
+        $base = [7, 2, 4, 4, 3, 2, 0, 2, 0, 2, 5, 1, 0, 0, 0, 0, 0, 0];
         RandomScript::use($base);
-        self::assertSame('01223866920251000000', LegalProcess::generate());
+        self::assertSame('72443206920251000000', LegalProcess::generate());
         RandomScript::use($base);
-        self::assertSame('0122386-69.2025.1.00.0000', LegalProcess::generate(formatted: true));
+        self::assertSame('7244320-69.2025.1.00.0000', LegalProcess::generate(formatted: true));
     }
 
     public function testGenerateIsAlwaysValidInBothForms(): void
@@ -59,14 +59,14 @@ final class LegalProcessTest extends TestCase
 
     public function testParseReturnsTheTwentyDigits(): void
     {
-        self::assertSame('01223866920251000000', LegalProcess::parse('0122386-69.2025.1.00.0000'));
-        self::assertSame('01223866920251000000', LegalProcess::parse(' 01223866920251000000 '));
+        self::assertSame('72443206920251000000', LegalProcess::parse('7244320-69.2025.1.00.0000'));
+        self::assertSame('72443206920251000000', LegalProcess::parse(' 72443206920251000000 '));
     }
 
     public function testParseRaisesInvalidInputWithRuleR1(): void
     {
         try {
-            LegalProcess::parse('0122386-69.2025.1.00.000');
+            LegalProcess::parse('7244320-69.2025.1.00.000');
             self::fail('parse must raise');
         } catch (BrasilInterfaceException $e) {
             self::assertSame(ErrorKind::InvalidInput, $e->kind);
@@ -77,8 +77,8 @@ final class LegalProcessTest extends TestCase
 
     public function testGetInfoSplitsEveryPartWithLeadingZeros(): void
     {
-        $info = LegalProcess::getInfo('0122386-69.2025.1.00.0000');
-        self::assertSame('0122386', $info->sequence);
+        $info = LegalProcess::getInfo('7244320-69.2025.1.00.0000');
+        self::assertSame('7244320', $info->sequence);
         self::assertSame('69', $info->checkDigits);
         self::assertSame('2025', $info->year);
         self::assertSame('1', $info->branch);
@@ -89,7 +89,7 @@ final class LegalProcessTest extends TestCase
     public function testGetInfoRaisesInvalidCheckDigitWhenModNinetySevenIsNotOne(): void
     {
         try {
-            LegalProcess::getInfo('01223866820251000000');
+            LegalProcess::getInfo('72443206820251000000');
             self::fail('getInfo must raise');
         } catch (BrasilInterfaceException $e) {
             self::assertSame(ErrorKind::InvalidCheckDigit, $e->kind);
@@ -101,7 +101,7 @@ final class LegalProcessTest extends TestCase
     public function testGetInfoRaisesInvalidInputWithRuleR1BeforeTheCheck(): void
     {
         try {
-            LegalProcess::getInfo('0122386');
+            LegalProcess::getInfo('7244320');
             self::fail('getInfo must raise');
         } catch (BrasilInterfaceException $e) {
             self::assertSame(ErrorKind::InvalidInput, $e->kind);

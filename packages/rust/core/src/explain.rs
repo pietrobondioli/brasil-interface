@@ -204,3 +204,77 @@ pub const DOMAINS: &[(&str, Explain)] = &[
     ("vin", Explain::Value(vin::explain)),
     ("voterId", Explain::Value(voter_id::explain)),
 ];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{cnpj, cpf};
+
+    fn notes(check: &Check) -> Vec<&str> {
+        check
+            .steps
+            .iter()
+            .filter_map(|step| match step {
+                Step::Note { text, .. } => Some(text.as_str()),
+                _ => None,
+            })
+            .collect()
+    }
+
+    #[test]
+    fn a_later_sum_says_when_it_reads_a_wrong_check_digit() {
+        let mut recorder = Recorder::default();
+        cnpj::explain("82694276000191", &mut recorder).unwrap();
+        assert_eq!(recorder.checks.len(), 2);
+        let said = "position 13 is read as written, and it is wrong";
+        assert!(!notes(&recorder.checks[0]).contains(&said));
+        assert!(notes(&recorder.checks[1]).contains(&said));
+    }
+
+    #[test]
+    fn a_later_sum_that_skips_the_wrong_digit_says_nothing() {
+        let term = |position| Term {
+            position: Some(position),
+            value: 0,
+            weight: 1,
+            product: 0,
+            added: 0,
+        };
+        let mut recorder = Recorder::default();
+        let wrong = Check {
+            rule: "t.R1",
+            positions: vec![5],
+            steps: vec![],
+            accepted: vec![],
+            ok: false,
+        };
+        recorder.check(|| wrong);
+        recorder.step(|| Step::Sum {
+            rule: "t.R2",
+            terms: vec![term(7)],
+            total: 0,
+        });
+        recorder.check(|| Check {
+            rule: "t.R2",
+            positions: vec![],
+            steps: vec![],
+            accepted: vec![],
+            ok: true,
+        });
+        assert_eq!(notes(&recorder.checks[1]), Vec::<&str>::new());
+    }
+
+    #[test]
+    fn a_rule_that_holds_or_fails_is_reported_as_it_is() {
+        let mut valid = Recorder::default();
+        assert!(cpf::explain("17286809725", &mut valid).unwrap().1);
+        let mut all_same = Recorder::default();
+        assert!(!cpf::explain("00000000000", &mut all_same).unwrap().1);
+        assert!(
+            all_same
+                .rules
+                .iter()
+                .any(|rule| rule.rule == "cpf.R5" && !rule.ok)
+        );
+    }
+}

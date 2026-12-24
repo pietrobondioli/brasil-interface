@@ -40,3 +40,18 @@ pub fn digits_not_all_same(count: usize) -> Vec<u32> {
     d.extend(digits(count.saturating_sub(2)));
     d
 }
+
+#[cfg(test)]
+mod tests {
+    use super::digits_not_all_same;
+
+    #[test]
+    fn digits_not_all_same_gives_digits_whose_first_two_differ() {
+        for _ in 0..2000 {
+            let d = digits_not_all_same(5);
+            assert_eq!(d.len(), 5);
+            assert!(d.iter().all(|&x| x < 10), "{d:?}");
+            assert_ne!(d[0], d[1], "{d:?}");
+        }
+    }
+}

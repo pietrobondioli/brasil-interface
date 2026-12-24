@@ -1079,6 +1079,46 @@
         "kind": "convention",
         "rule": "C-NORM-8"
       }
+    },
+    {
+      "id": "isbn.format.0012",
+      "fn": "isbn.format",
+      "args": [
+        "978030640615"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "isbn.R1"
+        }
+      },
+      "rules": [
+        "isbn.R1"
+      ],
+      "source": {
+        "kind": "derived",
+        "rule": "isbn.R1"
+      }
+    },
+    {
+      "id": "isbn.format.0013",
+      "fn": "isbn.format",
+      "args": [
+        "97803064061X7"
+      ],
+      "expect": {
+        "error": {
+          "kind": "invalid_input",
+          "rule": "isbn.R2"
+        }
+      },
+      "rules": [
+        "isbn.R2"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NORM-3"
+      }
     }
   ]
 }

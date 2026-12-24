@@ -33,8 +33,8 @@ What the sources settle: the 44-field layout, the alphabet by position, and the 
 - Separators (C-NORM-3): ASCII space only.
 - Case (C-NORM-5): ASCII `a`-`z` fold to `A`-`Z` in one step. Letters are allowed only in positions 7 to 18 (R4).
 - Length: exactly 44 after normalisation. No padding.
-- Canonical form: 44 characters, upper case, no spaces, for example `35260711222333000181550010000000011000000013`.
-- Display mask: groups of four characters separated by one space, for example `3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013`.
+- Canonical form: 44 characters, upper case, no spaces, for example `35260747300005000101550010000000011000000013`.
+- Display mask: groups of four characters separated by one space, for example `3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013`.
 
 ## Rules
 
@@ -56,21 +56,21 @@ Remainder map for R5 (no default is assumed):
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | dv | 0 | 0 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 |
 
-Worked example (`35260711222333000181550010000000011000000013`, the key of Anexo II and of `dr-a16`):
+Worked example (`35260747300005000101550010000000011000000013`, a made-up key; Anexo II of the NT gives the algorithm but no example key):
 
-- Positions 1-43 are the first 43 characters. Weights from the right are 2, 3, 4, 5, 6, 7, 8, 9, 2, … The sum is s = 349. r = 349 mod 11 = 8. dv = 11 − 8 = 3. Position 44 is `3`: valid.
+- Positions 1-43 are the first 43 characters. Weights from the right are 2, 3, 4, 5, 6, 7, 8, 9, 2, … The sum is s = 338. r = 338 mod 11 = 8. dv = 11 − 8 = 3. Position 44 is `3`: valid.
 
 Worked example with an alphanumeric CNPJ (`35260712ABC34501DE35550010000000011100000008`, issuer `12ABC34501DE35`): letters count as ASCII code minus 48, so `A` = 17, `B` = 18, `C` = 19. The first 43 characters give s = 696. r = 696 mod 11 = 3, dv = 11 − 3 = 8. Position 44 is `8`: valid.
 
 ## Edge cases
 
 - `""` and `"   "`: `isValid` false; `format`, `parse` and `getInfo` raise `invalid_input` (R1). Convention.
-- `"3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013"` (with spaces): valid. It normalises to the 44-character form (R2, R5).
-- `"3526071122233300018155001000000001100000001"` (43 characters): invalid (R1).
-- `"35260711222333000181550010000000011000000014"`: check digit 4, not 3. `isValid` false (R5). `getInfo` raises `invalid_check_digit`.
+- `"3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013"` (with spaces): valid. It normalises to the 44-character form (R2, R5).
+- `"3526074730000500010155001000000001100000001"` (43 characters): invalid (R1).
+- `"35260747300005000101550010000000011000000014"`: check digit 4, not 3. `isValid` false (R5). `getInfo` raises `invalid_check_digit`.
 - `"35260712abc34501de35550010000000011100000008"` (lower-case issuer letters): valid after R3 folds them (R4).
-- A letter in a digit position, for example position 1 (`"A5260711222333..."`): invalid (R4). Convention.
-- A CPF issuer, `35260700052998224725550010000000011100000009`: valid (R4, R5). The CPF occupies 14 positions with zeros on the left.
+- A letter in a digit position, for example position 1 (`"A5260747300005..."`): invalid (R4). Convention.
+- A CPF issuer, `35260700060000000060550010000000011100000309`: valid (R4, R5). The CPF occupies 14 positions with zeros on the left.
 - Letters I, O, U, Q and F in positions 7 to 18: accepted by R4, which follows the NT regex. The NT asks for their exclusion, not yet confirmed (open point 1).
 - Full-width or Arabic-Indic digits: invalid (C-NORM-4).
 - A value longer than 256 characters: `isValid` false without further work (C-NORM-8).
@@ -79,15 +79,15 @@ Worked example with an alphanumeric CNPJ (`35260712ABC34501DE3555001000000001110
 
 | Input | Function | Result | Rules | Case source kind | Source |
 |---|---|---|---|---|---|
-| `35260711222333000181550010000000011000000013` | isValid | true | R1, R4, R5 | derived | `nfe-ntcj-2025-001` Anexo II (s = 349, r = 8, dv = 3); same key in `dr-a16` |
-| `35260711222333000181550010000000011000000013` | getInfo | `{uf: "35", yearMonth: "2026-07", issuer: "11222333000181", model: "55", series: "001", number: "000000001", emissionType: "1", numericCode: "00000001", checkDigit: "3"}` | R6, R7 | derived | layout of `nfe-ntcj-2025-001` §5 |
-| `35260711222333000181550010000000011000000014` | isValid | false | R5 | derived | expected check digit 3 |
+| `35260747300005000101550010000000011000000013` | isValid | true | R1, R4, R5 | derived | `nfe-ntcj-2025-001` Anexo II, algorithm only (s = 338, r = 8, dv = 3); made-up key, also in the `dr-a16` copy |
+| `35260747300005000101550010000000011000000013` | getInfo | `{uf: "35", yearMonth: "2026-07", issuer: "47300005000101", model: "55", series: "001", number: "000000001", emissionType: "1", numericCode: "00000001", checkDigit: "3"}` | R6, R7 | derived | layout of `nfe-ntcj-2025-001` §5 |
+| `35260747300005000101550010000000011000000014` | isValid | false | R5 | derived | expected check digit 3 |
 | `35260712ABC34501DE35550010000000011100000008` | isValid | true | R4, R5 | derived | alphanumeric CNPJ root, computed with Anexo I and Anexo II |
 | `35260712ABC34501DE35550010000000011100000008` | getInfo | `{uf: "35", yearMonth: "2026-07", issuer: "12ABC34501DE35", model: "55", series: "001", number: "000000001", emissionType: "1", numericCode: "10000000", checkDigit: "8"}` | R4, R6 | derived | layout of `nfe-ntcj-2025-001` §5 |
-| `35260700052998224725550010000000011100000009` | isValid | true | R4, R5 | derived | CPF in the issuer positions |
-| `3526071122233300018155001000000001100000001` | isValid | false | R1 | convention | 43 characters |
-| `35260711222333000181550010000000011000000013` | format | `3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013` | R8 | convention | display |
-| `3526 0711 2223 3300 0181 5500 1000 0000 0110 0000 0013` | parse | `35260711222333000181550010000000011000000013` | R9 | convention | C-NORM-6 |
+| `35260700060000000060550010000000011100000309` | isValid | true | R4, R5 | derived | CPF in the issuer positions |
+| `3526074730000500010155001000000001100000001` | isValid | false | R1 | convention | 43 characters |
+| `35260747300005000101550010000000011000000013` | format | `3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013` | R8 | convention | display |
+| `3526 0747 3000 0500 0101 5500 1000 0000 0110 0000 0013` | parse | `35260747300005000101550010000000011000000013` | R9 | convention | C-NORM-6 |
 
 Round-trip properties (C-SIG-3): for every `x` with `parse(x)` ok, `parse(format(x)) == parse(x)` and `isValid(format(x)) == isValid(x)`.
 
