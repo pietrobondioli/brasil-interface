@@ -13,8 +13,8 @@ import 'package:brasil_interface/src/normalise.dart';
 export 'package:brasil_interface/src/errors.dart'
     show BrasilInterfaceException, ErrorKind;
 
-// C-NORM-3: the space is removed at any position; a dot counts only where it is printed (ncm.R3). A letter or a
-// symbol is invalid (R1).
+// C-NORM-3: the space is removed at any position; a dot counts only where
+// it is printed (ncm.R3). A letter or a symbol is invalid (R1).
 final Shape _shape = Shape(
   rule: 'ncm.R1',
   separators: '. ',
