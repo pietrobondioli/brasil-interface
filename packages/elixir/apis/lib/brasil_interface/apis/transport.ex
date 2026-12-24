@@ -3,13 +3,18 @@ defmodule BrasilInterface.Apis.Transport do
   @moduledoc false
   # One try of a GET over Mint (C-NET-2, C-NET-6): HTTP/1.1, passive mode, one connection per request,
   # closed after the reply in every path. One deadline covers DNS, connect, TLS, send and the reading of
-  # the reply. The retries are in BrasilInterface.Apis.Http. Nothing here calls a live service.
+  # the reply. The try runs in a process of its own, which the caller kills at the deadline (DEC-370).
+  # The retries are in BrasilInterface.Apis.Http. Nothing here calls a live service.
 
   alias BrasilInterface.Apis.Error
   alias BrasilInterface.Apis.Http
 
   # DEC-340: a 2xx or 404 body is read up to this many bytes, and must be UTF-8 (DEC-341).
   @max_body 10 * 1024 * 1024
+  # DEC-370: the kernel receive buffer of a connection. Without a limit one read can hand Mint a few MB of a
+  # chunked body, and each of its chunks becomes a response term (100 bytes or more): 243 MiB for 1 MB in
+  # 1-byte chunks. With this limit a read holds about 128 KiB, and the same body peaks at 7 to 14 MiB.
+  @recbuf 65_536
   # DEC-348: chars the transport refuses in a base URL, and a % not starting an escape.
   @refused ~r/["<>\\^`{|}\[\]]|%(?![0-9A-Fa-f]{2})/
 
@@ -17,12 +22,61 @@ defmodule BrasilInterface.Apis.Transport do
   @spec request(map(), String.t()) :: {:ok, map()} | {:error, Error.t()}
   def request(client, path) do
     deadline = System.monotonic_time(:millisecond) + client.timeout
-    base = wire(client.base_url)
-    uri = URI.parse(base)
+    caller = self()
+    ref = make_ref()
 
-    case open(uri, deadline) do
+    # The caller traps exits during the call. The try is linked to it, so it dies with the caller, and a
+    # crash in the try reaches the caller as a message, never as the caller's own exit.
+    trapping = Process.flag(:trap_exit, true)
+    pid = spawn_link(fn -> send(caller, {ref, attempt(client, path, deadline)}) end)
+    reply = await(pid, ref, client, deadline)
+    Process.flag(:trap_exit, trapping)
+    reply
+  end
+
+  # The reply of the try, or the end of it without one: at the deadline the try is killed, and a crash
+  # leaves no reply, which is network. Either way the try has exited when this returns.
+  defp await(pid, ref, client, deadline) do
+    receive do
+      {^ref, reply} ->
+        stop(pid, ref)
+        reply
+
+      {:EXIT, ^pid, _reason} ->
+        {:error, network(client)}
+    after
+      left(deadline) ->
+        stop(pid, ref)
+        {:error, timeout(client)}
+    end
+  end
+
+  # A kill is no crash, so the log stays quiet. The exit is awaited, so the socket is closed by then, and a
+  # reply the try sent before it died is in the mailbox, where it is taken out.
+  defp stop(pid, ref) do
+    Process.exit(pid, :kill)
+
+    receive do
+      {:EXIT, ^pid, _reason} -> :ok
+    end
+
+    receive do
+      {^ref, _reply} -> :ok
+    after
+      0 -> :ok
+    end
+  end
+
+  # The try: the connection, the request and the reply. The connection is closed on every path (C-NET-2).
+  # A crash is not rescued, so a bug shows in the log, and the caller gets network (see request/2).
+  defp attempt(client, path, deadline) do
+    uri =
+      client.base_url
+      |> wire()
+      |> URI.parse()
+
+    case connect(uri, deadline) do
       {:ok, conn} ->
-        # The connection is closed on every path: the reply, an error, a timeout or a raise.
         try do
           exchange(conn, client, (uri.path || "") <> path, deadline)
         after
@@ -34,84 +88,44 @@ defmodule BrasilInterface.Apis.Transport do
     end
   end
 
-  # The connection for `uri`. For https, the TCP connect (DNS included) gets the time left, and the TLS
-  # handshake then gets the time left after it: Mint.HTTP.connect/4 would give the handshake the whole
-  # timeout again, so one request could take twice its limit.
-  defp open(%URI{scheme: "http"} = uri, deadline) do
-    Mint.HTTP.connect(:http, uri.host, uri.port,
-      mode: :passive,
-      protocols: [:http1],
-      transport_opts: [
-        timeout: left(deadline),
-        send_timeout: left(deadline),
-        send_timeout_close: true
-      ]
+  # The connection to `uri`. The time left is the timeout of the connect and of the TLS handshake; the name
+  # lookup has no timeout of its own, and the caller's kill ends it (request/2). The trusted certificates
+  # are the operating system's (C-NET-2): when that store cannot be loaded, no socket is opened.
+  defp connect(%URI{scheme: "http"} = uri, deadline) do
+    Mint.HTTP.connect(
+      :http,
+      uri.host,
+      uri.port,
+      options(timeout: left(deadline), recbuf: @recbuf)
     )
   end
 
-  defp open(%URI{scheme: "https"} = uri, deadline) do
-    with {:ok, socket} <- tcp(uri.host, uri.port, deadline) do
-      tls(socket, uri.host, uri.port, deadline)
-    end
-  end
-
-  # The socket of a TCP connect. The timeout covers a name lookup too: :gen_tcp gives the resolver the time left.
-  defp tcp(host, port, deadline) do
-    {address, family} = address(host)
-
-    :gen_tcp.connect(
-      address,
-      port,
-      [
-        family,
-        :binary,
-        active: false,
-        packet: :raw,
-        send_timeout: left(deadline),
-        send_timeout_close: true
-      ],
-      left(deadline)
-    )
-  end
-
-  # The IP of an IPv4 or IPv6 literal, else the host name for the resolver (DEC-350: an IPv6 literal
-  # connects over IPv6, a name over IPv4 as before).
-  defp address(host) do
-    charlist = String.to_charlist(host)
-
-    case :inet.parse_address(charlist) do
-      {:ok, {_a, _b, _c, _d} = ip} -> {ip, :inet}
-      {:ok, {_a, _b, _c, _d, _e, _f, _g, _h} = ip} -> {ip, :inet6}
-      {:error, _reason} -> {String.to_charlist(host), :inet}
-    end
-  end
-
-  # TLS 1.2 or newer, certificates and host name checked against the operating system's trusted
-  # certificates (C-NET-2). Mint.HTTP.upgrade/6 is @doc false in Mint 1.12.1; it starts TLS on the open
-  # socket with the time left.
-  defp tls(socket, host, port, deadline) do
-    opts = [
-      mode: :passive,
-      protocols: [:http1],
-      transport_opts: [
-        timeout: left(deadline),
-        verify: :verify_peer,
-        cacerts: :public_key.cacerts_get(),
-        versions: [:"tlsv1.2", :"tlsv1.3"],
-        customize_hostname_check: [
-          match_fun: :public_key.pkix_verify_hostname_match_fun(:https)
+  defp connect(%URI{scheme: "https"} = uri, deadline) do
+    case trusted_certificates() do
+      {:ok, cacerts} ->
+        tls = [
+          timeout: left(deadline),
+          recbuf: @recbuf,
+          verify: :verify_peer,
+          cacerts: cacerts,
+          versions: [:"tlsv1.2", :"tlsv1.3"]
         ]
-      ]
-    ]
 
-    case Mint.HTTP.upgrade(:http, socket, :https, host, port, opts) do
-      {:ok, conn} ->
-        {:ok, conn}
+        Mint.HTTP.connect(:https, uri.host, uri.port, options(tls))
 
-      {:error, reason} ->
-        :gen_tcp.close(socket)
-        {:error, reason}
+      :error ->
+        {:error, :no_ca_store}
     end
+  end
+
+  defp options(transport_opts),
+    do: [mode: :passive, protocols: [:http1], transport_opts: transport_opts]
+
+  # The operating system's trusted certificates. OTP raises {failed_load_cacerts, reason} when it has none.
+  defp trusted_certificates do
+    {:ok, :public_key.cacerts_get()}
+  catch
+    :error, {:failed_load_cacerts, _reason} -> :error
   end
 
   # Sends the GET and reads the reply: the status decides once its headers are in, and only a 2xx or
@@ -167,9 +181,11 @@ defmodule BrasilInterface.Apis.Transport do
   end
 
   # The states: :waiting for a status line, :interim after a 1xx (its headers follow and are ignored),
-  # {:headers, code} after a final status, {:body, code, pieces, size} for a 2xx or 404 being read.
-  # A 1xx is not the answer: the 200 after it is (RFC 9110 15.2).
-  defp response({:status, _ref, code}, _client, _state) when code in 100..199,
+  # {:headers, code} after a final status, {:body, code, text} for a 2xx or 404 being read, where text is
+  # the bytes so far as one growing binary (DEC-340).
+  # A 1xx is not the answer: the 200 after it is (RFC 9110 15.2). A 101 is the answer: it switches the
+  # protocol, so its status is final, and it is upstream.
+  defp response({:status, _ref, code}, _client, _state) when code in 100..199 and code != 101,
     do: {:more, :interim}
 
   defp response({:status, _ref, code}, _client, _state), do: {:more, {:headers, code}}
@@ -181,26 +197,22 @@ defmodule BrasilInterface.Apis.Transport do
 
   defp response({:headers, _ref, _headers}, _client, {:headers, code})
        when code in 200..299 or code == 404,
-       do: {:more, {:body, code, [], 0}}
+       do: {:more, {:body, code, ""}}
 
   defp response({:headers, _ref, _headers}, _client, {:headers, code}),
     do: {:done, {:ok, %{status: code, text: ""}}}
 
   # Trailers of a chunked body are not read.
-  defp response({:headers, _ref, _trailers}, _client, {:body, _code, _pieces, _size} = state),
+  defp response({:headers, _ref, _trailers}, _client, {:body, _code, _text} = state),
     do: {:more, state}
 
-  defp response({:data, _ref, piece}, client, {:body, code, pieces, size}) do
-    size = size + byte_size(piece)
-
-    if size > @max_body,
+  defp response({:data, _ref, piece}, client, {:body, code, text}) do
+    if byte_size(text) + byte_size(piece) > @max_body,
       do: {:done, {:error, broken(client, "reply body is over 10 MiB")}},
-      else: {:more, {:body, code, [pieces, piece], size}}
+      else: {:more, {:body, code, text <> piece}}
   end
 
-  defp response({:done, _ref}, client, {:body, code, pieces, _size}) do
-    text = IO.iodata_to_binary(pieces)
-
+  defp response({:done, _ref}, client, {:body, code, text}) do
     if String.valid?(text),
       do: {:done, {:ok, %{status: code, text: text}}},
       else: {:done, {:error, broken(client, "reply body is not UTF-8")}}

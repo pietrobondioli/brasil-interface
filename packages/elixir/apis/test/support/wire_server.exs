@@ -34,13 +34,21 @@ defmodule BrasilInterface.Apis.WireServer do
     stall_accept(socket, parent)
   end
 
+  # A client that closes before it sends a request (a refused target) ends the handler quietly.
   defp stall(conn) do
-    {:ok, _request} = :gen_tcp.recv(conn, 0)
+    case :gen_tcp.recv(conn, 0) do
+      {:ok, _request} ->
+        :ok =
+          :gen_tcp.send(
+            conn,
+            "HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: 100\r\n\r\n["
+          )
 
-    :ok =
-      :gen_tcp.send(conn, "HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: 100\r\n\r\n[")
+        Process.sleep(30_000)
 
-    Process.sleep(30_000)
+      {:error, _reason} ->
+        :ok
+    end
   end
 
   @spec accepted_times() :: [integer()]
@@ -250,6 +258,41 @@ defmodule BrasilInterface.Apis.WireServer do
     :ok = :gen_tcp.send(conn, "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n[]")
     _closed = :gen_tcp.recv(conn, 0, 5_000)
     send(parent, :client_closed)
+  end
+
+  # Accepts one connection, whatever it sends, and reports :closed once the client has closed it.
+  @spec closed_after_accept(pid()) :: term()
+  def closed_after_accept(parent) do
+    {:ok, socket} =
+      :gen_tcp.listen(0, [:binary, active: false, reuseaddr: true, ip: {127, 0, 0, 1}])
+
+    {:ok, port} = :inet.port(socket)
+    send(parent, {:port, port})
+    {:ok, conn} = :gen_tcp.accept(socket)
+    drain_until_closed(conn)
+    send(parent, :closed)
+  end
+
+  defp drain_until_closed(conn) do
+    case :gen_tcp.recv(conn, 0) do
+      {:ok, _bytes} -> drain_until_closed(conn)
+      {:error, _reason} -> :ok
+    end
+  end
+
+  # Accepts one connection, reads its request, waits `ms`, then sends an empty 200 and closes.
+  @spec answer_after(pid(), non_neg_integer()) :: term()
+  def answer_after(parent, ms) do
+    {:ok, socket} =
+      :gen_tcp.listen(0, [:binary, active: false, reuseaddr: true, ip: {127, 0, 0, 1}])
+
+    {:ok, port} = :inet.port(socket)
+    send(parent, {:port, port})
+    {:ok, conn} = :gen_tcp.accept(socket)
+    {:ok, _request} = :gen_tcp.recv(conn, 0)
+    Process.sleep(ms)
+    _sent = :gen_tcp.send(conn, response("200 OK", "[]"))
+    :gen_tcp.close(conn)
   end
 
   @spec targets() :: [String.t()]

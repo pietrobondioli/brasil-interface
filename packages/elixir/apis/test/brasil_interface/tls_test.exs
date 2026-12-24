@@ -15,6 +15,8 @@ defmodule BrasilInterface.Apis.TlsTest do
   @san {2, 5, 29, 17}
   @basic_constraints {2, 5, 29, 19}
   @authority "brasil-interface test CA"
+  @valid {~c"250101000000Z", ~c"350101000000Z"}
+  @expired {~c"200101000000Z", ~c"210101000000Z"}
 
   setup do
     ca = authority()
@@ -34,7 +36,7 @@ defmodule BrasilInterface.Apis.TlsTest do
       File.rm(path)
     end)
 
-    {:ok, trusted: issue("localhost", ca)}
+    {:ok, trusted: issue("localhost", ca), ca: ca}
   end
 
   test "a certificate the trust store holds, for the host name in the URL, is read", %{
@@ -59,6 +61,27 @@ defmodule BrasilInterface.Apis.TlsTest do
 
     client = client(port, "localhost")
     assert {:error, %{kind: :network}} = Transport.request(client, "/x")
+  end
+
+  test "a certificate past its end date is network, even from the trusted authority", %{ca: ca} do
+    port = tls_server(issue("localhost", ca, @expired))
+
+    client = client(port, "localhost")
+    assert {:error, %{kind: :network}} = Transport.request(client, "/x")
+  end
+
+  test "no trusted store is network, and no socket is opened (C-ERR-2)" do
+    :public_key.cacerts_clear()
+    Application.put_env(:public_key, :cacerts_path, "/nonexistent/brasil-interface-ca.pem")
+    on_exit(fn -> Application.delete_env(:public_key, :cacerts_path) end)
+
+    {:ok, listen} = :gen_tcp.listen(0, [:binary, active: false, ip: {127, 0, 0, 1}])
+    {:ok, port} = :inet.port(listen)
+
+    client = client(port, "localhost")
+    assert {:error, %{kind: :network}} = Transport.request(client, "/x")
+    assert {:error, :timeout} = :gen_tcp.accept(listen, 200)
+    :gen_tcp.close(listen)
   end
 
   test "a TLS handshake that does not finish by the deadline is timeout" do
@@ -140,28 +163,29 @@ defmodule BrasilInterface.Apis.TlsTest do
   defp authority do
     key = gen_key()
 
-    {certificate(@authority, key, @authority, key, [
+    {certificate(@authority, key, @authority, key, @valid, [
        {:Extension, @basic_constraints, true, {:BasicConstraints, true, :asn1_NOVALUE}}
      ]), key}
   end
 
-  # A server certificate for `host`, signed by the authority `{_ca_der, ca_key}`. Gives its DER and key.
-  defp issue(host, {_ca_der, ca_key}) do
+  # A server certificate for `host`, signed by the authority `{_ca_der, ca_key}`, valid in `validity`.
+  # Gives its DER and key.
+  defp issue(host, {_ca_der, ca_key}, validity \\ @valid) do
     key = gen_key()
     san = [{:Extension, @san, false, [{:dNSName, String.to_charlist(host)}]}]
 
-    {certificate(host, key, @authority, ca_key, san), key}
+    {certificate(host, key, @authority, ca_key, validity, san), key}
   end
 
   defp gen_key, do: :public_key.generate_key({:rsa, 2048, 65_537})
 
-  defp certificate(subject, key, issuer, issuer_key, extensions) do
+  defp certificate(subject, key, issuer, issuer_key, {not_before, not_after}, extensions) do
     {:RSAPrivateKey, _version, modulus, exponent, _d, _p, _q, _e1, _e2, _c, _other} = key
 
     tbs =
       {:OTPTBSCertificate, :v3, System.unique_integer([:positive]),
        {:SignatureAlgorithm, @sha256_rsa, :asn1_NOVALUE}, name(issuer),
-       {:Validity, {:utcTime, ~c"250101000000Z"}, {:utcTime, ~c"350101000000Z"}}, name(subject),
+       {:Validity, {:utcTime, not_before}, {:utcTime, not_after}}, name(subject),
        {:OTPSubjectPublicKeyInfo, {:PublicKeyAlgorithm, @rsa, :NULL},
         {:RSAPublicKey, modulus, exponent}}, :asn1_NOVALUE, :asn1_NOVALUE, extensions}
 

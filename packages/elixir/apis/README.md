@@ -13,7 +13,7 @@ Each function takes its options as a keyword list: `base_url`, `timeout` (millis
 
 Functions return `{:ok, value}` or `{:error, %BrasilInterface.Apis.Error{}}`. The `!` twins raise the error. Errors carry a `kind`: `network`, `timeout`, `not_found`, `rate_limited` (with `retry_after` in seconds), `upstream`, `invalid_argument` or `invalid_input`.
 
-Requests use [Mint](https://hex.pm/packages/mint) over HTTP/1.1, one connection per request, with TLS peer verification against the OS trust store. No process, pool or app starts. They never follow redirects, and retry at most twice (1 s, then 2 s) on network errors, timeouts, 502, 503 and 504.
+Requests use [Mint](https://hex.pm/packages/mint) over HTTP/1.1, one connection per request, with TLS peer verification against the OS trust store. Each try runs in a short-lived process that the call ends at its deadline; no pool or app starts. They never follow redirects, and retry at most twice (1 s, then 2 s) on network errors, timeouts, 502, 503 and 504.
 
 ```sh
 nix develop .#elixir -c make -C packages/elixir/apis ci

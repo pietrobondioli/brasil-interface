@@ -125,6 +125,16 @@ defmodule BrasilInterface.Apis.HttpReplyTest do
     assert {:error, %Error{kind: :rate_limited, retry_after: nil}} = two
   end
 
+  test "a 101 reply is upstream, with no retry: it switches the protocol, so it is the answer (RFC 9110 15.2.2)" do
+    reply =
+      "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n\r\nbytes"
+
+    {result, targets} = get_from(fn _target -> reply end)
+
+    assert kind(result) == :upstream
+    assert length(targets) == 1
+  end
+
   test "a 1xx before the 200 is not the answer: the 200 is read (RFC 9110 15.2)" do
     reply =
       "HTTP/1.1 103 Early Hints\r\nLink: </a>; rel=preload\r\n\r\n" <>
