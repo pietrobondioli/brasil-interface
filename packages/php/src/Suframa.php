@@ -71,7 +71,7 @@ final class Suframa
     /** The canonical 8 or 9 digits, or invalid_input naming the rule of the first check the value fails. */
     private static function canonical(string $fn, string $value): string
     {
-        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'suframa.R1', steps: new Steps('suframa.R2', 'suframa.R1', 'suframa.R1', size: 9));
+        return Normalise::canonicalOrThrow($fn, $value, self::SEPARATORS, self::PATTERN, 'suframa.R1', steps: new Steps('suframa.R2', 'suframa.R1', 'suframa.R1'));
     }
 
     /** An 8-digit value gets one `0` on the left (suframa.R3). */
@@ -83,7 +83,7 @@ final class Suframa
     /** The 9th digit is the check digit of the first 8, and the value has no `00` prefix (suframa.R4, R5). */
     private static function valid(string $v): bool
     {
-        return !\str_starts_with($v, '00') && Digits::value($v, 8) === self::checkDigit(\substr($v, 0, 8));
+        return !\str_starts_with($v, '00') && Digits::value($v, 8) === self::checkDigit($v);
     }
 
     /** The check digit of the first 8 digits (suframa.R5). */
