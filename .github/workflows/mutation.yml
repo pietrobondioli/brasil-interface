@@ -192,10 +192,12 @@ jobs:
         name: Compare with the baseline
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          UNITS_JOB: ${{ needs.units.result }}
           MUTATION_JOBS: ${{ needs.mutation.result }}
           DOWNLOAD: ${{ steps.download.outcome }}
           WANT: ${{ inputs.units }}
-          UNITS: ${{ needs.units.outputs.units }}
+          # Empty when the units job failed: the filter below then gets [] and the run is a drop, not a crash.
+          UNITS: ${{ needs.units.outputs.units || '[]' }}
         run: |
           # A manual run of some units is judged on those units only.
           baseline=.github/mutation-baseline.json
@@ -216,8 +218,12 @@ jobs:
             printf '\nShard problems (no result for these units):\n' >> report.md
             sed 's/^/- /' problems.txt >> report.md
           fi
-          if [ "$MUTATION_JOBS" != success ]; then
-            printf '\nA mutation job failed: %s\n' "$RUN_URL" >> report.md
+          # A failed units job means no unit ran: say so, and the run is a drop, so the issue job opens or updates the issue.
+          if [ "$UNITS_JOB" != success ]; then
+            printf '\nThe units job did not succeed (%s), so no mutation job ran: %s\n' "$UNITS_JOB" "$RUN_URL" >> report.md
+            status=1
+          elif [ "$MUTATION_JOBS" != success ]; then
+            printf '\nThe mutation jobs did not all succeed (%s): %s\n' "$MUTATION_JOBS" "$RUN_URL" >> report.md
             status=1
           fi
           printf '\nRun: %s\n' "$RUN_URL" >> report.md

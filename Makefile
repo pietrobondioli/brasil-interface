@@ -25,16 +25,19 @@ TEST_ONE.php = ./vendor/bin/phpunit --no-coverage $(ONLY)
 TEST_ONE.ruby = bundle exec ruby -Itest -Ilib -rsimplecov -e 'SimpleCov.external_at_exit = true; ARGV.each { require File.expand_path(_1) }' $(ONLY)
 TEST_ONE.dart = dart test $(ONLY)
 TEST_ONE.elixir = mix test $(ONLY)
-TEST_ONE.go = go test -count=1 $(ONLY)
+TEST_ONE.go = go test -count=1 -v $(ONLY)
 TEST_ONE.lean = lake build $(ONLY)
-# What a run prints once a test ran, so a filter that matches nothing fails with one message. Java, php, dart and
-# elixir already fail then, with their own message.
+# What a run prints once a test ran, so a filter that matches nothing fails with one message, and "0 passed" does not
+# count. Go prints a "=== RUN" line per test only with -v. Java and dart fail on their own when nothing matches
+# (surefire's "No tests were executed", dart's exit 79), and lean builds a target, so they have no entry.
 RAN.python = [1-9][0-9]* passed
-RAN.ts = Tests +[0-9]+ passed
+RAN.ts = Tests +[1-9][0-9]* passed
 RAN.rust = test result: ok\. [1-9]
 RAN.csharp = Passed: +[1-9]
 RAN.ruby = ^[1-9][0-9]* runs,
-RAN.go = ^ok\s+\S+\s+[0-9.]+s$$
+RAN.go = ^=== RUN
+RAN.php = ^OK \([1-9][0-9]* tests?,|^Tests: [1-9]
+RAN.elixir = ^[1-9][0-9]* tests?,
 
 # Step 2: the package (core or apis) that ships DOMAIN, and the build of UNIT's eval program for it.
 PKG_DIR = $(UNIT_DIR)$(if $(filter apis,$(shell python3 -I -c 'import json, sys; print(json.load(open(sys.argv[1]))["package"])' spec/cases/$(DOMAIN).json 2>/dev/null)),$(if $(filter go,$(UNIT)),-apis,/apis))

@@ -27,7 +27,8 @@ $failed = false;
 $project = totals($xml->project->metrics);
 foreach ($project as $metric => [$covered, $total]) {
     printf("%-12s %d / %d\n", ucfirst($metric), $covered, $total);
-    $failed = $failed || ($covered !== $total && in_array($metric, $enforced, true));
+    // 0 of 0 is no coverage at all (an empty or misread report), so an enforced metric fails on it too.
+    $failed = $failed || (in_array($metric, $enforced, true) && ($total === 0 || $covered !== $total));
 }
 $files = $xml->xpath('//file');
 foreach (is_array($files) ? $files : [] as $file) {

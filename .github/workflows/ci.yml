@@ -35,9 +35,16 @@ jobs:
           persist-credentials: false
       - id: plan
         env:
-          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || 'HEAD~1' }}
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
         run: |
-          plan=$(python3 -I scripts/ci_plan.py "$BASE")
+          # A push compares with the commit before it, as the repo job does. When that commit is zero (a new branch) or
+          # not in the clone, there is nothing to compare with, so every unit runs.
+          if [ "$EVENT" = push ] && { [ -z "$BASE" ] || [[ "$BASE" =~ ^0+$ ]] || ! git cat-file -e "$BASE^{commit}"; }; then
+            plan=$(python3 -I scripts/ci_plan.py --all)
+          else
+            plan=$(python3 -I scripts/ci_plan.py "$BASE")
+          fi
           echo "$plan"
           echo "units=$(jq -c .units <<<"$plan")" >> "$GITHUB_OUTPUT"
 

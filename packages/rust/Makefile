@@ -12,8 +12,14 @@ lint:
 	cargo clippy --workspace --all-targets -- -D warnings
 	RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --workspace
 
+# The coverage run writes its data once; the gate reads that data (report, no second test run). When the gate fails, the
+# regions the run missed are listed by file and line from the same data, so the log names them, not only the count.
+COV_ENV = LLVM_COV=$$(command -v llvm-cov) LLVM_PROFDATA=$$(command -v llvm-profdata)
+MISSED_REGIONS = cargo llvm-cov report --json --output-path target/llvm-cov-missed.json && jq -r '.data[].functions[] as $$f | $$f.regions[] | select(.[4] == 0) | "\($$f.filenames[.[5]]):\(.[0])"' target/llvm-cov-missed.json | sort -u | sed 's/^/missed region: /'
+
 test: ## Tests under coverage: 100% lines, regions and functions (conformance cases run in process)
-	LLVM_COV=$$(command -v llvm-cov) LLVM_PROFDATA=$$(command -v llvm-profdata) cargo llvm-cov --workspace --all-targets --fail-under-lines 100 --fail-under-regions 100 --fail-under-functions 100
+	$(COV_ENV) cargo llvm-cov --workspace --all-targets --no-report
+	$(COV_ENV) cargo llvm-cov report --fail-under-lines 100 --fail-under-regions 100 --fail-under-functions 100 || { $(MISSED_REGIONS); exit 1; }
 	cargo test --doc --workspace
 
 # The spec cases are in conformance/, so its tests run on every mutant. Those of the network cases take seconds (real

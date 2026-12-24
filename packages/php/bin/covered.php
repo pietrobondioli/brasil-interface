@@ -56,6 +56,20 @@ function conditionals(string $report): array
     return $totals;
 }
 
+/** How many tests a shard ran: its JUnit report has one testcase for each. */
+function executed(string $report): int
+{
+    $xml = is_file($report) ? simplexml_load_file($report) : false;
+    if ($xml === false) {
+        fwrite(STDERR, "covered: cannot read {$report}\n");
+        exit(1);
+    }
+
+    $cases = $xml->xpath('//testcase');
+
+    return is_array($cases) ? count($cases) : 0;
+}
+
 /** The coverage one shard wrote: a file that returns a CodeCoverage. */
 function load(string $file): CodeCoverage
 {
@@ -124,6 +138,11 @@ foreach ($listed as $line) {
     }
 }
 
+if ($names === []) {
+    fwrite(STDERR, "covered: no test is listed, so there is nothing to cover\n");
+    exit(1);
+}
+
 $sizes = array_count_values(array_map(unit(...), $names));
 arsort($sizes);
 $load = array_fill(0, SHARDS, 0);
@@ -141,7 +160,7 @@ if (!is_dir($cov)) {
 $procs = [];
 foreach ($units as $i => $alternatives) {
     $filter = escapeshellarg('~(?:' . implode('|', $alternatives) . ')~');
-    $junit = $infection === null ? '' : ' --log-junit ' . escapeshellarg("{$cov}/{$i}.junit.xml");
+    $junit = ' --log-junit ' . escapeshellarg("{$cov}/{$i}.junit.xml");
     $command = $run . $select . ' --filter ' . $filter . $junit
         . ' --coverage-php ' . escapeshellarg("{$cov}/{$i}.cov")
         . ' > ' . escapeshellarg("{$cov}/{$i}.log") . ' 2>&1';
@@ -156,6 +175,17 @@ foreach ($procs as $i => $proc) {
     }
 }
 if ($failed) {
+    exit(1);
+}
+
+// Each shard ran its own tests, so their sum must be the tests listed: a listed test that no shard ran, or a
+// shard that ran a test no list has, is a gap in the coverage, not a smaller number to print.
+$ran = 0;
+for ($i = 0; $i < SHARDS; $i++) {
+    $ran += executed("{$cov}/{$i}.junit.xml");
+}
+if ($ran !== count($names)) {
+    fwrite(STDERR, "covered: the shards ran {$ran} tests, but " . count($names) . " are listed\n");
     exit(1);
 }
 
