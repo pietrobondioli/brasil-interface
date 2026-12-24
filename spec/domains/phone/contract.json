@@ -144,8 +144,8 @@
     {
       "id": "phone.R4",
       "text": {
-        "pt-BR": "Assinante móvel: 9 dígitos. Hoje (Res. 749/2022 art. 12 I a): primeiro dígito `7`, `8` ou `9` (SMP; `700` SMGS). A partir de 01/03/2027 (Res. 777/2025 art. 22): `8` ou `9` (SMP) e `6` (SCM); `700` SMGS/SMP satélite. A data de 06/11/2016 (nono dígito em todo o país) vem de site secundário via `dr-a11`, não da Res. 749",
-        "en": "Mobile subscriber: 9 digits. Today (Res. 749/2022 art. 12 I a): first digit `7`, `8` or `9` (SMP; `700` SMGS). From 1 March 2027 (Res. 777/2025 art. 22): `8` or `9` (SMP) and `6` (SCM); `700` SMGS/SMP satellite. The `06/11/2016` date (9th digit nationwide) comes from a secondary site via `dr-a11`, not from Res. 749"
+        "pt-BR": "Assinante móvel: 9 dígitos. Hoje (Res. 749/2022 art. 12 I a): primeiro dígito `7`, `8` ou `9` (SMP; `700` SMGS). A mudança da Res. 777/2025 (art. 22) entra em vigor em 01/03/2027 e ainda não está construída (ponto em aberto 9).",
+        "en": "Mobile subscriber: 9 digits. Today (Res. 749/2022 art. 12 I a): first digit `7`, `8` or `9` (SMP; `700` SMGS). The change by Res. 777/2025 (art. 22) takes effect on 1 March 2027 and is not built yet (open point 9)."
       },
       "provenance": "official",
       "sources": [
@@ -159,8 +159,8 @@
     {
       "id": "phone.R5",
       "text": {
-        "pt-BR": "Assinante fixo: 8 dígitos. Hoje (Res. 749/2022 art. 11 I a): primeiro dígito `2` a `6` (STFC/SCM). A partir de 01/03/2027 (Res. 777/2025 art. 21): primeiro dígito `2` a `5` (STFC)",
-        "en": "Fixed subscriber: 8 digits. Today (Res. 749/2022 art. 11 I a): first digit `2` to `6` (STFC/SCM). From 1 March 2027 (Res. 777/2025 art. 21): first digit `2` to `5` (STFC)"
+        "pt-BR": "Assinante fixo: 8 dígitos. Hoje (Res. 749/2022 art. 11 I a): primeiro dígito `2` a `6` (STFC/SCM). A mudança da Res. 777/2025 (art. 21) entra em vigor em 01/03/2027 e ainda não está construída (ponto em aberto 9).",
+        "en": "Fixed subscriber: 8 digits. Today (Res. 749/2022 art. 11 I a): first digit `2` to `6` (STFC/SCM). The change by Res. 777/2025 (art. 21) takes effect on 1 March 2027 and is not built yet (open point 9)."
       },
       "provenance": "official",
       "sources": [

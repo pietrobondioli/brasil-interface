@@ -45,8 +45,8 @@
     {
       "id": "pixKey.R2",
       "text": {
-        "pt-BR": "Celular: `+55`, um DDD, depois `9` e 8 dígitos: `^\\+55[1-9]{2}9\\d{8}$`. O DDD tem de ser um dos 67 códigos de `areaCode` (R1), o modo estrito do DEC-65",
-        "en": "Phone: `+55`, a DDD, then `9` and 8 digits: `^\\+55[1-9]{2}9\\d{8}$`. The DDD must be one of the 67 codes of `areaCode` (R1), the strict mode of DEC-65"
+        "pt-BR": "Celular: `+55`, um DDD, depois `9` e 8 dígitos: `^\\+55[1-9]{2}9[0-9]{8}$`. O DDD tem de ser um dos 67 códigos de `areaCode` (R1), o modo estrito do DEC-65",
+        "en": "Phone: `+55`, a DDD, then `9` and 8 digits: `^\\+55[1-9]{2}9[0-9]{8}$`. The DDD must be one of the 67 codes of `areaCode` (R1), the strict mode of DEC-65"
       },
       "provenance": "consensus",
       "sources": [

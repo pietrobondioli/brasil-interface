@@ -137,8 +137,8 @@
     {
       "id": "legalProcess.R9",
       "text": {
-        "pt-BR": "`generate` devolve um valor de 20 dígitos que cumpre R1, R3 e R4. Vem na forma canônica salvo `formatted: true`, quando usa a máscara (R8). Os campos NNNNNNN, AAAA, J, TR, OOOO são escolhidos por uma regra ainda não decidida (ponto em aberto 3). Só para teste: um número gerado pode coincidir com um processo real.",
-        "en": "`generate` returns a 20-digit value that passes R1, R3 and R4. It is canonical unless `formatted: true`, then it uses the mask (R8). The fields NNNNNNN, AAAA, J, TR, OOOO are chosen by a rule not yet decided (open point 3). Test data only: a generated number may match a real case."
+        "pt-BR": "`generate` devolve um valor de 20 dígitos que cumpre R1, R3 e R4. Vem na forma canônica salvo `formatted: true`, quando usa a máscara (R8). Os campos NNNNNNN, AAAA, J, TR e OOOO são dígitos decimais sorteados ao acaso, cada um com a mesma chance; o gerador não consulta a tabela de segmentos (ponto em aberto 3). DD vem de R3. Só para teste: um número gerado pode coincidir com um processo real.",
+        "en": "`generate` returns a 20-digit value that passes R1, R3 and R4. It is canonical unless `formatted: true`, then it uses the mask (R8). The fields NNNNNNN, AAAA, J, TR and OOOO are decimal digits drawn at random, each digit with the same chance; the generator does not look up the segment table (open point 3). DD comes from R3. Test data only: a generated number may match a real case."
       },
       "provenance": "convention",
       "sources": []
