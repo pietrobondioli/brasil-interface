@@ -51,6 +51,13 @@ HEAD: Final = {
         },
     ],
     "licence": "no licence stated in the archived copy (DEC-133)",
+    "copyDuty": {
+        "needs": "credit",
+        "reason": (
+            "IBGE/CONCLA book and API, with no licence stated. Attribution to IBGE on the basis of "
+            "Decreto 8.777/2016 is in the root NOTICE (DEC-214)."
+        ),
+    },
     "rule": "cnae.R2",
     "columns": ["code", "description"],
 }

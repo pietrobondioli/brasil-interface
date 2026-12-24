@@ -203,3 +203,9 @@ func TestTextThatIsNotUnicodeIsInvalidInputBeforeAnyRequest(t *testing.T) {
 	_, err = cep.GetInfoByAddress(context.Background(), "SP", "Sao", "Paulista\x80", serve(t, nil))
 	wantRefusal(t, err, apis.KindInvalidInput, "street", "C-NORM-1")
 }
+
+func TestGetAddressInfoRefusesInvalidUTF8AsC_NORM1(t *testing.T) {
+	t.Parallel()
+	_, err := cep.GetAddressInfo(context.Background(), "0131\xff100")
+	wantRefusal(t, err, apis.KindInvalidInput, "cep", "C-NORM-1")
+}

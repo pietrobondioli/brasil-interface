@@ -82,3 +82,19 @@ func TestIsValidAndGet(t *testing.T) {
 		t.Error("Get(01.110.00) found a row, want none")
 	}
 }
+
+func TestInvalidUTF8IsCestR1(t *testing.T) {
+	t.Parallel()
+	for _, v := range []string{"\xff", "0100\xc3", "0100100\xff"} {
+		_, err := cest.Parse(v)
+		wantError(t, err, fnParse, ruleR1)
+		_, err = cest.Format(v)
+		wantError(t, err, fnFmt, ruleR1)
+		if cest.IsValid(v) {
+			t.Errorf("IsValid(%q) = true", v)
+		}
+		if _, ok := cest.Get(v); ok {
+			t.Errorf("Get(%q) found a record", v)
+		}
+	}
+}

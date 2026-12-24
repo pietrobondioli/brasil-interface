@@ -292,10 +292,17 @@ function fieldRule(name: string, value: unknown): string | undefined {
   return check?.[0].test(value) ? undefined : check?.[1];
 }
 
-/** Every field keeps its rule, in the order key, name, city, amount, txid, description, then no other field (R34, C-OPT-1). */
+/**
+ * An undeclared key first (C-OPT-1). Then each field keeps its rule, in the order key, name, city, amount, txid,
+ * description (R34).
+ */
 function checkFields(fields: unknown): void {
   if (!isRecord(fields)) {
     throw badField("fields");
+  }
+  const unknown = Object.keys(fields).find((key) => !FIELDS.some((name) => name === key));
+  if (unknown !== undefined) {
+    throw badArgument("pixCode.build", unknown, "C-OPT-1", `unknown field ${unknown}`);
   }
   const given = fields as Partial<Record<keyof PixCodeInput, unknown>>;
   for (const name of FIELDS) {
@@ -307,10 +314,6 @@ function checkFields(fields: unknown): void {
     if (rule !== undefined) {
       throw badField(name, rule);
     }
-  }
-  const unknown = Object.keys(fields).find((key) => !FIELDS.some((name) => name === key));
-  if (unknown !== undefined) {
-    throw badArgument("pixCode.build", unknown, "C-OPT-1", `unknown field ${unknown}`);
   }
 }
 

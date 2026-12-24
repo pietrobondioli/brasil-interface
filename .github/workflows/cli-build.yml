@@ -12,6 +12,7 @@ on:
       - .github/workflows/cli-build.yml
       - release/cli/**
       - scripts/cli_dist.py
+      - scripts/pack_check.py
       - flake.nix
       - flake.lock
   workflow_call:
@@ -72,17 +73,21 @@ jobs:
           cargo "+$RUST_TOOLCHAIN" build --release --locked -p brasili --target "$TARGET" \
             --manifest-path packages/rust/Cargo.toml
           mkdir stage out
-          cp "packages/rust/target/$TARGET/release/$EXE" packages/rust/cli/LICENSE packages/rust/cli/README.md packages/rust/core/cbo.NOTICE.md stage/
+          cp "packages/rust/target/$TARGET/release/$EXE" packages/rust/cli/LICENSE packages/rust/cli/README.md packages/rust/core/NOTICE packages/rust/core/cbo.NOTICE.md packages/rust/core/banks.NOTICE.md stage/
       # x86_64-apple-darwin runs through Rosetta on the arm64 runner.
       - name: Run it
         run: test "$(stage/"$EXE" cpf is-valid 172.868.097-25)" = true
       - name: Archive
         run: |
           if [ "$RUNNER_OS" = Windows ]; then
-            (cd stage && 7z a -tzip "../out/brasili-$TARGET.zip" "$EXE" LICENSE README.md cbo.NOTICE.md)
+            (cd stage && 7z a -tzip "../out/brasili-$TARGET.zip" "$EXE" LICENSE README.md NOTICE cbo.NOTICE.md banks.NOTICE.md)
           else
-            tar -czf "out/brasili-$TARGET.tar.gz" -C stage "$EXE" LICENSE README.md cbo.NOTICE.md
+            tar -czf "out/brasili-$TARGET.tar.gz" -C stage "$EXE" LICENSE README.md NOTICE cbo.NOTICE.md banks.NOTICE.md
           fi
+      - name: Notices in the archive
+        run: |
+          py=$(command -v python3 || command -v python)
+          "$py" -I scripts/pack_check.py out/brasili-"$TARGET".*
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cli-${{ matrix.target }}
@@ -173,13 +178,13 @@ jobs:
         with:
           name: cli-dist
           path: dist
-      # The same paths as GitHub: download/rust-cli-v<version>/<file>. The fake release list puts a newer
-      # non-CLI release and a CLI pre-release first; the scripts must skip both.
+      # The same paths as GitHub: download/rust-cli-v<version>/<file>. The fake release list puts a CLI draft, a CLI
+      # pre-release, a tag that is not X.Y.Z and a newer non-CLI release before the real one; the scripts skip them all.
       - name: Serve the release on localhost
         run: |
           mkdir -p srv/download
           cp -R dist/release "srv/download/rust-cli-v$VERSION"
-          printf '[{"tag_name":"data-v9.0.0"},{"tag_name":"rust-cli-v9.0.0-rc.1"},{"tag_name":"rust-cli-v%s"}]' \
+          printf '[{"tag_name":"rust-cli-v9.0.1","draft":true,"prerelease":false},{"tag_name":"rust-cli-v9.0.0","draft":false,"prerelease":true},{"tag_name":"rust-cli-v9.0.0-rc.1","draft":false,"prerelease":false},{"tag_name":"data-v9.0.0","draft":false,"prerelease":false},{"tag_name":"rust-cli-v%s","draft":false,"prerelease":false}]' \
             "$VERSION" > srv/releases.json
           py=$(command -v python3 || command -v python)
           "$py" -m http.server 8765 --bind 127.0.0.1 --directory srv > server.log 2>&1 &

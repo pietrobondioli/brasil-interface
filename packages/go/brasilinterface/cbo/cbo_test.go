@@ -9,7 +9,10 @@ import (
 	"github.com/brasil-interface/brasil-interface/packages/go/brasilinterface/cbo"
 )
 
-const hyphenated = "6125-10"
+const (
+	hyphenated = "6125-10"
+	ruleR1     = "cbo.R1"
+)
 
 func ruleOf(t *testing.T, err error) string {
 	t.Helper()
@@ -72,7 +75,7 @@ func TestWrongShapeNamesCboR1(t *testing.T) {
 	t.Parallel()
 	for _, v := range []string{"", "61251", "6125100", "61251A", "6125-1"} {
 		_, err := cbo.Parse(v)
-		if got := ruleOf(t, err); got != "cbo.R1" {
+		if got := ruleOf(t, err); got != ruleR1 {
 			t.Errorf("Parse(%q) rule = %s, want cbo.R1", v, got)
 		}
 		if cbo.IsValid(v) {
@@ -87,7 +90,7 @@ func TestTheCapCountsBeforeTheTrim(t *testing.T) {
 		t.Error("256 code points with spaces: IsValid = false")
 	}
 	_, err := cbo.Parse(strings.Repeat(" ", 251) + "010105")
-	if got := ruleOf(t, err); got != "cbo.R1" {
+	if got := ruleOf(t, err); got != ruleR1 {
 		t.Errorf("257 code points: rule = %s, want cbo.R1", got)
 	}
 }
@@ -115,6 +118,21 @@ func TestTableHasEveryRowAndEachIsFound(t *testing.T) {
 		got, ok := cbo.Get(r.Code)
 		if !ok || got != r || !cbo.IsValid(r.Code) {
 			t.Errorf("row %s: Get = %+v, %v", r.Code, got, ok)
+		}
+	}
+}
+
+func TestInvalidUTF8IsCboR1(t *testing.T) {
+	t.Parallel()
+	for _, v := range []string{"\xff", "6125\xc3", "612510\xff"} {
+		if _, err := cbo.Format(v); ruleOf(t, err) != ruleR1 {
+			t.Errorf("Format(%q) rule = %s, want cbo.R1", v, ruleOf(t, err))
+		}
+		if cbo.IsValid(v) {
+			t.Errorf("IsValid(%q) = true", v)
+		}
+		if _, ok := cbo.Get(v); ok {
+			t.Errorf("Get(%q) found a record", v)
 		}
 	}
 }

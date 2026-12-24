@@ -50,9 +50,10 @@ def notice_path(stem: str) -> str | None:
 
 
 def check_notice(stem: str, raw: dict[str, object], notice: str | None) -> None:
-    """Refuse a table whose licence asks for a notice (DEC-66) when it has none. The licence names one in its words."""
-    if notice is None and "notice" in str(raw["licence"]).lower():
-        msg = f"{stem}: its licence asks for a notice, and spec/data/{stem}.NOTICE.md is missing"
+    """Refuse a table whose copyDuty.needs is notice (DEC-203) when it has no notice file."""
+    duty = cast("dict[str, str]", raw["copyDuty"])
+    if notice is None and duty["needs"] == "notice":
+        msg = f"{stem}: its copy duty is a notice, and spec/data/{stem}.NOTICE.md is missing"
         raise SystemExit(msg)
 
 

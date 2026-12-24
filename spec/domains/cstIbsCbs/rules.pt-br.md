@@ -27,7 +27,7 @@ O que a fonte não resolve: a lista de códigos CST na planilha do Informe, que 
 | `cstIbsCbs.get` | lookup | `(value: string) -> record or none` | nenhuma | nenhum (C-NULL-1) |
 | `cstIbsCbs.isValid` | predicate | `(value: string) -> bool` | nenhuma | nenhum (retorna `false`) |
 
-Um registro é `{code, description}`: o código de três dígitos e a descrição como impressa.
+Um registro é `{code, description, validFrom, validUntil}`: o código de três dígitos, a descrição como impressa e a vigência (`validFrom`, `validUntil`; `validUntil` é nulo enquanto o registro está em vigor).
 
 ## Normalização
 

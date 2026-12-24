@@ -46,6 +46,17 @@ fn escaped_error(mut error: clap::Error) -> clap::Error {
         .context()
         .filter_map(|(kind, value)| match value {
             ContextValue::String(text) => Some((kind, ContextValue::String(output::escape(text)))),
+            ContextValue::StyledStrs(items) => Some((
+                kind,
+                ContextValue::StyledStrs(
+                    items
+                        .iter()
+                        .map(|item| {
+                            clap::builder::StyledStr::from(output::escape(&item.to_string()))
+                        })
+                        .collect(),
+                ),
+            )),
             _ => None,
         })
         .collect();

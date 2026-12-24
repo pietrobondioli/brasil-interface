@@ -8,6 +8,10 @@
     }
   ],
   "licence": "No licence stated on the page (DEC-133). Bundled as the code table of the page.",
+  "copyDuty": {
+    "needs": "none",
+    "reason": "No licence stated on the page (DEC-133), and no credit is decided. Open for the owner."
+  },
   "rule": "classTrib.R2",
   "columns": [
     "code",

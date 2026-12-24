@@ -8,13 +8,13 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = ">= 3.2"
   spec.license = "MIT"
   # The eval program of the conformance runner is not part of the library.
-  spec.files = (Dir["lib/**/*.rb", "sig/**/*.rbs", base: __dir__] + ["README.md", "LICENSE"]).grep_v(%r{/(eval|registry(/[^/]+)?)\.rbs?\z})
+  spec.files = (Dir["lib/**/*.rb", "sig/**/*.rbs", base: __dir__] + ["README.md", "LICENSE", "NOTICE"]).grep_v(%r{/(eval|registry(/[^/]+)?)\.rbs?\z})
   spec.homepage = "https://github.com/brasil-interface/brasil-interface"
   # No release before the release job exists (docs/ci-security.md). This is not a URL, so `gem push` stops when it
   # reads it, before any request. A real host here would be contacted.
   spec.metadata = {
     "homepage_uri" => spec.homepage,
-    "source_code_uri" => "https://github.com/brasil-interface/brasil-interface/tree/main/packages/ruby",
+    "source_code_uri" => "https://github.com/brasil-interface/brasil-interface/tree/main/packages/ruby/apis",
     "bug_tracker_uri" => "https://github.com/brasil-interface/brasil-interface/issues",
     "rubygems_mfa_required" => "true",
     "allowed_push_host" => "not published"

@@ -9,7 +9,7 @@ use BrasilInterface\Internal\Normalise;
 /**
  * Money amounts as text: `R$ 1.234,50` and the amount in words (currency.R1 to currency.R19). Amounts are exact, no floats.
  *
- * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
+ * Text arguments are `string`: under `strict_types`, a value that is not a string raises `\TypeError` before the function runs (C-NORM-1).
  */
 final class Currency
 {

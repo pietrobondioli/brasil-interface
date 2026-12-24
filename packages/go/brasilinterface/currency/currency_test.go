@@ -59,6 +59,7 @@ func TestParseNamesTheRuleOfTheShape(t *testing.T) {
 		"1.23,45":  "currency.R21",
 		"-1,00":    "currency.R23",
 		"R$ -1,00": "currency.R23",
+		"1\xff":    rule20,
 	}
 	for value, rule := range rules {
 		_, err := currency.Parse(value)

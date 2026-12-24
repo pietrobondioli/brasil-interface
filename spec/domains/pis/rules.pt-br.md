@@ -45,7 +45,7 @@ Citações erradas, não usar: GRRF da Caixa layout 028 (layout do FGTS; só o n
 | `pis.R1` | Depois da normalização o valor tem exatamente 11 dígitos ASCII. Qualquer outro tamanho ou caractere torna o valor inválido | todas | `siprev-rv03` e `dr-a6` (11 dígitos); `ans-sib-xml-2019` §7 (tamanho 11); C-NORM-1 a C-NORM-7 | consensus | cited |
 | `pis.R2` | Os separadores são `.`, `-` e espaço, em qualquer posição e quantidade. Qualquer outro caractere torna o valor inválido | todas | C-NORM-3 (DEC-11) | convention | n/a |
 | `pis.R3` | s = Σ dᵢ × wᵢ sobre os dígitos 1 a 10, com pesos w = 3, 2, 9, 8, 7, 6, 5, 4, 3, 2. O dígito 11 não entra na soma | isValid, generate | `siprev-rv03` (A6); `ans-sib-xml-2019` §7 | consensus | cited |
-| `pis.R4` | r = s mod 11. DV = 0 se r for 0 ou 1. Senão DV = 11 − r. O mapa completo está na tabela abaixo | isValid, generate | `siprev-rv03` (A6); `ans-sib-xml-2019` §7 | consensus | cited |
+| `pis.R4` | r = s mod 11. DV = 0 se r for 0 ou 1. Senão DV = 11 − r | isValid, generate | `siprev-rv03` (A6); `ans-sib-xml-2019` §7 | consensus | cited |
 | `pis.R5` | O dígito 11 deve ser igual ao DV de R4. Senão o valor é inválido | isValid | `siprev-rv03` (A6) | consensus | cited |
 | `pis.R6` | `00000000000` é inválido. Ele passa em R3 a R5 (s = 0, DV = 0), e só esta regra o rejeita | isValid, generate | DEC-62; C-PROV-1 (convenção) | convention | n/a |
 | `pis.R7` | format devolve `XXX.XXXXX.XX-X` para um valor que cumpre R1 e R2. Não confere R3 a R6 (C-SIG-2) | format | C-SIG-2, C-NORM-6; máscara de `dr-a6` | consensus | cited |

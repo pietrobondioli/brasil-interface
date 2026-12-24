@@ -50,7 +50,7 @@ Registros (mesmo nome dos campos em todas as linguagens, depois da geração do 
 
 | Id | Enunciado | Vale para | Fonte (id + localização) | Proveniência | Status |
 |---|---|---|---|---|---|
-| `state.R1` | As 27 UFs (26 estados e o DF) têm código IBGE, sigla e nome como na tabela de UFs abaixo | list, getByIbgeCode, getNameByCode, getCodeByName, listByRegion | `ibge-localidades-api` (campos `id` e `sigla`) | official | read |
+| `state.R1` | As 27 UFs (26 estados e o DF) têm código IBGE, sigla e nome como em `data.states` | list, getByIbgeCode, getNameByCode, getCodeByName, listByRegion | `ibge-localidades-api` (campos `id` e `sigla`) | official | read |
 | `state.R2` | O nome de cada UF é o campo `nome` da API do IBGE, com acentos e caixa de título | getNameByCode, getCodeByName, list, listByRegion | `ibge-localidades-api` (campo `nome`) | official | read |
 | `state.R3` | Há cinco regiões: `N` (Norte), `NE` (Nordeste), `SE` (Sudeste), `S` (Sul) e `CO` (Centro-Oeste). Cada UF pertence a uma região | getRegions, listByRegion, list, getByIbgeCode | `ibge-localidades-api` (campo `regiao`) | official | read |
 | `state.R4` | Código que não é 2 dígitos, ou que não tem linha na tabela (por exemplo `3`, `SP`, `99`), devolve none. Nunca levanta erro pela chave (C-NULL-1) | getByIbgeCode, getNameByCode | C-NULL-1 | convention | n/a |

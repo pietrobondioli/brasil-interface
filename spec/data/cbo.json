@@ -12,6 +12,10 @@
     }
   ],
   "licence": "CC BY-ND 3.0 (MTE site footer); bundled with the rows unchanged under the owner decision in DEC-121. Credit and licence notice in NOTICE and spec/data/cbo.NOTICE.md. Every package that bundles this file must ship spec/data/cbo.NOTICE.md with it.",
+  "copyDuty": {
+    "needs": "notice",
+    "reason": "CC BY-ND 3.0 asks for the credit and the licence notice with an unchanged copy (DEC-121). The notice is spec/data/cbo.NOTICE.md."
+  },
   "rule": "cbo.R3",
   "columns": [
     "CODIGO",

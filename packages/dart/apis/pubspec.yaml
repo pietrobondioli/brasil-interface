@@ -10,8 +10,7 @@ topics:
   - api
   - http
 publish_to: none
-# pub.dev reads the licence from a LICENSE file, not from here. The licence is MIT (LICENSE at the repo root): copy that
-# file next to this one before a release.
+# pub.dev reads the licence from the LICENSE file next to this one, a copy of the MIT LICENSE at the repo root.
 
 environment:
   sdk: ^3.14.0

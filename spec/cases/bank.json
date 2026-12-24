@@ -372,6 +372,155 @@
    }
   },
   {
+   "id": "bank.getByCode.0019",
+   "fn": "bank.getByCode",
+   "args": [
+    "\t001\t"
+   ],
+   "expect": {
+    "returns": {
+     "ispb": "00000000",
+     "shortName": "BCO DO BRASIL S.A.",
+     "code": "001",
+     "participatesInCompe": true,
+     "mainAccess": "RSFN",
+     "fullName": "Banco do Brasil S.A.",
+     "startDate": "2002-04-22"
+    }
+   },
+   "rules": [
+    "bank.R2",
+    "bank.R5"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "tab"
+   ]
+  },
+  {
+   "id": "bank.getByCode.0020",
+   "fn": "bank.getByCode",
+   "args": [
+    " 001 "
+   ],
+   "expect": {
+    "returns": {
+     "ispb": "00000000",
+     "shortName": "BCO DO BRASIL S.A.",
+     "code": "001",
+     "participatesInCompe": true,
+     "mainAccess": "RSFN",
+     "fullName": "Banco do Brasil S.A.",
+     "startDate": "2002-04-22"
+    }
+   },
+   "rules": [
+    "bank.R2",
+    "bank.R5"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "nbsp"
+   ]
+  },
+  {
+   "id": "bank.getByCode.0021",
+   "fn": "bank.getByCode",
+   "args": [
+    "0\t01"
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "bank.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   },
+   "tags": [
+    "tab",
+    "inside"
+   ]
+  },
+  {
+   "id": "bank.getByCode.0022",
+   "fn": "bank.getByCode",
+   "args": [
+    "0 01"
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "bank.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   },
+   "tags": [
+    "nbsp",
+    "inside"
+   ]
+  },
+  {
+   "id": "bank.getByCode.0023",
+   "fn": "bank.getByCode",
+   "args": [
+    "                                                                                                                                                                                                                                                             001"
+   ],
+   "expect": {
+    "returns": {
+     "ispb": "00000000",
+     "shortName": "BCO DO BRASIL S.A.",
+     "code": "001",
+     "participatesInCompe": true,
+     "mainAccess": "RSFN",
+     "fullName": "Banco do Brasil S.A.",
+     "startDate": "2002-04-22"
+    }
+   },
+   "rules": [
+    "bank.R2",
+    "bank.R5"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [
+    "cap-edge"
+   ]
+  },
+  {
+   "id": "bank.getByCode.0024",
+   "fn": "bank.getByCode",
+   "args": [
+    "                                                                                                                                                                                                                                                              001"
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "bank.R2"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [
+    "cap-edge"
+   ]
+  },
+  {
    "id": "bank.getByIspb.0001",
    "fn": "bank.getByIspb",
    "args": [

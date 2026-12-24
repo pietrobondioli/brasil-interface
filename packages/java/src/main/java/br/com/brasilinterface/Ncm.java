@@ -10,7 +10,8 @@ import org.jspecify.annotations.Nullable;
 /** NCM, the Mercosur item code: 8 digits, shown as NNNN.NN.NN (ncm.R1 to R3). */
 public final class Ncm {
   private static final List<Integer> PRINTED_DOTS = List.of(4, 7);
-  // C-NORM-3: the dot and the space are removed, anywhere. A letter or a symbol is invalid (R1).
+  // C-NORM-3: the space is removed anywhere; a dot counts only where it is printed (ncm.R3). A
+  // letter or a symbol is invalid (R1).
   private static final Normalise.Shape SHAPE =
       new Normalise.Shape(". ", false, Pattern.compile("[0-9]{8}"), "ncm.R1");
   private static final String MASK = "dddd.dd.dd";

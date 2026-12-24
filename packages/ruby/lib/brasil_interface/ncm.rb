@@ -6,7 +6,7 @@ module BrasilInterface
   # NCM: the goods nomenclature item, eight digits shown as NNNN.NN.NN, with the 10,516 items of the Siscomex file
   # (ncm.R1 to R3).
   module Ncm
-    # C-NORM-3: the dot and the space are removed, at any position. Every value of the wrong shape breaks R1 (DEC-242).
+    # C-NORM-3: the space is removed at any position; a dot counts only where it is printed (ncm.R3). Every value of the wrong shape breaks R1 (DEC-242).
     SHAPE = Normalise::Shape.new(rule: "ncm.R1", separators: ". ", pattern: /\A[0-9]{8}\z/, upper: false)
     MASK = "dddd.dd.dd"
     PRINTED_DOTS = [4, 7].freeze

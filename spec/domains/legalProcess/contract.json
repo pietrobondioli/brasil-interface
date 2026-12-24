@@ -63,8 +63,8 @@
     {
       "id": "legalProcess.R3",
       "text": {
-        "pt-BR": "DD para geração. Passos: (1) escreva NNNNNNN, AAAA, J, TR, OOOO como dígitos nessa ordem e acrescente `00`. Esse número de 20 dígitos é N. (2) r = N mod 97. (3) DD = 98 - r, escrito com dois dígitos. A tabela abaixo é o mapa completo.",
-        "en": "DD for generation. Steps: (1) write NNNNNNN, AAAA, J, TR, OOOO as digits in that order and append `00`. This 20-digit number is N. (2) r = N mod 97. (3) DD = 98 - r, written with two digits. The table below is the full map."
+        "pt-BR": "DD para geração. Passos: (1) escreva NNNNNNN, AAAA, J, TR, OOOO como dígitos nessa ordem e acrescente `00`. Esse número de 20 dígitos é N. (2) r = N mod 97. (3) DD = 98 - r, escrito com dois dígitos.",
+        "en": "DD for generation. Steps: (1) write NNNNNNN, AAAA, J, TR, OOOO as digits in that order and append `00`. This 20-digit number is N. (2) r = N mod 97. (3) DD = 98 - r, written with two digits."
       },
       "provenance": "consensus",
       "sources": [

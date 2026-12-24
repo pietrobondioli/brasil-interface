@@ -1,5 +1,5 @@
 # Copyright 2023-2026 Pietro Bondioli
-"""Federative units: IBGE code, abbreviation, name, region and UTC offset (state.R1 to R12)."""
+"""Federative units: IBGE code, abbreviation, name, region and UTC offset (state.R1 to R13)."""
 
 import builtins
 import re

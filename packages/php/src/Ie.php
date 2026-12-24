@@ -11,7 +11,7 @@ use BrasilInterface\Internal\Uf;
 /**
  * State registration, inscricao estadual, for SP only (ie.R1 to ie.R8). Other UFs have no rules here yet.
  *
- * Text arguments are `mixed` on purpose: a value that is not a string is not valid, never a `\TypeError` (C-NORM-1).
+ * Text arguments are `string`: under `strict_types`, a value that is not a string raises `\TypeError` before the function runs (C-NORM-1).
  */
 final class Ie
 {

@@ -55,8 +55,8 @@ final class Respond
         }
 
         return match (true) {
-            $value >= 2.0 ** 63 => PHP_INT_MAX,
-            $value <= -(2.0 ** 63) => PHP_INT_MIN,
+            $value >= (float) PHP_INT_MAX + 1.0 => PHP_INT_MAX,
+            $value <= (float) PHP_INT_MIN => PHP_INT_MIN,
             default => (int) $value,
         };
     }

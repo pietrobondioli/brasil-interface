@@ -201,23 +201,25 @@ pub fn convert_to_words(value: &str) -> Result<String, Error> {
         return Err(invalid_input(FUNCTION, "date.R21"));
     }
     let mut parts = value.split('-');
-    let year = parts.next().unwrap_or_default();
+    let year = number::digits_value(parts.next().unwrap_or_default());
     let month = parts
         .next()
         .and_then(|m| m.parse::<usize>().ok())
         .unwrap_or_default();
-    let day = parts.next().unwrap_or_default();
-    let day_words = if day.parse::<u8>().unwrap_or_default() == 1 {
+    let day = number::digits_value(parts.next().unwrap_or_default());
+    let day_words = if day == 1 {
         "primeiro".to_owned()
     } else {
-        number::convert_to_words(day).unwrap_or_default()
+        number::words(day)
     };
     let month_name = MONTHS
         .get(month.wrapping_sub(1))
         .copied()
         .unwrap_or_default();
-    let year_words = number::convert_to_words(year).unwrap_or_default();
-    Ok(format!("{day_words} de {month_name} de {year_words}"))
+    Ok(format!(
+        "{day_words} de {month_name} de {}",
+        number::words(year)
+    ))
 }
 
 #[cfg(test)]

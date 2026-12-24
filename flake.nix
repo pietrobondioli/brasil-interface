@@ -39,7 +39,8 @@
           base = with pkgs; [ gnumake py git gitleaks actionlint jq ];
           langs = with pkgs; {
             # Repo-wide checks: Python lint and types for scripts/ and tools/, workflow security, dependency audit.
-            repo = [ ruff pyright zizmor osv-scanner ];
+            # pwsh runs scripts/test_install_ps1.py, which checks release/cli/install.ps1 on its release choice.
+            repo = [ ruff pyright zizmor osv-scanner powershell ];
             tools = [ ruff pyright ];
             ts = [ nodejs_24 ];
             # llvm 23 matches rustc's LLVM; cargo-llvm-cov needs its llvm-cov and llvm-profdata.

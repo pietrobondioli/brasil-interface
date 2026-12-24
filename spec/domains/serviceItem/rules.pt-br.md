@@ -30,7 +30,7 @@ Um registro é `{code, description}`: o código do subitem e a redação vigente
 
 ## Normalização
 
-- Aplicam-se C-NORM-1, C-NORM-2 e C-NORM-3.
+- Aplicam-se C-NORM-1, C-NORM-2, C-NORM-3 e C-NORM-8.
 - Separadores (C-NORM-3): o espaço ASCII em qualquer posição (DEC-11). O ponto faz parte do código.
 - Forma canônica: a forma impressa `N.NN`. O item não tem zero à esquerda (1 a 40), depois um ponto, depois um subitem de dois dígitos (DEC-130).
 - Máscara de exibição: nenhuma. Não há `format`.

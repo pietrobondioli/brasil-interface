@@ -1,0 +1,95 @@
+Third-party data notices for brasil-interface
+
+The library code and packaging are licensed under the MIT License (see LICENSE).
+Bundled reference datasets remain subject to their original source terms.
+
+---
+
+data.municipalities (spec/data/municipalities.json)
+
+Fonte: IBGE — Divisão Territorial Brasileira (DTB) 2025 e API de Localidades
+
+- Divisão Territorial Brasileira (DTB) 2025 (data base 2025-12-31)
+  https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/divisao_territorial/2025/DTB_2025.zip
+  Member: RELATORIO_DTB_BRASIL_2025_MUNICIPIOS.ods (sheet DTB_Municípios, rows 8–5578)
+- API de Localidades (/estados)
+  https://servicodados.ibge.gov.br/api/v1/localidades/estados
+
+Terms: Brazilian open public data under the Política de Dados Abertos do Poder
+Executivo Federal (Decreto nº 8.777/2016, Art. 2º III and Art. 3º IV) and Lei de
+Acesso à Informação (Lei nº 12.527/2011, Art. 8º §3º II–III). Official
+administrative identifiers and names are also outside copyright protection under
+Lei nº 9.610/1998, Art. 8º IV. IBGE territorial/geospatial products are
+published under CC BY 4.0 where explicitly stated. Note that DTB_2025.zip does
+not include an embedded licence file inside the archive.
+
+Changes: Extracted columns code, name, and uf (sorted ascending by code) into
+JSON and generated language tables. Published values are unchanged.
+
+---
+
+data.cnae (spec/data/cnae.json)
+
+Fonte: IBGE/CONCLA — CNAE-Subclasses 2.3: livro (© IBGE. 2020) e API de subclasses da CNAE
+- Livro: IBGE/CONCLA, CNAE-Subclasses para Uso da Administração Pública, Versão 2.3 (ISBN 978-65-87201-07-8)
+- API: https://servicodados.ibge.gov.br/api/v2/cnae/subclasses
+
+Terms: neither the book nor the API states a licence. The table is treated the way data.municipalities is (DEC-214, DEC-66): reuse, redistribution and commercial use with attribution are taken on the basis of the Decreto nº 8.777/2016 (Art. 2º III and Art. 3º IV) and LAI (Lei nº 12.527/2011, Art. 8º §3º II–III).
+
+Changes: the 1,332 subclass codes and their descricao text, unchanged, sorted by code. Left out: 8 codes of version 2.2 that the 2.3 list does not have (spec/decisions/source-gaps/cnae.md).
+
+
+---
+
+data.cepRanges (state CEP blocks, spec/data/cepRanges.json, DEC-151)
+
+The CEP (Código de Endereçamento Postal) numbering is a Correios service. Credit: Correios.
+
+The ranges are derived from the Receita Federal CNPJ and DATASUS CNES open data. Only
+totals per CEP block and state are committed (spec/evidence/cep-receita/). No rows are
+included.
+
+  Receita Federal, CNPJ open data: Estabelecimentos1.zip (folder 2026-12, file
+  dated 2026-12-13). CEP and UF fields.
+    https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9
+
+  DATASUS, CNES base de dados: BASE_DE_DADOS_CNES_202611.ZIP, table
+  tbEstabelecimento202611.csv (CO_CEP; UF from CO_UNIDADE). Confirmation only.
+    ftp://ftp.datasus.gov.br/cnes/BASE_DE_DADOS_CNES_202611.ZIP
+
+Terms: no licence is confirmed for either dataset. The archived Receita page footer
+reads: "Todo o conteúdo deste site está publicado sob a licença Creative Commons
+Atribuição-SemDerivações 3.0 Não Adaptada" (CC BY-ND 3.0). The dataset page did not
+render, so the licence of the CNPJ files was not read. No licence text was found for
+the CNES files. The owner accepted the licence risk on 2026-12-22 (DEC-135).
+
+---
+
+data.areaCodes (DDD by municipality, spec/data/areaCodes.json, DEC-250)
+
+Fonte: Anatel, pgcn.zip, arquivo Codigos_Nacionais.csv (municípios e CN), obtido em 2026-12-20
+https://www.anatel.gov.br/dadosabertos/paineis_de_dados/areastarifarias/pgcn.zip
+
+Terms: Anatel open data. No licence is stated in the file. Changes: the rows with
+VIGENTE = Sim are kept, with the columns CO_MUNICIPIO, CN and SG_UF renamed code, ddd
+and uf. The 14 rows with VIGENTE = Não are left out (areaCode.R7).
+
+---
+
+data.cbo (spec/data/cbo.json)
+
+Título: Classificação Brasileira de Ocupações (CBO 2002), lista de ocupações
+Autor: Ministério do Trabalho e Emprego (MTE)
+Fonte: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/cbo/servicos/downloads/cbo2002-ocupacao.csv
+Licença: Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (CC BY-ND 3.0), https://creativecommons.org/licenses/by-nd/3.0/legalcode
+Alterações: nenhuma no conteúdo; só o formato (UTF-8, LF, uma linha JSON por registro). Aviso completo em spec/data/cbo.NOTICE.md. Este projeto não tem apoio nem vínculo com o MTE.
+
+---
+
+data.banks (spec/data/banks.json)
+
+Título: ParticipantesSTR.csv, lista de participantes do STR (Sistema de Transferência de Reservas)
+Autor: Banco Central do Brasil (BCB)
+Fonte: https://www.bcb.gov.br/content/estabilidadefinanceira/str1/ParticipantesSTR.csv
+Licença: Open Database License 1.0 (ODbL), https://opendatacommons.org/licenses/odbl/1.0/
+Alterações: nomes de colunas em inglês, datas em AAAA-MM-DD e códigos `n/a` e `0` como nulo (DEC-110). Aviso completo em spec/data/banks.NOTICE.md.

@@ -69,7 +69,7 @@ const HUNDREDS_FEMININE: [&str; 10] = [
 ];
 /// The classes from the largest: each power of ten, its scale words for 1 and for the other counts
 /// (`number.R4`, `R7`). The units have none.
-const CLASSES: [(usize, &str, &str); 4] = [
+const CLASSES: [(u64, &str, &str); 4] = [
     (1_000_000_000, "um bilhão", " bilhões"),
     (1_000_000, "um milhão", " milhões"),
     (1_000, "mil", " mil"),
@@ -108,12 +108,16 @@ pub struct ConvertToWordsOptions {
 }
 
 /// The word at `i` of a table, or nothing past its end.
-fn word(table: &[&'static str], i: usize) -> &'static str {
-    table.get(i).copied().unwrap_or_default()
+fn word(table: &[&'static str], i: u64) -> &'static str {
+    usize::try_from(i)
+        .ok()
+        .and_then(|i| table.get(i))
+        .copied()
+        .unwrap_or_default()
 }
 
 /// One word for 1 to 19 (`number.R5`, `R8`, `R9`).
-fn unit(n: usize, gender: Gender, fourteen: Fourteen) -> &'static str {
+fn unit(n: u64, gender: Gender, fourteen: Fourteen) -> &'static str {
     match (n, gender, fourteen) {
         (14, _, Fourteen::Catorze) => "catorze",
         (1, Gender::Feminine, _) => "uma",
@@ -129,7 +133,7 @@ fn join(joiner: &str, parts: &[&str]) -> String {
 }
 
 /// A class of value 1 to 999 in words (`number.R5`).
-fn class_words(value: usize, gender: Gender, fourteen: Fourteen) -> String {
+fn class_words(value: u64, gender: Gender, fourteen: Fourteen) -> String {
     if value == 100 {
         return "cem".to_owned();
     }
@@ -149,9 +153,19 @@ fn class_words(value: usize, gender: Gender, fourteen: Fourteen) -> String {
     join(" e ", &[word(&hundreds, value / 100), &tail])
 }
 
+/// The value of up to 12 ASCII digits. The caller checks the digits, so there is no error to return.
+pub(crate) fn digits_value(digits: &str) -> u64 {
+    digits.bytes().fold(0, |n, d| n * 10 + u64::from(d - b'0'))
+}
+
+/// The words of a whole number from 1 to 10^12 - 1, with the default options.
+pub(crate) fn words(n: u64) -> String {
+    words_of(n, ConvertToWordsOptions::default())
+}
+
 /// The words of a whole number from 1 to 10^12 - 1, with the joins of `number.R6`.
-fn words_of(n: usize, options: ConvertToWordsOptions) -> String {
-    let mut parts: Vec<(usize, String)> = Vec::new();
+fn words_of(n: u64, options: ConvertToWordsOptions) -> String {
+    let mut parts: Vec<(u64, String)> = Vec::new();
     for (power, one, plural) in CLASSES {
         let value = (n / power) % 1000;
         if value > 0 {
@@ -218,12 +232,21 @@ pub fn convert_to_words_with(value: &str, options: ConvertToWordsOptions) -> Res
     if digits.is_empty() {
         return Ok("zero".to_owned());
     }
-    Ok(words_of(digits.parse().unwrap_or_default(), options))
+    Ok(words_of(digits_value(digits), options))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_value_past_u32_is_spelled_out() {
+        assert_eq!(convert_to_words("5000000000").unwrap(), "cinco bilhões");
+        assert_eq!(
+            convert_to_words("4294967296").unwrap(),
+            "quatro bilhões duzentos e noventa e quatro milhões novecentos e sessenta e sete mil duzentos e noventa e seis"
+        );
+    }
 
     #[test]
     fn feminine_and_catorze_reach_each_class() {

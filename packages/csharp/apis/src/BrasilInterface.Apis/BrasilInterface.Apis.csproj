@@ -28,6 +28,7 @@
 
   <ItemGroup>
     <None Include="../../README.md" Pack="true" PackagePath="\" />
+    <None Include="NOTICE" Pack="true" PackagePath="\" />
     <InternalsVisibleTo Include="BrasilInterface.Apis.Eval" />
     <InternalsVisibleTo Include="BrasilInterface.Apis.Tests" />
   </ItemGroup>

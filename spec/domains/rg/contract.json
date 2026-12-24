@@ -15,8 +15,8 @@
     {
       "id": "rg.R1",
       "text": {
-        "pt-BR": "Normalização como acima. A UF tem trim e caixa normalizada, e uma UF errada dá a regra C-NORM-9; o valor tem separadores e caixa normalizados",
-        "en": "Normalisation as above. The UF is trimmed and folded, and a bad UF names C-NORM-9; the value folds separators and case"
+        "pt-BR": "A UF tem trim e caixa normalizada, e uma UF errada dá a regra C-NORM-9; o valor tem separadores e caixa normalizados",
+        "en": "The UF is trimmed and folded, and a bad UF names C-NORM-9; the value folds separators and case"
       },
       "provenance": "convention",
       "sources": []
@@ -39,8 +39,8 @@
     {
       "id": "rg.R3",
       "text": {
-        "pt-BR": "Verificação de SP: pesos 2,3,4,5,6,7,8,9 nos oito dígitos; s = Σ; r = s mod 11; verificador = 11 − r, com 11 dando `0` e 10 dando `X` (tabela de restos abaixo). O caractere verificador tem de ser igual a esse valor",
-        "en": "SP check: weights 2,3,4,5,6,7,8,9 on the eight digits; s = Σ; r = s mod 11; check = 11 − r, with 11 giving `0` and 10 giving `X` (remainder map below). The check character must equal it"
+        "pt-BR": "Verificação de SP: pesos 2,3,4,5,6,7,8,9 nos oito dígitos; s = Σ; r = s mod 11; verificador = 11 − r, com 11 dando `0` e 10 dando `X`. O caractere verificador tem de ser igual a esse valor",
+        "en": "SP check: weights 2,3,4,5,6,7,8,9 on the eight digits; s = Σ; r = s mod 11; check = 11 − r, with 11 giving `0` and 10 giving `X`. The check character must equal it"
       },
       "provenance": "consensus",
       "sources": [

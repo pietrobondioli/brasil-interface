@@ -12,6 +12,10 @@
     }
   ],
   "licence": "Anexo I da Portaria Conjunta RFB/SCS 2.000/2018, ato oficial: sem proteção de direito autoral (Lei 9.610/1998, art. 8, IV; DEC-133). A página do MDIC declara CC BY-ND 3.0 para o conteúdo do site, não para o anexo. Nenhuma licença declarada no texto arquivado.",
+  "copyDuty": {
+    "needs": "none",
+    "reason": "Annex of an official act, Portaria Conjunta RFB/SCS 2.000/2018. Lei 9.610/1998, art. 8 IV, excludes it from copyright (DEC-133)."
+  },
   "rule": "nbs.R2",
   "columns": [
     "code",

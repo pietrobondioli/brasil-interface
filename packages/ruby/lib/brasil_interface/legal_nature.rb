@@ -37,7 +37,7 @@ module BrasilInterface
       Digits.mask(MASK, Normalise.canonical!("legalNature.format", value, SHAPE))
     end
 
-    # Return the 4-digit canonical form (legalNature.R13). Checks the shape only (C-SIG-2).
+    # Return the 4-digit canonical form (legalNature.R12). Checks the shape only (C-SIG-2).
     def parse(value)
       Normalise.canonical!("legalNature.parse", value, SHAPE)
     end

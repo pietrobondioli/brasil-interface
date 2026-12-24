@@ -26,9 +26,14 @@ type Shape struct {
 	LengthRule   string // the rule a length, type or cap breaks (C-NORM-1, C-NORM-7, C-NORM-8); "" is Rule
 }
 
+// notText reports whether v is not a value: over the C-NORM-8 cap, or not valid UTF-8 (C-NORM-1).
+func notText(v string) bool {
+	return !utf8.ValidString(v) || utf8.RuneCountInString(v) > maxRunes
+}
+
 // Canonical returns the canonical form of v, or false when v does not have the shape.
 func Canonical(v string, s *Shape) (string, bool) {
-	if utf8.RuneCountInString(v) > maxRunes {
+	if notText(v) {
 		return "", false
 	}
 	c := Fold(v, s)
@@ -46,12 +51,13 @@ func lengthOK(c string, s *Shape) bool {
 	return slices.Contains(s.Lengths, len(c))
 }
 
-// Reason is the rule that breaks a value Canonical refuses, checked in this order: the cap and the length of the
-// value as given (LengthRule), then the first symbol anywhere in it (SymbolRule), then the first ASCII letter or digit
-// outside Alphabet (AlphabetRule), then the canonical length (LengthRule). A value that passes all of them breaks Rule.
-// A symbol is every character that is not an ASCII letter or digit and not a separator, so a non-ASCII byte is one.
+// Reason is the rule that breaks a value Canonical refuses, checked in this order: the cap, the UTF-8 and the length of
+// the value as given (LengthRule), then the first symbol anywhere in it (SymbolRule), then the first ASCII letter or
+// digit outside Alphabet (AlphabetRule), then the canonical length (LengthRule). A value that passes all of them
+// breaks Rule. A symbol is every character that is not an ASCII letter or digit and not a separator, so a non-ASCII
+// byte is one.
 func Reason(v string, s *Shape) string {
-	if utf8.RuneCountInString(v) > maxRunes {
+	if notText(v) {
 		return s.rule(s.LengthRule)
 	}
 	c := Fold(v, s)
@@ -156,10 +162,10 @@ func isWhiteSpace(r rune) bool {
 	return false
 }
 
-// Bounded is v without the C-NORM-2 spaces at its ends, or false when v is over the C-NORM-8 cap. For a
-// lookup, an over-long key is simply none, so the caller does not need the error.
+// Bounded is v without the C-NORM-2 spaces at its ends, or false when v is over the C-NORM-8 cap or is not valid
+// UTF-8. For a lookup, such a key is simply none, so the caller does not need the error.
 func Bounded(v string) (string, bool) {
-	if utf8.RuneCountInString(v) > maxRunes {
+	if notText(v) {
 		return "", false
 	}
 	return strings.TrimFunc(v, isWhiteSpace), true

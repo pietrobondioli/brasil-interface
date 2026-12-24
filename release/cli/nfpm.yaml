@@ -17,5 +17,9 @@ contents:
       mode: 0755
   - src: packages/rust/cli/LICENSE
     dst: /usr/share/doc/brasili/LICENSE
+  - src: packages/rust/core/NOTICE
+    dst: /usr/share/doc/brasili/NOTICE
   - src: packages/rust/core/cbo.NOTICE.md
     dst: /usr/share/doc/brasili/cbo.NOTICE.md
+  - src: packages/rust/core/banks.NOTICE.md
+    dst: /usr/share/doc/brasili/banks.NOTICE.md

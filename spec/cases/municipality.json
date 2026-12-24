@@ -291,6 +291,119 @@
    }
   },
   {
+   "id": "municipality.getByCode.0014",
+   "fn": "municipality.getByCode",
+   "args": [
+    "\t3550308\t"
+   ],
+   "expect": {
+    "returns": {
+     "code": "3550308",
+     "name": "São Paulo",
+     "uf": "SP"
+    }
+   },
+   "rules": [
+    "municipality.R7"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "tab"
+   ]
+  },
+  {
+   "id": "municipality.getByCode.0015",
+   "fn": "municipality.getByCode",
+   "args": [
+    " 3550308 "
+   ],
+   "expect": {
+    "returns": {
+     "code": "3550308",
+     "name": "São Paulo",
+     "uf": "SP"
+    }
+   },
+   "rules": [
+    "municipality.R7"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-2"
+   },
+   "tags": [
+    "nbsp"
+   ]
+  },
+  {
+   "id": "municipality.getByCode.0016",
+   "fn": "municipality.getByCode",
+   "args": [
+    "3550\t308"
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "municipality.R7"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-3"
+   },
+   "tags": [
+    "tab",
+    "inside"
+   ]
+  },
+  {
+   "id": "municipality.getByCode.0017",
+   "fn": "municipality.getByCode",
+   "args": [
+    "                                                                                                                                                                                                                                                         3550308"
+   ],
+   "expect": {
+    "returns": {
+     "code": "3550308",
+     "name": "São Paulo",
+     "uf": "SP"
+    }
+   },
+   "rules": [
+    "municipality.R7"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [
+    "cap-edge"
+   ]
+  },
+  {
+   "id": "municipality.getByCode.0018",
+   "fn": "municipality.getByCode",
+   "args": [
+    "                                                                                                                                                                                                                                                          3550308"
+   ],
+   "expect": {
+    "returns": null
+   },
+   "rules": [
+    "municipality.R7"
+   ],
+   "source": {
+    "kind": "convention",
+    "rule": "C-NORM-8"
+   },
+   "tags": [
+    "cap-edge"
+   ]
+  },
+  {
    "id": "municipality.getCodeByName.0001",
    "fn": "municipality.getCodeByName",
    "args": [

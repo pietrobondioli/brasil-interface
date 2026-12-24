@@ -8,6 +8,10 @@
     }
   ],
   "licence": "Public normative text (CONFAZ), licence not stated in the file",
+  "copyDuty": {
+    "needs": "none",
+    "reason": "Public normative text (CONFAZ). No licence is stated in the file and no credit is decided. Open for the owner."
+  },
   "rule": "cfop.R3",
   "columns": [
     "code",

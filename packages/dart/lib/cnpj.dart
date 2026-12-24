@@ -67,7 +67,7 @@ bool isValid(String value) {
   return s != null && _wrongDigitRule(s) == null;
 }
 
-/// Formats [value] as `aa.aaa.aaa/aaaa-dd`. Checks the shape only, not the
+/// Formats [value] as `AA.AAA.AAA/AAAA-DD`. Checks the shape only, not the
 /// check digits.
 String format(String value) =>
     mask(_mask, canonicalOrThrow('cnpj.format', value, _shape));

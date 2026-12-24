@@ -4,7 +4,7 @@ defmodule BrasilInterface.Ncm do
   NCM, the item of the Mercosur goods nomenclature: 8 digits, shown as `NNNN.NN.NN` (ncm.R1 to ncm.R3).
 
   `valid?/1` is membership in the 10,516 items of the Siscomex file. `format/1` and `parse/1` check the
-  shape only. The dot and the space are separators, at any position.
+  shape only. The space is a separator at any position; a dot counts only where it is printed (ncm.R3).
   """
 
   alias BrasilInterface.Data.NcmNcm

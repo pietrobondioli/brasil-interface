@@ -8,6 +8,7 @@
   "dataVersion",
   "sources",
   "licence",
+  "copyDuty",
   "rule",
   "columns",
   "rows"
@@ -44,6 +45,28 @@
   },
   "licence": {
    "type": "string"
+  },
+  "copyDuty": {
+   "description": "What the licence asks of each package that holds the table (DEC-203). notice: the table's own notice file, spec/data/<name>.NOTICE.md, ships with it. credit: the table is credited in the root NOTICE, which every package ships. none: neither; any credit the licence needs is in its own licence field, or none is decided.",
+   "type": "object",
+   "required": [
+    "needs",
+    "reason"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "needs": {
+     "enum": [
+      "notice",
+      "credit",
+      "none"
+     ]
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
   },
   "rule": {
    "type": "string",

@@ -60,7 +60,7 @@ final class LegalNature
     }
 
     /**
-     * The four-digit canonical form (legalNature.R13). Checks the shape only, not the table (C-SIG-2).
+     * The four-digit canonical form (legalNature.R12). Checks the shape only, not the table (C-SIG-2).
      *
      * @throws BrasilInterfaceException invalid_input when the value breaks legalNature.R8
      */

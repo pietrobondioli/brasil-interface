@@ -29,6 +29,11 @@ final class NumberTest extends TestCase
         self::assertSame('um milhão e cem', Number::convertToWords('1000100'));
         self::assertSame('dois milhões', Number::convertToWords('2000000'));
         self::assertSame('dois bilhões', Number::convertToWords('2000000000'));
+        self::assertSame('cinco bilhões', Number::convertToWords('5000000000'));
+        self::assertSame(
+            'quatro bilhões duzentos e noventa e quatro milhões novecentos e sessenta e sete mil duzentos e noventa e seis',
+            Number::convertToWords('4294967296'),
+        );
     }
 
     public function testFourteenTakesEitherSpelling(): void

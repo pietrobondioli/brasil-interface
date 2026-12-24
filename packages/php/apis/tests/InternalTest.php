@@ -54,6 +54,15 @@ final class InternalTest extends TestCase
         self::assertSame('0001-01-01', Isodate::isoDate(Isodate::parseDay('0001-01-01') ?? 0));
     }
 
+    public function testDaysOfDatesPast2038AndBefore1901(): void
+    {
+        $day = Isodate::parseDay('2099-12-31');
+        self::assertNotNull($day);
+        self::assertSame('2099-12-31', Isodate::isoDate($day));
+        self::assertSame('1850-06-01', Isodate::isoDate(Isodate::parseDay('1850-06-01') ?? 0));
+        self::assertSame('2109-12-31', Isodate::isoDate(Isodate::tenYearsLater($day)));
+    }
+
     public function testTenYearsLaterKeepsTheDayAndMovesLeapDayToMarch(): void
     {
         $day = Isodate::parseDay('2024-02-29');

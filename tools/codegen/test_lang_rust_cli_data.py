@@ -42,13 +42,18 @@ def test_notice_path_gives_the_banks_notice_copy_in_core() -> None:
     assert rust_cli_data.notice_path("banks") == "../../core/banks.NOTICE.md"
 
 
-def test_render_refuses_a_licence_that_asks_for_a_notice_without_one(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_render_refuses_a_notice_duty_without_a_notice(monkeypatch: pytest.MonkeyPatch) -> None:
     def no_notice(_stem: str) -> str | None:
         return None
 
     monkeypatch.setattr(rust_cli_data, "notice_path", no_notice)
-    with pytest.raises(SystemExit, match="asks for a notice"):
+    with pytest.raises(SystemExit, match="copy duty is a notice"):
         rust_cli_data.render(model.load())
+
+
+def test_check_notice_does_not_read_the_word_notice_in_a_licence() -> None:
+    raw: dict[str, object] = {"licence": "no notice required", "copyDuty": {"needs": "none", "reason": "r"}}
+    rust_cli_data.check_notice("x", raw, None)
 
 
 def test_notice_path_refuses_a_notice_with_no_copy_in_core(monkeypatch: pytest.MonkeyPatch) -> None:

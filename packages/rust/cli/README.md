@@ -12,7 +12,7 @@ brasili explain cnpj 12.ABC.345/01DE-35
 brasili mcp
 ```
 
-`--json` prints `{"returns": ...}`, or on a failure `{"error": {"kind", "function", "message", "rule"}}`. `rule` is the spec rule id that failed (`cpf.R3`), or `C-OPT-1` for a request the CLI refuses before the library runs.
+`--json` prints `{"returns": ...}`, or on a failure `{"error": {"kind", "function", "message", "rule"}}`. `rule` is the spec rule id that failed (`cpf.R3`). A request the CLI refuses before the library runs gets `C-OPT-1` (an undeclared key), `C-OPT-2` (an option of the wrong value or type) or `C-NORM-1` (an argument that is not text). A bad record field is `pixCode.R34`.
 
 `brasili explain <domain> <value> [uf]` shows how the check digits are calculated: the characters, their values and weights, the sum, the remainder, any exception and the digit expected, each step with its spec rule id. `ie` and `rg` also take the state (`brasili explain ie 110.042.490.114 SP`). `vin` is explained in `strict` mode, and the output says so: `isValid` is permissive by default. `--json` gives the same facts. It exits 0 for a valid value, 1 for a wrong check digit (still with every step) or a value of the wrong form, and 2 for a domain with no check digit, with the list of those that have one. MCP clients call it as the op `explain` of the tool `inspect`.
 
