@@ -30,8 +30,8 @@ class MunicipalityInfo:
     uf: str
 
 
-_CODE: Final = Shape(separators="", pattern=re.compile(r"[0-9]{7}"), rule="municipality.R1")
-_DDD: Final = Shape(separators="", pattern=re.compile(r"[0-9]{2}"), rule="municipality.R11")
+_CODE: Final = Shape(separators=" ", pattern=re.compile(r"[0-9]{7}"), rule="municipality.R1")
+_DDD: Final = Shape(separators=" ", pattern=re.compile(r"[0-9]{2}"), rule="municipality.R11")
 
 
 def get_by_code(code: str) -> MunicipalityInfo | None:

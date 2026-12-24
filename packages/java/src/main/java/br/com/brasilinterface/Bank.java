@@ -10,9 +10,9 @@ import org.jspecify.annotations.Nullable;
  */
 public final class Bank {
   private static final Normalise.Shape CODE =
-      new Normalise.Shape("", false, Pattern.compile("[0-9]{3}"), "bank.R2");
+      new Normalise.Shape(" ", false, Pattern.compile("[0-9]{3}"), "bank.R2");
   private static final Normalise.Shape ISPB =
-      new Normalise.Shape("", false, Pattern.compile("[0-9]{8}"), "bank.R2");
+      new Normalise.Shape(" ", false, Pattern.compile("[0-9]{8}"), "bank.R2");
   private static final List<BankInfo> BANKS =
       Rows.of(BankBanksData.ROWS).stream().map(Bank::toInfo).toList();
 

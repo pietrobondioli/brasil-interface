@@ -22,7 +22,7 @@ void main() {
 
   test('rejects another code, a wrong length, a letter, a space inside and an '
       'empty string', () {
-    for (final v in ['104', '000', '012', '1001', '10', 'A01', '1 01', '']) {
+    for (final v in ['104', '000', '012', '1001', '10', 'A01', '1.01', '']) {
       expect(csosn.isValid(v), isFalse, reason: v);
     }
   });

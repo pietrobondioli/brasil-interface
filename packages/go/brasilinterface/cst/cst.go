@@ -15,5 +15,6 @@ var taxation = []string{"00", "02", "10", "15", "20", "30", "40", "41", "50", "5
 // that is not three characters, or is over the cap, is false.
 func IsValid(v string) bool {
 	s, ok := norm.Bounded(v)
+	s = strings.ReplaceAll(s, " ", "")
 	return ok && len(s) == 3 && strings.IndexByte("012345678", s[0]) >= 0 && slices.Contains(taxation, s[1:])
 }

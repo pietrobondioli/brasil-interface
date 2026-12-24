@@ -26,7 +26,7 @@ public class CsosnTests
     [InlineData("1001")]
     [InlineData("10")]
     [InlineData("A01")]
-    [InlineData("1 01")]
+    [InlineData("1.01")]
     [InlineData("")]
     public void IsValidIsFalseForAnotherCodeOrAWrongShape(string value) => Assert.False(Csosn.IsValid(value));
 

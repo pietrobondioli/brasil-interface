@@ -19,8 +19,8 @@ export interface BankInfo {
   readonly startDate: string;
 }
 
-const CODE: Shape = { separators: "", upper: false, pattern: /^[0-9]{3}$/u, rule: "bank.R2" };
-const ISPB: Shape = { separators: "", upper: false, pattern: /^[0-9]{8}$/u, rule: "bank.R2" };
+const CODE: Shape = { separators: " ", upper: false, pattern: /^[0-9]{3}$/u, rule: "bank.R2" };
+const ISPB: Shape = { separators: " ", upper: false, pattern: /^[0-9]{8}$/u, rule: "bank.R2" };
 
 type Row = (typeof rows)[number];
 

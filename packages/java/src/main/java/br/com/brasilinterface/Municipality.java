@@ -10,9 +10,9 @@ import org.jspecify.annotations.Nullable;
 /** Brazilian municipalities by IBGE code, name and UF (municipality.R1 to R8). */
 public final class Municipality {
   private static final Normalise.Shape CODE =
-      new Normalise.Shape("", false, Pattern.compile("[0-9]{7}"), "municipality.R1");
+      new Normalise.Shape(" ", false, Pattern.compile("[0-9]{7}"), "municipality.R1");
   private static final Normalise.Shape DDD =
-      new Normalise.Shape("", false, Pattern.compile("[0-9]{2}"), "municipality.R11");
+      new Normalise.Shape(" ", false, Pattern.compile("[0-9]{2}"), "municipality.R11");
   private static final List<MunicipalityInfo> ROWS = parse(MunicipalityMunicipalitiesData.ROWS);
   // Rows: code, ddd, uf.
   private static final List<String[]> AREA_ROWS = Rows.of(AreaCodeAreaCodesData.ROWS);

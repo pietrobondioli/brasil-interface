@@ -19,8 +19,8 @@ const baseURL = "https://servicodados.ibge.gov.br"
 
 var sevenDigits = regexp.MustCompile(`^\d{7}$`)
 
-// codeOf is the code of a call, trimmed and of seven digits (ibge.R2). Bytes that are not UTF-8 are invalid_input
-// before any request (C-NORM-1).
+// codeOf is the code of a call, trimmed, with its spaces removed, and of seven digits (ibge.R2, C-NORM-3).
+// Bytes that are not UTF-8 are invalid_input before any request (C-NORM-1).
 func codeOf(function, code string) (string, error) {
 	if client.OverCap(code) {
 		return "", client.Refuse(function, apis.KindInvalidArgument, "code", "ibge.R2", "code is over 256 code points")
@@ -28,7 +28,7 @@ func codeOf(function, code string) (string, error) {
 	if !utf8.ValidString(code) {
 		return "", client.Refuse(function, apis.KindInvalidInput, "code", "C-NORM-1", "code is not valid text")
 	}
-	id := client.Trim(code)
+	id := strings.ReplaceAll(client.Trim(code), " ", "")
 	if !sevenDigits.MatchString(id) {
 		return "", client.Refuse(function, apis.KindInvalidArgument, "code", "ibge.R2", "code is not 7 digits")
 	}

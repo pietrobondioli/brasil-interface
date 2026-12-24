@@ -16,8 +16,8 @@ __all__ = [
     "list",
 ]
 
-_CODE: Final = Shape(separators="", pattern=re.compile(r"[0-9]{3}"), rule="bank.R2")
-_ISPB: Final = Shape(separators="", pattern=re.compile(r"[0-9]{8}"), rule="bank.R2")
+_CODE: Final = Shape(separators=" ", pattern=re.compile(r"[0-9]{3}"), rule="bank.R2")
+_ISPB: Final = Shape(separators=" ", pattern=re.compile(r"[0-9]{8}"), rule="bank.R2")
 
 
 @dataclass(frozen=True, slots=True)

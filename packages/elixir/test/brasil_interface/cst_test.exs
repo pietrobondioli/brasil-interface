@@ -12,7 +12,7 @@ defmodule BrasilInterface.CstTest do
   end
 
   test "valid? rejects the revoked codes, a code outside Table B, an origin of 9, and a wrong shape" do
-    for value <- ~w(012 013 052 072 074 101 900 930 00 0000 A00 0A0) ++ ["0 00", ""] do
+    for value <- ~w(012 013 052 072 074 101 900 930 00 0000 A00 0A0) ++ ["0.00", ""] do
       refute Cst.valid?(value)
     end
   end
