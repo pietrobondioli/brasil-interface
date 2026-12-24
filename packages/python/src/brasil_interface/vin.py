@@ -15,7 +15,7 @@ _SHAPE: Final = Shape(
     rule="vin.R1",
     upper=True,
 )
-# vin.R4: 30 codes. U is not one, although the R-Y range would include it.
+# vin.R4: 30 codes. U, Z and 0 are not year codes.
 _YEAR_CODES: Final = frozenset("ABCDEFGHJKLMNPRSTVWXY123456789")
 _WEIGHTS: Final = (8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2)  # vin.R7
 _CHECK_CHARS: Final = "0123456789X"  # vin.R7: the remainder 10 gives X

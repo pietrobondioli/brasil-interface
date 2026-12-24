@@ -1673,7 +1673,10 @@
         "kind": "convention",
         "rule": "C-NORM-8"
       },
-      "fixture": "sem-requisicao"
+      "fixture": "sem-requisicao",
+      "tags": [
+        "cap-edge"
+      ]
     },
     {
       "id": "ibge.getCnae.0004",
