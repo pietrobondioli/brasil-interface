@@ -158,7 +158,7 @@ final class BcbSgs
         $body = \json_decode($reply->body);
         if ($reply->status === 404) {
             $erro = $body instanceof \stdClass ? ($body->erro ?? null) : null;
-            if (\is_array($erro) || $erro instanceof \stdClass) {
+            if ($erro instanceof \stdClass) {
                 return [];
             }
 

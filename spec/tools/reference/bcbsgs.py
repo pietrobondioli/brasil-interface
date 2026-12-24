@@ -79,7 +79,8 @@ def get_series(
         url += "?" + "&".join(f"{k}={query[k]}" for k in req["query"])
         status, body = get(http, url)
         if status == NOT_FOUND:
-            if isinstance(body, dict) and "erro" in body:  # R6: this window has no values
+            # R6: this window has no values, and only an object in `erro` says so; a list is not that answer.
+            if isinstance(body, dict) and isinstance(body.get("erro"), dict):
                 continue
             raise RefError(kind="not_found")  # R7
         out += points(body)

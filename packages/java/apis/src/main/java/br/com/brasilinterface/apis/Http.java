@@ -249,7 +249,8 @@ final class Http {
   }
 
   /**
-   * As {@link #getJson(Client, String)}, but each number is read as its text (Json.numbersAsText).
+   * As {@link #getJson(Client, String)}, but each number is read as its text
+   * (Json.parseKeepingNumbers).
    */
   static Object getJsonKeepingNumbers(Client client, String path) {
     return getJsonKeepingNumbers(client, path, "C-ERR-2");
@@ -272,7 +273,7 @@ final class Http {
     if (reply.status() == 404) {
       throw notFound(client.fn(), notFoundRule);
     }
-    return Json.parseOrNone(keepNumbers ? Json.numbersAsText(reply.text()) : reply.text());
+    return keepNumbers ? Json.parseKeepingNumbers(reply.text()) : Json.parseOrNone(reply.text());
   }
 
   /** The JSON of a 2xx reply, or empty for a 404 reply: the record gives none (C-NULL-1). */

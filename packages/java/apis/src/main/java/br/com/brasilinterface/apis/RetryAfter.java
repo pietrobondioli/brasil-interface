@@ -48,6 +48,11 @@ final class RetryAfter {
    * (C-NET-3). Spaces and tabs around the value do not count.
    */
   static Optional<Duration> retryAfterOf(String header) {
+    return retryAfterOf(header, Instant.now());
+  }
+
+  /** As {@link #retryAfterOf(String)}, for a date counted from {@code now} (the tests fix it). */
+  static Optional<Duration> retryAfterOf(String header, Instant now) {
     String text = SPACES_AROUND.matcher(header).replaceAll("");
     if (SECONDS.matcher(text).matches()) {
       try {
@@ -61,7 +66,9 @@ final class RetryAfter {
     if (when.isEmpty()) {
       return Optional.empty();
     }
-    return waitOf(Duration.between(Instant.now(), when.get()).toSeconds());
+    // A wait is rounded up to a whole second (C-NET-3): 29.3 s gives 30.
+    Duration wait = Duration.between(now, when.get());
+    return waitOf(wait.getSeconds() + (wait.getNano() > 0 ? 1 : 0));
   }
 
   /** A wait in whole seconds: a past time is 0, and a wait above the cap gives none (DEC-343). */
@@ -83,7 +90,10 @@ final class RetryAfter {
     return Optional.empty();
   }
 
-  /** The UTC instant of a matched HTTP date, or empty when the date or the time does not exist. */
+  /**
+   * The UTC instant of a matched HTTP date, or empty when the date or the time does not exist, or
+   * the year is 0000 (C-NET-3).
+   */
   private static Optional<Instant> instantOf(Matcher m) {
     String year = m.group("year");
     int month = MONTHS.indexOf(m.group("month")) + 1;
@@ -93,6 +103,9 @@ final class RetryAfter {
               year.length() == 2 ? fullYear(year) : Integer.parseInt(year),
               month,
               Integer.parseInt(m.group("day").trim()));
+      if (date.getYear() < 1) {
+        return Optional.empty();
+      }
       LocalTime time = LocalTime.parse(m.group("time"));
       return Optional.of(LocalDateTime.of(date, time).toInstant(ZoneOffset.UTC));
     } catch (DateTimeException e) {

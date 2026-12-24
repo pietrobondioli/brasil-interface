@@ -85,7 +85,7 @@ defmodule BrasilInterface.Apis.Shape do
   def decimal(function, map, key) do
     text =
       case Map.get(map, key) do
-        %{"\u0001" => text} = number when map_size(number) == 1 and is_binary(text) -> text
+        {:number, text} when is_binary(text) -> text
         _other -> ""
       end
 

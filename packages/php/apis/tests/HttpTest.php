@@ -159,6 +159,7 @@ final class HttpTest extends TestCase
         yield 'date without padding' => ['Mon, 1 Jan 2020 00:00:00 GMT', null];
         yield 'past date' => ['-3600', 0];
         yield 'future date' => ['+3600', 3600];
+        yield 'a date 30 s ahead' => ['+30', 30];
         yield 'rfc 850 form, past' => ['Sunday, 06-Nov-94 08:49:37 GMT', 0];
         yield 'asctime form, past' => ['Sun Nov  6 08:49:37 1994', 0];
         yield 'asctime form with a zero-padded day' => ['Sun Nov 06 08:49:37 1994', 0];
@@ -184,7 +185,7 @@ final class HttpTest extends TestCase
     public function testRetryAfterInEachForm(?string $header, ?int $seconds): void
     {
         // A date is built now, not when the data provider runs, so the seconds left stay right.
-        if (in_array($header, ['-3600', '+3600'], true)) {
+        if (in_array($header, ['-3600', '+3600', '+30'], true)) {
             $header = gmdate('D, d M Y H:i:s \G\M\T', time() + (int) $header);
         }
         Http::$transport = static fn(): Reply => new Reply(429, '', $header);

@@ -77,7 +77,10 @@ internal static class Http
     }
 
     /// <summary>Seconds or an HTTP date give the wait in whole seconds, 0 for a date in the past; text in neither form, or a wait over 2147483647 seconds, gives null (C-NET-3, DEC-343).</summary>
-    internal static TimeSpan? RetryAfterOf(string header)
+    internal static TimeSpan? RetryAfterOf(string header) => RetryAfterOf(header, DateTimeOffset.UtcNow);
+
+    /// <summary>As RetryAfterOf(string), with a date counted from now (the tests fix it).</summary>
+    internal static TimeSpan? RetryAfterOf(string header, DateTimeOffset now)
     {
         string text = header.Trim(' ', '\t');
         if (SecondsForm.IsMatch(text))
@@ -90,7 +93,8 @@ internal static class Http
             return null;
         }
 
-        long wait = (long)Math.Floor((when - DateTimeOffset.UtcNow).TotalSeconds);
+        // A wait is rounded up to a whole second (C-NET-3): 29.3 s gives 30.
+        long wait = (long)Math.Ceiling((when - now).TotalSeconds);
         return wait < 0 ? TimeSpan.Zero : wait > MaxWait ? null : TimeSpan.FromSeconds(wait);
     }
 

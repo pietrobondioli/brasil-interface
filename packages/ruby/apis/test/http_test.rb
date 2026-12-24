@@ -112,11 +112,22 @@ class ApisHttpTest < Minitest::Test
     assert_nil Http.retry_after("Sun, 06 Nov 2027 24:00:00 GMT")
   end
 
+  def test_retry_after_gives_nil_for_year_0000
+    assert_nil Http.retry_after("Sun, 06 Nov 0000 08:49:37 GMT")
+  end
+
+  # A date 30 s ahead is 30 whole seconds: the wait is rounded up, so a fraction never lowers it (C-NET-3).
+  def test_retry_after_rounds_a_wait_up_to_a_whole_second
+    later = Time.now.utc + 30
+
+    assert_equal 30, Http.retry_after(later.strftime("%a, %d %b %Y %H:%M:%S GMT"))
+  end
+
   def test_numbers_as_text_wraps_each_number_and_takes_an_unclosed_string_whole
-    assert_equal '[{"\\u0001":"1.5"},"a\\"1"]', Http.numbers_as_text('[1.5,"a\\"1"]')
+    assert_equal '[{"k":"1.5"},"a\\"1"]', Http.numbers_as_text('[1.5,"a\\"1"]', "k")
     unclosed = '"' + ('\\"' * 100_000)
 
-    assert_equal unclosed, Http.numbers_as_text(unclosed)
+    assert_equal unclosed, Http.numbers_as_text(unclosed, "k")
   end
 
   def test_json_of_is_nil_for_text_that_is_not_json

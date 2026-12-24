@@ -11,14 +11,17 @@ final RegExp _decimal = RegExp(r'^-?[0-9]+(?:\.[0-9]+)?$');
 
 /// One object of a reply. Its fields are read for the function that owns it.
 final class Item {
-  /// Reads [value], which must be an object.
-  new(this._fn, Object? value) : _fields = _mapOf(_fn, value);
+  /// Reads [value], which must be an object. [_numberKey] is the key that marks
+  /// a number as text in this reply, or null for none.
+  new(this._fn, Object? value, [this._numberKey])
+    : _fields = _mapOf(_fn, value);
 
   final String _fn;
+  final String? _numberKey;
   final Map<String, Object?> _fields;
 
   /// The object at [name].
-  Item item(String name) => Item(_fn, _fields[name]);
+  Item item(String name) => Item(_fn, _fields[name], _numberKey);
 
   /// The text at [name].
   String text(String name) => _textOf(_fn, _fields[name]);
@@ -31,8 +34,10 @@ final class Item {
     return value;
   }
 
-  /// The text at [name], or null when the reply sends null.
+  /// The text at [name], or null when the reply sends null. A key the reply
+  /// does not send is `upstream` (C-ERR-2).
   String? optText(String name) {
+    _present(name);
     final value = _fields[name];
     return value == null ? null : _textOf(_fn, value);
   }
@@ -49,23 +54,22 @@ final class Item {
   /// `13` for
   /// `13.0` (brasilApi.R18). The digits are the ones the reply sends.
   String decimal(String name) {
-    final text = _numberText(_fields[name]);
+    final text = _numberText(_fields[name], _numberKey);
     if (text == null || !_decimal.hasMatch(text)) throw mismatch(_fn);
     return text.contains('.') ? _shortDecimal(text) : text;
   }
 
-  /// The whole number at [name], or null when the reply sends null.
+  /// The whole number at [name], or null when the reply sends null. A key the
+  /// reply does not send is `upstream` (C-ERR-2).
   int? optInt(String name) {
+    _present(name);
     final value = _fields[name];
     return value == null ? null : _intOf(_fn, value);
   }
 
   /// The text at [name], or null when the reply sends null. A key the reply
   /// does not send is `upstream` (bcbFocus.R3).
-  String? textOrNull(String name) {
-    _present(name);
-    return optText(name);
-  }
+  String? textOrNull(String name) => optText(name);
 
   /// The decimal at [name], or null when the reply sends null. A key the reply
   /// does not send is `upstream` (bcbFocus.R3).
@@ -120,10 +124,12 @@ String _shortDecimal(String text) {
 }
 
 /// The text of a number that keeps its text (numbersAsText), or null for any
-/// other value.
-String? _numberText(Object? value) {
-  if (value is! Map<String, Object?> || value.length != 1) return null;
-  final text = value['\u0001'];
+/// other value. Only an object whose one key is [key], with a string, is one.
+String? _numberText(Object? value, String? key) {
+  if (key == null || value is! Map<String, Object?> || value.length != 1) {
+    return null;
+  }
+  final text = value[key];
   return text is String ? text : null;
 }
 
@@ -151,9 +157,12 @@ List<Object?> _arrayOf(String fn, Object? value) {
 
 /// Each item of a list reply, read by [read]. A body that is not a list is
 /// `upstream`.
-List<T> listOf<T>(String fn, Object? body, T Function(Item) read) => [
-  for (final item in _arrayOf(fn, body)) read(Item(fn, item)),
-];
+List<T> listOf<T>(
+  String fn,
+  Object? body,
+  T Function(Item) read, {
+  String? numberKey,
+}) => [for (final item in _arrayOf(fn, body)) read(Item(fn, item, numberKey))];
 
 /// The record of a 2xx reply, or null for a 404 reply (C-NULL-1). Any other
 /// status raises. [refusal] names the field a 400 refuses (brasilApi.R2).

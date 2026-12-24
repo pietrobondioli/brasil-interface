@@ -33,6 +33,7 @@ defmodule BrasilInterface.Apis.RetryAfter do
   def within(seconds) when seconds <= @max_seconds, do: seconds
   def within(_seconds), do: nil
 
+  # `now/0` counts whole seconds, so the difference is the wait rounded up to a whole second (C-NET-3).
   defp until(parts) do
     case moment(parts) do
       nil -> nil
@@ -54,8 +55,9 @@ defmodule BrasilInterface.Apis.RetryAfter do
     end
   end
 
-  defp in_range?(date, {hour, minute, second}),
-    do: :calendar.valid_date(date) and hour < 24 and minute < 60 and second < 60
+  # Year 0000 is no date a reply can name (C-NET-3). The calendar counts it, so it is refused here.
+  defp in_range?({year, _month, _day} = date, {hour, minute, second}),
+    do: year > 0 and :calendar.valid_date(date) and hour < 24 and minute < 60 and second < 60
 
   # The day of the month, which the asctime form writes with a leading space.
   defp day_number(day) do

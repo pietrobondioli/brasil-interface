@@ -34,9 +34,10 @@ def test_ten_years_later_past_year_9999_is_past_the_last_day() -> None:
 
 def test_connections_keep_the_port_and_the_timeout_of_the_url() -> None:
     """The port of the URL (or the scheme's default) and the timeout reach the connection."""
-    https = http_module.connection_for(urlsplit("https://example.test:8443/x"), 1.5)
-    plain = http_module.connection_for(urlsplit("http://example.test:8080/x"), 1.5)
-    default = http_module.connection_for(urlsplit("http://example.test/x"), 1.5)
+    context = http_module.tls_context()
+    https = http_module.connection_for(urlsplit("https://example.test:8443/x"), 1.5, context)
+    plain = http_module.connection_for(urlsplit("http://example.test:8080/x"), 1.5, context)
+    default = http_module.connection_for(urlsplit("http://example.test/x"), 1.5, context)
     assert (https.port, https.timeout) == (8443, 1.5)
     assert (plain.port, plain.timeout) == (8080, 1.5)
     assert (default.port, default.timeout) == (80, 1.5)
@@ -46,6 +47,10 @@ def test_connections_keep_the_port_and_the_timeout_of_the_url() -> None:
 
 def test_https_urls_get_a_verifying_https_connection_without_connecting() -> None:
     """The HTTPS client is chosen by scheme; building it does not connect."""
-    connection = http_module.connection_for(urlsplit("https://example.test/x"), 1.0)
+    connection = http_module.connection_for(
+        urlsplit("https://example.test/x"),
+        1.0,
+        http_module.tls_context(),
+    )
     assert isinstance(connection, http.client.HTTPSConnection)
     connection.close()

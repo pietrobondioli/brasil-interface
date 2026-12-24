@@ -12,16 +12,20 @@ final readonly class Item
 {
     /** A JSON number in short decimal form, with no exponent (brasilApi.R18). */
     private const DECIMAL = '/\A-?[0-9]+(?:\.[0-9]+)?\z/';
+    /** The largest integer a JSON number can carry and still be exact (2^53 - 1). */
+    private const MAX_SAFE = 9007199254740991;
 
+    /** @param ?string $numberKey the key that marks a number as text in this reply (Http::getJson); null for none */
     public function __construct(
         public string $fn,
         private mixed $value,
+        private ?string $numberKey = null,
     ) {}
 
     /** The value of one field, as an item of its own. */
     public function item(string $name): self
     {
-        return new self($this->fn, $this->field($name));
+        return new self($this->fn, $this->field($name), $this->numberKey);
     }
 
     /**
@@ -38,7 +42,7 @@ final readonly class Item
         }
         $results = [];
         foreach ($this->value as $raw) {
-            $results[] = $read(new self($this->fn, $raw));
+            $results[] = $read(new self($this->fn, $raw, $this->numberKey));
         }
 
         return $results;
@@ -72,7 +76,7 @@ final readonly class Item
     public function optInt(string $name): ?int
     {
         $value = $this->field($name);
-        if ($value !== null && !\is_int($value)) {
+        if ($value !== null && (!\is_int($value) || $value > self::MAX_SAFE || $value < -self::MAX_SAFE)) {
             throw Http::upstream($this->fn, 'the reply has an unknown shape');
         }
 
@@ -85,7 +89,7 @@ final readonly class Item
      */
     public function decimal(string $name): string
     {
-        $text = self::numberText($this->field($name));
+        $text = $this->numberText($this->field($name));
         if ($text === null || \preg_match(self::DECIMAL, $text) !== 1) {
             throw Http::upstream($this->fn, 'the reply has an unknown shape');
         }
@@ -93,25 +97,28 @@ final readonly class Item
         return \str_contains($text, '.') ? \rtrim(\rtrim($text, '0'), '.') : $text;
     }
 
-    /** The text of a number that keeps its text (Http::numbersAsText), or null for any other value. */
-    private static function numberText(mixed $value): ?string
+    /**
+     * The text of a number that keeps its text (Http::numbersAsText), or null for any other value. Only an object whose
+     * one key is this reply's number key, with a string, is a number.
+     */
+    private function numberText(mixed $value): ?string
     {
-        if (!$value instanceof \stdClass) {
+        if (!$value instanceof \stdClass || $this->numberKey === null) {
             return null;
         }
         $fields = \get_object_vars($value);
 
-        return \count($fields) === 1 && \is_string($fields["\u{1}"] ?? null) ? $fields["\u{1}"] : null;
+        return \count($fields) === 1 && \is_string($fields[$this->numberKey] ?? null) ? $fields[$this->numberKey] : null;
     }
 
-    /** One field of an object. A value that is not an object is upstream. */
+    /** One field of an object. A key the reply does not have, or a value that is not an object, is upstream (C-ERR-2). */
     private function field(string $name): mixed
     {
-        if (!$this->value instanceof \stdClass) {
+        if (!$this->value instanceof \stdClass || !\property_exists($this->value, $name)) {
             throw Http::upstream($this->fn, 'the reply has an unknown shape');
         }
 
-        return $this->value->{$name} ?? null;
+        return $this->value->{$name};
     }
 
     private function textOf(mixed $value): string

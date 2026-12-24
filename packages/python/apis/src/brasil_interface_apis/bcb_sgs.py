@@ -89,7 +89,7 @@ def _window_points(client: Client, path: str) -> list[SeriesPoint]:
     body = json_of(reply.text)
     if reply.status == NOT_FOUND_STATUS:
         erro = cast("dict[str, object]", body).get("erro") if isinstance(body, dict) else None
-        if isinstance(erro, dict | list):
+        if isinstance(erro, dict):  # a list is not this answer (R6)
             return []
         msg = f"{client.fn}: HTTP 404"
         raise BrasilInterfaceApiError(ApiErrorKind.NOT_FOUND, client.fn, msg, rule="bcbSgs.R7")

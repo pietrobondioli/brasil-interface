@@ -6,16 +6,20 @@ defmodule BrasilInterface.Apis.HttpTest do
 
   @default "https://api.example.test/"
 
-  test "numbers_as_text keeps each number as its text, and leaves a string alone" do
+  test "a number is kept as its text, and a reply object with the old marker key is only an object (brasilApi.R18)" do
     assert Http.json(~s({"v": 0.0000001, "w": "1e-3"}), true) == %{
-             "v" => %{"\u0001" => "0.0000001"},
+             "v" => {:number, "0.0000001"},
              "w" => "1e-3"
            }
+
+    assert Http.json(~s({"v": {"\\u0001": "13.75"}}), true) == %{"v" => %{"\u0001" => "13.75"}}
+    assert Http.json(~s({"v": 1}), false) == %{"v" => 1}
   end
 
-  test "an unclosed string is copied whole, in linear time" do
-    unclosed = "\"" <> String.duplicate("\\\"", 100_000)
-    assert Http.numbers_as_text(unclosed) == unclosed
+  test "Retry-After gives the wait rounded up to a whole second, and no wait for year 0000 (C-NET-3)" do
+    date = future_date(30)
+    assert Http.retry_after(date) == 30
+    assert Http.retry_after("Sun, 01 Jan 0000 00:00:00 GMT") == nil
   end
 
   test "Retry-After as seconds" do

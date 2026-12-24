@@ -83,6 +83,8 @@ final class Http
             $url,
             (int) \min(\ceil($timeout * 1000), self::LONGEST_MS),
             $agent,
+            // A reply cannot know this key, so a number is read as text only where this call wrapped it (brasilApi.R18).
+            \bin2hex(\random_bytes(16)),
         );
     }
 
@@ -161,21 +163,36 @@ final class Http
             throw new BrasilInterfaceApiException(ApiErrorKind::NotFound, $client->fn, "{$client->fn}: HTTP 404", rule: $notFoundRule);
         }
 
-        return \json_decode($keepNumbers ? self::numbersAsText($reply->body) : $reply->body);
+        if (!$keepNumbers) {
+            return \json_decode($reply->body);
+        }
+        $text = self::numbersAsText($reply->body, $client->numberKey);
+        if ($text === null) {
+            throw self::upstream($client->fn, 'reply body could not be read');
+        }
+
+        return \json_decode($text);
     }
 
     /**
-     * The body with each JSON number written as {"\u0001": "<its text>"}, so json_decode keeps the digits of 0.0000001
-     * and of 1e-3 (brasilApi.R18). Only an object with that key is a number; a string never is.
+     * The body with each JSON number written as {"<$key>": "<its text>"}, so json_decode keeps the digits of 0.0000001
+     * and of 1e-3 (brasilApi.R18). $key is random per call, so a reply cannot send a number. Null when PCRE fails.
      */
-    public static function numbersAsText(string $body): string
+    public static function numbersAsText(string $body, string $key): ?string
     {
-        // Null only when PCRE fails. The body then keeps bare numbers, and decimal() refuses them.
-        return \preg_replace_callback(
-            '/"(?:[^"\\\\]|\\\\.)*"?|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/',
-            static fn(array $m): string => $m[0][0] === '"' ? $m[0] : '{"\\u0001":"' . $m[0] . '"}',
-            $body,
-        ) ?? $body;
+        // The unrolled pattern keeps the JIT stack flat on long strings. Escape-heavy bodies need more backtracking:
+        // the limit is raised here only, and restored after.
+        $limit = \ini_get('pcre.backtrack_limit');
+        \ini_set('pcre.backtrack_limit', '100000000');
+        try {
+            return \preg_replace_callback(
+                '/"[^"\\\\]*+(?:\\\\.[^"\\\\]*+)*+"?|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/',
+                static fn(array $m): string => $m[0][0] === '"' ? $m[0] : '{"' . $key . '":"' . $m[0] . '"}',
+                $body,
+            );
+        } finally {
+            \ini_set('pcre.backtrack_limit', (string) $limit);
+        }
     }
 
     /**

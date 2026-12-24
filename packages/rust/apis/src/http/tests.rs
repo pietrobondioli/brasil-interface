@@ -87,6 +87,7 @@ fn retry_after_ignores_anything_else() {
         "Wed, 21 Oct 2015 7:28:00 GMT",
         "Wed, 31 Feb 2015 07:28:00 GMT",
         "Sun, 29 Feb 2026 08:49:37 GMT",
+        "Sun, 01 Jan 0000 00:00:00 GMT",
         "Xyz, 21 Oct 2015 07:28:00 GMT",
         "Sunnyday, 06-Nov-94 08:49:37 GMT",
         "Sun Nov  6 25:00:00 1994",

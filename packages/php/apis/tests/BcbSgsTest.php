@@ -139,10 +139,13 @@ final class BcbSgsTest extends TestCase
         $this->expectKind(ApiErrorKind::NotFound, fn() => BcbSgs::getSeries(1, '2020-01-01', '2020-01-01', baseUrl: 'https://api.example'));
     }
 
-    public function testA404ErrorMustBeAnObjectOrListToMeanNoPoints(): void
+    /** Only an object in `erro` means no values (bcbSgs.R6): a list there, or text, is not_found (R7). */
+    public function testA404ErrorMustBeAnObjectToMeanNoPoints(): void
     {
-        $this->answer('{"erro":[]}', 404);
+        $this->answer('{"erro":{"detalhe":"Value(s) not found"}}', 404);
         self::assertSame([], BcbSgs::getSeries(1, '2020-01-01', '2020-01-01', baseUrl: 'https://api.example'));
+        $this->answer('{"erro":[]}', 404);
+        $this->expectKind(ApiErrorKind::NotFound, fn() => BcbSgs::getSeries(1, '2020-01-01', '2020-01-01', baseUrl: 'https://api.example'));
         $this->answer('{"erro":"sem dados"}', 404);
         $this->expectKind(ApiErrorKind::NotFound, fn() => BcbSgs::getSeries(1, '2020-01-01', '2020-01-01', baseUrl: 'https://api.example'));
     }

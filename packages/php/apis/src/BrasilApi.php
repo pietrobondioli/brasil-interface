@@ -201,7 +201,7 @@ final class BrasilApi
     {
         $fn = 'brasilApi.rates';
         $client = Http::client($fn, self::BASE_URL, $baseUrl, $timeout, $userAgent);
-        $rates = self::listOf($fn, Http::getJson($client, '/api/taxas/v1', null, true), static fn(Item $raw): Rate => self::rateOf($raw));
+        $rates = self::listOf($fn, Http::getJson($client, '/api/taxas/v1', null, true), static fn(Item $raw): Rate => self::rateOf($raw), $client->numberKey);
         \usort($rates, static fn(Rate $a, Rate $b): int => \strcmp($a->name, $b->name));
 
         return $rates;
@@ -279,9 +279,9 @@ final class BrasilApi
      * @param \Closure(Item): T $read
      * @return list<T>
      */
-    private static function listOf(string $fn, mixed $body, \Closure $read): array
+    private static function listOf(string $fn, mixed $body, \Closure $read, ?string $numberKey = null): array
     {
-        return (new Item($fn, $body))->map($read);
+        return (new Item($fn, $body, $numberKey))->map($read);
     }
 
     /** brasilApi.R4: a CnpjInfo. */

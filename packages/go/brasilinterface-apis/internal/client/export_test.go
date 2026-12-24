@@ -5,8 +5,12 @@ import (
 	"time"
 )
 
-// RetryAfter is retryAfter, and TimeoutOf is the timeout the client's HTTP client uses.
-var RetryAfter = retryAfter
+// RetryAfter is retryAfter, and RetryAfterAt is retryAfterAt with the clock fixed. TimeoutOf is the timeout the
+// client's HTTP client uses.
+var (
+	RetryAfter   = retryAfter
+	RetryAfterAt = retryAfterAt
+)
 
 // TimeoutOf is the timeout of the HTTP client under c.
 func TimeoutOf(c *Client) time.Duration {

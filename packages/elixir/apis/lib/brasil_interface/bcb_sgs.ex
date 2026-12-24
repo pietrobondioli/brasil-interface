@@ -210,7 +210,8 @@ defmodule BrasilInterface.BcbSgs do
     Http.shaped(fun, fn -> Shape.list(body, fun, &point(fun, &1)) end)
   end
 
-  defp no_points?(body) when is_map(body), do: is_map(body["erro"]) or is_list(body["erro"])
+  # Only an object in `erro` counts: a list there is not this answer (R6, R7).
+  defp no_points?(body) when is_map(body), do: is_map(body["erro"])
   defp no_points?(_body), do: false
 
   # One object of a reply (R5): `data` as dd/MM/yyyy, `valor` as decimal text.

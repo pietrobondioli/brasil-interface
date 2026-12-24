@@ -5,10 +5,11 @@ module BrasilInterface
       DECIMAL: Regexp
       @fn: String
       @fields: untyped
+      @number_key: String?
 
-      def self.list: (String fn, untyped body) -> Array[Item]
+      def self.list: (String fn, untyped body, ?String? number_key) -> Array[Item]
       def self.array_of: (String fn, untyped value) -> Array[untyped]
-      def initialize: (String fn, untyped value) -> void
+      def initialize: (String fn, untyped value, ?String? number_key) -> void
       def item: (String name) -> Item
       def list: (String name) -> Array[Item]
       def text: (String name) -> String
@@ -19,6 +20,7 @@ module BrasilInterface
       def decimal: (String name) -> String
       def number_text: (untyped value) -> String?
       def id: () -> String
+      def field: (String name) -> untyped
     end
   end
 end

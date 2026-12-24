@@ -1,0 +1,19 @@
+[
+ {
+  "request": {
+   "method": "GET",
+   "url": "https://brasilapi.com.br/api/banks/v1"
+  },
+  "response": {
+   "status": 200,
+   "headers": {},
+   "body": [
+    {
+     "ispb": "00000000",
+     "name": "BCO DO BRASIL S.A.",
+     "fullName": "Banco do Brasil S.A."
+    }
+   ]
+  }
+ }
+]

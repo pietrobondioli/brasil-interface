@@ -39,6 +39,7 @@ MAX_WAIT: Final = 2_147_483_647  # the largest Retry-After wait, in seconds (DEC
 DEADLINE_PASSED: Final = "the deadline has passed"
 # A 2xx or 404 body over 32 MiB is upstream (DEC-340), counted after any gzip the library undoes.
 MAX_BODY: Final = 33_554_432
+MAX_SAFE_INTEGER: Final = 2**53 - 1  # the largest integer a reply may carry as a count (C-ERR-2)
 NOT_FOUND_OR_OK: Final = (*SUCCESS, NOT_FOUND_STATUS)
 MONTHS: Final = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 FULL_YEAR_DIGITS: Final = 4
@@ -179,7 +180,8 @@ def retry_after(header: str | None) -> int | None:
         when = _http_date(value)
         if when is None:
             return None
-        seconds = max(0, round(when.timestamp() - time.time()))
+        # The wait is rounded up to a whole second (C-NET-3): a date 29.3 s away gives 30.
+        seconds = max(0, math.ceil(when.timestamp() - time.time()))
     return seconds if seconds <= MAX_WAIT else None  # above the cap, no wait (DEC-343)
 
 
@@ -193,11 +195,15 @@ def tls_context() -> ssl.SSLContext:
     return context
 
 
-def connection_for(url: urllib.parse.SplitResult, timeout: float) -> http.client.HTTPConnection:
+def connection_for(
+    url: urllib.parse.SplitResult,
+    timeout: float,
+    context: ssl.SSLContext,
+) -> http.client.HTTPConnection:
     """Return a connection object for the URL, with no socket yet. client_of checked the URL."""
     host = url.hostname or ""
     if url.scheme == "https":
-        return http.client.HTTPSConnection(host, url.port, timeout=timeout, context=tls_context())
+        return http.client.HTTPSConnection(host, url.port, timeout=timeout, context=context)
     return http.client.HTTPConnection(host, url.port, timeout=timeout)
 
 
@@ -286,7 +292,8 @@ def _send(client: Client, path: str) -> Reply:
     url = urllib.parse.urlsplit(client.base_url + path)
     host, secure = url.hostname or "", url.scheme == "https"
     port = url.port or (443 if secure else 80)
-    connection = connection_for(url, client.timeout)
+    context = tls_context()
+    connection = connection_for(url, client.timeout, context)
     opened: list[socket.socket] = []  # every socket to close at the end
     timer: threading.Timer | None = None
     try:
@@ -300,7 +307,7 @@ def _send(client: Client, path: str) -> Reply:
         timer.daemon = True
         timer.start()
         if secure:
-            connection.sock = tls_context().wrap_socket(raw, server_hostname=host)
+            connection.sock = context.wrap_socket(raw, server_hostname=host)
             opened.append(connection.sock)
         else:
             connection.sock = raw
@@ -473,7 +480,7 @@ def int_or_null(fn: str, raw: dict[str, object], name: str) -> int | None:
     value = field_of(fn, raw, name)
     if value is None:
         return None
-    if type(value) is not int:
+    if type(value) is not int or not -MAX_SAFE_INTEGER <= value <= MAX_SAFE_INTEGER:
         raise mismatch(fn)
     return value
 

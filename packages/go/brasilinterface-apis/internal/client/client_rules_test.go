@@ -49,6 +49,27 @@ func TestValidJSONBodyOf11MiBIsReadInFull(t *testing.T) { // DEC-340
 	}
 }
 
+func TestRetryAfterIsRoundedUpToAWholeSecond(t *testing.T) { // C-NET-3
+	t.Parallel()
+	now := time.Date(2015, 10, 21, 7, 27, 59, 700000000, time.UTC)
+	if got := client.RetryAfterAt("Wed, 21 Oct 2015 07:28:29 GMT", now); got == nil || *got != 30*time.Second {
+		t.Errorf("a date 29.3 s away = %v; want 30s", got)
+	}
+	now = time.Date(2015, 10, 21, 7, 28, 0, 0, time.UTC)
+	if got := client.RetryAfterAt("Wed, 21 Oct 2015 07:28:30 GMT", now); got == nil || *got != 30*time.Second {
+		t.Errorf("a date 30 s away = %v; want 30s", got)
+	}
+}
+
+func TestYearZeroIsNoRetryAfter(t *testing.T) { // C-NET-3
+	t.Parallel()
+	for _, header := range []string{"Sat, 01 Jan 0000 00:00:00 GMT", "Sat Jan  1 00:00:00 0000"} {
+		if got := client.RetryAfter(header); got != nil {
+			t.Errorf("retryAfter(%q) = %v; want none", header, *got)
+		}
+	}
+}
+
 func TestBodyThatIsNotUTF8IsUpstreamWithoutRetry(t *testing.T) { // DEC-341
 	t.Parallel()
 	s, hits := server(t, status(http.StatusOK, nil, "[\"\xff\"]"))

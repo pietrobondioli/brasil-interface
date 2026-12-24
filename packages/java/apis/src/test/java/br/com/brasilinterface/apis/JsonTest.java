@@ -14,17 +14,28 @@ import org.junit.jupiter.api.Test;
  */
 class JsonTest {
   @Test
-  void numbersAsTextWrapsEachNumberAndKeepsEveryOtherCharacter() {
+  void keepingNumbersReadsEachNumberAsItsTextAndEveryOtherValueAsBefore() {
     assertEquals(
-        "[{\"\\u0001\":\"-1.5e+3\"},true,\"a\\\"-1\",{\"\\u0001\":\"0\"}]",
-        Json.numbersAsText("[-1.5e+3,true,\"a\\\"-1\",0]"));
-    assertEquals("{\"\\u0001\":\"1E-3\"}", Json.numbersAsText("1E-3"));
+        List.of(new Json.NumberText("-1.5e+3"), true, "a\"-1", new Json.NumberText("0")),
+        Json.parseKeepingNumbers("[-1.5e+3,true,\"a\\\"-1\",0]"));
+    assertEquals(new Json.NumberText("1E-3"), Json.parseKeepingNumbers("1E-3"));
   }
 
   @Test
-  void anUnclosedStringIsCopiedWholeInLinearTime() {
-    String unclosed = "\"" + "\\\"".repeat(100_000);
-    assertEquals(unclosed, Json.numbersAsText(unclosed));
+  void stringIsNeverNumberEvenWhenItLooksLikeOne() {
+    assertEquals("13.75", Json.parseKeepingNumbers("\"13.75\""));
+    assertEquals(Map.of("\u0001", "13.75"), Json.parseKeepingNumbers("{\"\\u0001\":\"13.75\"}"));
+  }
+
+  @Test
+  void malformedNumberIsNoneEvenInFieldNobodyReads() {
+    String[] bad = {
+      "{\"nome\":\"a\",\"extra\":01}", "{\"nome\":\"a\",\"extra\":-}", "[1.,2]", "[+1]", "[.5]"
+    };
+    for (String text : bad) {
+      assertSame(Json.NONE, Json.parseOrNone(text), text);
+      assertSame(Json.NONE, Json.parseKeepingNumbers(text), text);
+    }
   }
 
   @Test
@@ -85,6 +96,7 @@ class JsonTest {
     };
     for (String text : none) {
       assertSame(Json.NONE, Json.parseOrNone(text), text);
+      assertSame(Json.NONE, Json.parseKeepingNumbers(text), text);
     }
   }
 }

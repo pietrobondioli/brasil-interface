@@ -72,6 +72,15 @@ describe("Retry-After in seconds (C-NET-3, DEC-343)", () => {
     expect(retryAfterOf("30")).toBe(30);
   });
 
+  it("rounds a date's wait up to a whole second", () => {
+    vi.useFakeTimers({ now: Date.parse("2026-11-06T08:49:07.700Z") });
+    try {
+      expect(retryAfterOf("Fri, 06 Nov 2026 08:49:37 GMT")).toBe(30);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("gives nothing for a count or a wait above 2 147 483 647 seconds", () => {
     expect(retryAfterOf("2147483647")).toBe(2_147_483_647);
     expect(retryAfterOf("2147483648")).toBeNull();
@@ -101,6 +110,7 @@ describe("impossible HTTP dates (C-NET-3, DEC-344)", () => {
     "Friday, 31-Feb-26 08:49:37 GMT",
     "Fri Feb 31 08:49:37 2026",
     "Fri Nov  6 25:00:00 2026",
+    "Sun, 01 Jan 0000 00:00:00 GMT",
   ])("gives nothing for %o", (header) => {
     vi.useFakeTimers({ now: Date.parse("2026-11-06T08:49:07Z") });
     expect(retryAfterOf(header)).toBeNull();
@@ -325,6 +335,28 @@ describe("an error reply's status decides once its headers are in (DEC-340)", ()
       });
       expect(Date.now() - started).toBeLessThan(1500);
       expect(seen).toHaveLength(1);
+    } finally {
+      close();
+    }
+  });
+
+  it("closes the connection of a 429 body it does not read", async () => {
+    const hangUp: { done?: () => void } = {};
+    const gone = new Promise<void>((resolve) => {
+      hangUp.done = resolve;
+    });
+    const { baseUrl, close } = await serve((_request, response) => {
+      response.on("close", () => hangUp.done?.());
+      response.writeHead(429, { "retry-after": "7", "content-length": "100" });
+      response.write("x");
+    });
+    try {
+      const started = Date.now();
+      expect(await failure(ibge.listRegions({ baseUrl, timeout: 3000 }))).toMatchObject({
+        kind: "rate_limited",
+      });
+      await gone;
+      expect(Date.now() - started).toBeLessThan(1500);
     } finally {
       close();
     }

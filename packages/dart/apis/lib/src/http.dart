@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:brasil_interface_apis/src/errors.dart';
@@ -65,6 +66,7 @@ final class Client {
     required this.baseUrl,
     required this.timeout,
     required this.userAgent,
+    required this.numberKey,
   });
 
   /// The spec id of the function.
@@ -78,6 +80,9 @@ final class Client {
 
   /// The `User-Agent` header.
   final String userAgent;
+
+  /// The key that marks a number as text in this call (brasilApi.R18).
+  final String numberKey;
 }
 
 /// A reply with a 2xx or 404 status.
@@ -133,7 +138,18 @@ Client clientOf(
     baseUrl: url.endsWith('/') ? url.substring(0, url.length - 1) : url,
     timeout: timeout > _longest ? _longest : timeout,
     userAgent: agent,
+    numberKey: _numberKey(),
   );
+}
+
+/// A key drawn from a secure source for one call. A reply cannot know it, so
+/// only a number this call wrapped is read as text (brasilApi.R18).
+String _numberKey() {
+  final random = Random.secure();
+  return [
+    for (var i = 0; i < 16; i++)
+      random.nextInt(256).toRadixString(16).padLeft(2, '0'),
+  ].join();
 }
 
 /// Whether [url] has user info, a `%` in its authority, a port the spec does
@@ -168,8 +184,8 @@ Duration? retryAfterOf(String header) {
     if (match == null) continue;
     final at = _instantOf(match, now.toUtc().year);
     if (at == null) return null;
-    // Whole seconds, rounded as the other clients round (DEC-343).
-    final seconds = (at.difference(now).inMilliseconds / 1000).round();
+    // Whole seconds, rounded up (C-NET-3).
+    final seconds = (at.difference(now).inMilliseconds / 1000).ceil();
     if (seconds > _maxWait) return null;
     return Duration(seconds: seconds < 0 ? 0 : seconds);
   }
@@ -177,8 +193,9 @@ Duration? retryAfterOf(String header) {
 }
 
 /// The UTC time of an HTTP date [match], or null when its day, month or time of
-/// day does not exist. A two-digit year is in this century, or in the last one
-/// when that would be more than 50 years ahead (C-NET-3).
+/// day does not exist, or its year is 0000 (C-NET-3). A two-digit year is in
+/// this century, or in the last one when that would be more than 50 years
+/// ahead (C-NET-3).
 DateTime? _instantOf(RegExpMatch match, int thisYear) {
   final yearText = match.namedGroup('year')!;
   var year = int.parse(yearText);
@@ -192,7 +209,9 @@ DateTime? _instantOf(RegExpMatch match, int thisYear) {
   final hour = clock[0];
   final minute = clock[1];
   final second = clock[2];
-  if (month == 0 || hour > 23 || minute > 59 || second > 59) return null;
+  if (year == 0 || month == 0 || hour > 23 || minute > 59 || second > 59) {
+    return null;
+  }
   final at = DateTime.utc(year, month, day, hour, minute, second);
   // DateTime rolls 31 February over to March, so the date must come back
   // as it went in.
@@ -338,23 +357,28 @@ Future<Reply> get(Client c, String path, {Refusal? refusal}) async {
 // A string, or a JSON number. A string is matched first, so a number inside one
 // is not a token. The closing quote is optional: an unclosed string then takes
 // the rest of the text, so matching never restarts inside it.
+// The string is unrolled: an alternation per character overflows the stack on
+// a long string (a 100 KB one does).
 final RegExp _jsonToken = RegExp(
-  r'"(?:[^"\\]|\\.)*"?|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?',
+  r'"[^"\\]*(?:\\.[^"\\]*)*"?|-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?',
 );
 
-/// The body with each JSON number written as `{"\u0001": "<its text>"}`, so
+/// The body with each JSON number written as `{"<key>": "<its text>"}`, so
 /// jsonDecode keeps the digits of `0.0000001` and of `1e-3` (brasilApi.R18).
-/// Only an object with that key is a number; a string never is.
-String numbersAsText(String text) => text.replaceAllMapped(_jsonToken, (m) {
-  final token = m[0]!;
-  return token.startsWith('"') ? token : '{"\\u0001":"$token"}';
-});
+/// [key] is the call's own key, so a reply cannot send a number.
+String numbersAsText(String text, String key) =>
+    text.replaceAllMapped(_jsonToken, (m) {
+      final token = m[0]!;
+      return token.startsWith('"') ? token : '{"$key":"$token"}';
+    });
 
-/// The JSON of a reply body, or null when it is not JSON. [keepNumbers] reads
-/// each number as its text.
-Object? jsonOf(String text, {bool keepNumbers = false}) {
+/// The JSON of a reply body, or null when it is not JSON. With [numberKey]
+/// each number is read as its text.
+Object? jsonOf(String text, {String? numberKey}) {
   try {
-    return jsonDecode(keepNumbers ? numbersAsText(text) : text);
+    return jsonDecode(
+      numberKey == null ? text : numbersAsText(text, numberKey),
+    );
   } on FormatException {
     return null;
   }
@@ -373,5 +397,5 @@ Future<Object?> getJson(
   if (reply.status == 404) {
     throw _error(ErrorKind.notFound, c.fn, notFoundRule, 'HTTP 404');
   }
-  return jsonOf(reply.text, keepNumbers: keepNumbers);
+  return jsonOf(reply.text, numberKey: keepNumbers ? c.numberKey : null);
 }

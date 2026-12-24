@@ -106,8 +106,9 @@ module BrasilInterface
     # The reference rates and indexes, by name (R18).
     def rates(base_url: BASE_URL, timeout: Apis::Http::DEFAULT_TIMEOUT, user_agent: Apis::Http::USER_AGENT)
       fn = "brasilApi.rates"
-      body = Apis::Http.get_json(Apis::Http.client(fn, BASE_URL, base_url:, timeout:, user_agent:), "/api/taxas/v1", keep_numbers: true)
-      Apis::Item.list(fn, body).map { |raw| rate_of(raw) }.sort_by(&:name)
+      client = Apis::Http.client(fn, BASE_URL, base_url:, timeout:, user_agent:)
+      body = Apis::Http.get_json(client, "/api/taxas/v1", keep_numbers: true)
+      Apis::Item.list(fn, body, client.number_key).map { |raw| rate_of(raw) }.sort_by(&:name)
     end
 
     # The forecast of a CPTEC city by its city code, or nil when there is no such city (R19, R20, DEC-164).

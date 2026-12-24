@@ -25,10 +25,10 @@ module BrasilInterface
       reply = Apis::Http.get(client, "#{PATH}?$filter=Indicador%20eq%20%27#{quoted}%27&#{ORDER}")
       raise ApiError.new(:not_found, fn, "bcbFocus.R6", "#{fn}: HTTP 404") if reply.status == 404
 
-      body = Apis::Http.json_of(reply.text, keep_numbers: true)
+      body = Apis::Http.json_of(reply.text, number_key: client.number_key)
       raise Apis::Http.mismatch(fn) unless body.is_a?(Hash)
 
-      Apis::Item.array_of(fn, body["value"]).map { |raw| expectation_of(fn, raw) }
+      Apis::Item.array_of(fn, body["value"]).map { |raw| expectation_of(fn, raw, client.number_key) }
     end
 
     # The indicator without its C-NORM-2 spaces: text of 256 code points at most, and not empty (R1).
@@ -43,10 +43,10 @@ module BrasilInterface
     end
 
     # One row of the reply (R3), or upstream.
-    def expectation_of(fn, raw)
+    def expectation_of(fn, raw, number_key)
       raise Apis::Http.mismatch(fn) unless raw.is_a?(Hash) && FIELDS.all? { |name| raw.key?(name) }
 
-      row = Apis::Item.new(fn, raw)
+      row = Apis::Item.new(fn, raw, number_key)
       raise Apis::Http.mismatch(fn) if Apis::IsoDate.parse_day(row.text("Data")).nil?
 
       Expectation.new(indicator: row.text("Indicador"), detail: row.opt_text("IndicadorDetalhe"), survey_date: row.text("Data"),

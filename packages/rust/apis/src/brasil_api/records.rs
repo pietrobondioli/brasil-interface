@@ -1,6 +1,9 @@
 //! The records of `BrasilAPI` replies, and the serde readers of their fields (`brasilApi.R4`-`brasilApi.R20`).
 
 use serde::{Deserialize, Deserializer};
+use serde_json::value::RawValue;
+
+use crate::text::{is_decimal, short_decimal};
 
 /// A field the reply sends as a value or as null (`optional<...>`). Unlike `Option`'s own rule, a
 /// missing field is an error, so it is `upstream` (C-ERR-2).
@@ -12,88 +15,18 @@ where
     Option::deserialize(deserializer)
 }
 
-/// A number as its text: `numbers_as_text` writes each JSON number as an object with this key.
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct NumberText {
-    #[serde(rename = "\u{1}")]
-    text: String,
-}
-
 /// A JSON number in its short decimal form, with no exponent (`brasilApi.R18`): `13.75` gives
-/// `"13.75"`, and `10.0` gives `"10"`. An exponent, or a value that is not a number, is a body outside
-/// the shape (`upstream`).
+/// `"13.75"`, and `10.0` gives `"10"`. The raw text is read, so an object or a string is not a number
+/// and is a body outside the shape (`upstream`), an exponent is too.
 fn decimal<'de, D: Deserializer<'de>>(deserializer: D) -> Result<String, D::Error> {
-    let NumberText { text } = NumberText::deserialize(deserializer)?;
-    if !is_short_decimal(&text) {
-        return Err(serde::de::Error::custom(
-            "the value is not a decimal without an exponent",
-        ));
-    }
-    Ok(if text.contains('.') {
-        text.trim_end_matches('0').trim_end_matches('.').to_owned()
-    } else {
-        text
-    })
-}
-
-/// An optional minus sign, digits, and an optional fraction of digits: a JSON number with no exponent.
-fn is_short_decimal(text: &str) -> bool {
-    let digits = text.strip_prefix('-').unwrap_or(text);
-    let (whole, fraction) = match digits.split_once('.') {
-        Some((whole, fraction)) => (whole, Some(fraction)),
-        None => (digits, None),
-    };
-    let all_digits = |s: &str| !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit());
-    all_digits(whole) && fraction.is_none_or(all_digits)
-}
-
-/// The body with each JSON number written as `{"\u0001": "<its text>"}`, so serde reads the digits the
-/// reply sends (`brasilApi.R18`). A string is copied whole, so a number inside one is not wrapped.
-pub(super) fn numbers_as_text(body: &str) -> String {
-    let mut out = String::with_capacity(body.len() + 16);
-    let mut rest = body;
-    while let Some(c) = rest.chars().next() {
-        let end = if c == '"' {
-            string_end(rest)
-        } else {
-            token_end(rest, c)
-        };
-        let token = &rest[..end];
-        if matches!(c, '-' | '0'..='9') {
-            out.push_str("{\"\\u0001\":\"");
-            out.push_str(token);
-            out.push_str("\"}");
-        } else {
-            out.push_str(token);
+    Box::<RawValue>::deserialize(deserializer).and_then(|raw| {
+        if !is_decimal(raw.get()) {
+            return Err(serde::de::Error::custom(
+                "the value is not a decimal without an exponent",
+            ));
         }
-        rest = &rest[end..];
-    }
-    out
-}
-
-/// The byte after the closing quote of the string that `text` starts with, or the end of `text`.
-fn string_end(text: &str) -> usize {
-    let mut escaped = false;
-    let close = text.bytes().skip(1).position(|b| {
-        let closes = !escaped && b == b'"';
-        escaped = !escaped && b == b'\\';
-        closes
-    });
-    close.map_or(text.len(), |i| i + 2)
-}
-
-/// The length of the run of number characters at the start of `text`, or of `first`, its one other character.
-fn token_end(text: &str, first: char) -> usize {
-    let number = text
-        .bytes()
-        .take_while(|b| matches!(b, b'-' | b'+' | b'.' | b'0'..=b'9' | b'e' | b'E'))
-        .count();
-    if number == 0 {
-        first.len_utf8()
-    } else {
-        number
-    }
+        Ok(short_decimal(raw.get()))
+    })
 }
 
 /// The NCM code without its dots, which is eight digits (`brasilApi.R14`).
@@ -318,8 +251,7 @@ mod tests {
 
     #[test]
     fn a_rate_is_a_short_decimal_string() {
-        let rate =
-            |json: &str| serde_json::from_str::<Rate>(&numbers_as_text(json)).map(|r| r.value);
+        let rate = |json: &str| serde_json::from_str::<Rate>(json).map(|r| r.value);
         assert_eq!(
             rate(r#"{"nome":"a","valor":13.75}"#).ok().as_deref(),
             Some("13.75")
@@ -348,6 +280,8 @@ mod tests {
         assert!(rate(r#"{"nome":"a","valor":1e-3}"#).is_err());
         assert!(rate(r#"{"nome":"a","valor":"13.75"}"#).is_err());
         assert!(rate(r#"{"nome":"a","valor":null}"#).is_err());
+        // The reply's own object with the key a number used to be wrapped in (brasilApi.R18).
+        assert!(rate(r#"{"nome":"a","valor":{"\u0001":"13.75"}}"#).is_err());
     }
 
     #[test]
@@ -391,14 +325,5 @@ mod tests {
                 r#"{"codigo":84713012,"descricao":"d","data_inicio":"2000-01-01","data_fim":"9999-12-31"}"#
             )
             .is_err());
-    }
-
-    #[test]
-    fn numbers_keep_their_text_and_strings_are_untouched() {
-        assert_eq!(
-            numbers_as_text(r#"{"a":"1e-3, 2","b":[1.50,-0]}"#),
-            r#"{"a":"1e-3, 2","b":[{"\u0001":"1.50"},{"\u0001":"-0"}]}"#
-        );
-        assert_eq!(numbers_as_text(r#""x\"1""#), r#""x\"1""#);
     }
 }

@@ -6,7 +6,7 @@ namespace BrasilInterface\Apis\Internal;
 
 /**
  * Where and how one call sends its requests: the base URL without a final `/`, the timeout in ms,
- * the User-Agent (never empty).
+ * the User-Agent (never empty), and the key that marks a number read as its text in this call (brasilApi.R18).
  */
 final readonly class Client
 {
@@ -16,5 +16,6 @@ final readonly class Client
         public string $baseUrl,
         public int $timeoutMs,
         public string $userAgent,
+        public string $numberKey,
     ) {}
 }

@@ -69,8 +69,8 @@
     {
       "id": "bcbSgs.R5",
       "text": {
-        "pt-BR": "A resposta de sucesso é uma lista JSON de objetos `{\"data\": \"dd/MM/aaaa\", \"valor\": \"<decimal>\"}`. Cada objeto vira `{date: <ISO>, value: <valor sem alteração>}`. O valor fica como texto decimal, sem conversão para float e sem arredondamento. A lista final fica em ordem crescente de data (C-NULL-2).",
-        "en": "A success reply is a JSON list of objects `{\"data\": \"dd/MM/yyyy\", \"valor\": \"<decimal>\"}`. Each object becomes `{date: <ISO>, value: <valor unchanged>}`. The value stays a decimal string: no float conversion and no rounding. The final list is in ascending date order (C-NULL-2)."
+        "pt-BR": "A resposta de sucesso é uma lista JSON de objetos `{\"data\": \"dd/MM/aaaa\", \"valor\": \"<decimal>\"}`. Cada objeto vira `{date: <ISO>, value: <valor sem alteração>}`. O valor fica como texto decimal, sem conversão para float e sem arredondamento. `data` e `valor` são strings JSON: qualquer outro tipo é corpo fora do formato (R8). A lista final fica em ordem crescente de data (C-NULL-2).",
+        "en": "A success reply is a JSON list of objects `{\"data\": \"dd/MM/yyyy\", \"valor\": \"<decimal>\"}`. Each object becomes `{date: <ISO>, value: <valor unchanged>}`. The value stays a decimal string: no float conversion and no rounding. `data` and `valor` are JSON strings: any other type is a body outside the shape (R8). The final list is in ascending date order (C-NULL-2)."
       },
       "provenance": "consensus",
       "sources": [
@@ -84,8 +84,8 @@
     {
       "id": "bcbSgs.R6",
       "text": {
-        "pt-BR": "Uma janela sem valores volta 404 com corpo JSON `{\"erro\": {...}}` (detalhe: \"Value(s) not found\"). Essa janela não dá pontos. Se nenhuma janela der pontos, o resultado é a lista vazia (C-NULL-2).",
-        "en": "A window with no values answers 404 with a JSON body `{\"erro\": {...}}` (detail: \"Value(s) not found\"). That window gives no points. If no window gives points, the result is the empty list (C-NULL-2)."
+        "pt-BR": "Uma janela sem valores volta 404 com corpo JSON `{\"erro\": {...}}` (detalhe: \"Value(s) not found\"). Só um objeto em `erro` conta: `{\"erro\": []}` não é essa resposta, e gera `not_found` (R7). Essa janela não dá pontos. Se nenhuma janela der pontos, o resultado é a lista vazia (C-NULL-2).",
+        "en": "A window with no values answers 404 with a JSON body `{\"erro\": {...}}` (detail: \"Value(s) not found\"). Only an object in `erro` counts: `{\"erro\": []}` is not this answer, it raises `not_found` (R7). That window gives no points. If no window gives points, the result is the empty list (C-NULL-2)."
       },
       "provenance": "convention",
       "sources": [
@@ -1780,6 +1780,94 @@
       },
       "fixture": "sem-requisicao",
       "tags": []
+    },
+    {
+      "id": "bcbSgs.getSeries.0017",
+      "fn": "bcbSgs.getSeries",
+      "args": [
+        433,
+        "2024-01-01",
+        "2024-03-31"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "not_found",
+          "rule": "bcbSgs.R7"
+        }
+      },
+      "rules": [
+        "bcbSgs.R4",
+        "bcbSgs.R6",
+        "bcbSgs.R7"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbSgs.R6"
+      },
+      "fixture": "sgs-404-erro-lista",
+      "tags": [
+        "network",
+        "synthetic"
+      ]
+    },
+    {
+      "id": "bcbSgs.getSeries.0018",
+      "fn": "bcbSgs.getSeries",
+      "args": [
+        433,
+        "2024-01-01",
+        "2024-03-31"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "upstream",
+          "rule": "C-ERR-2"
+        }
+      },
+      "rules": [
+        "bcbSgs.R4",
+        "bcbSgs.R5"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "bcbSgs.R5"
+      },
+      "fixture": "sgs-200-data-lista",
+      "tags": [
+        "network",
+        "synthetic"
+      ]
+    },
+    {
+      "id": "bcbSgs.getSeries.0019",
+      "fn": "bcbSgs.getSeries",
+      "args": [
+        433,
+        "2024-01-01",
+        "2024-03-31"
+      ],
+      "options": {},
+      "expect": {
+        "error": {
+          "kind": "rate_limited",
+          "rule": "C-ERR-2"
+        }
+      },
+      "rules": [
+        "bcbSgs.R4",
+        "bcbSgs.R8"
+      ],
+      "source": {
+        "kind": "convention",
+        "rule": "C-NET-3"
+      },
+      "fixture": "sgs-429-data-ano-zero",
+      "tags": [
+        "network",
+        "synthetic"
+      ]
     }
   ]
 }

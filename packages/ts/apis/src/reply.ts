@@ -1,5 +1,11 @@
 import { BrasilInterfaceApiError } from "./errors.js";
 
+/**
+ * The key of a number's text, drawn once per process. A reply cannot write it, so an object with this key is a
+ * number the client wrote (brasilApi.R18). The key is plain ASCII: it needs no escape in the JSON text.
+ */
+export const NUMBER_KEY = `number-${globalThis.crypto.randomUUID()}`;
+
 /** The error for a reply body outside the shape the rules give (C-ERR-2, `upstream`). */
 export function mismatch(fn: string): BrasilInterfaceApiError {
   return new BrasilInterfaceApiError("upstream", fn, `${fn}: the reply has an unknown shape`, {
@@ -26,7 +32,7 @@ function numberText(value: unknown): string | undefined {
     return undefined;
   }
   const keys = Object.keys(value);
-  const text = (value as Record<string, unknown>)["\u0001"];
+  const text = (value as Record<string, unknown>)[NUMBER_KEY];
   return keys.length === 1 && typeof text === "string" ? text : undefined;
 }
 
@@ -127,5 +133,11 @@ export function listOf<T>(fn: string, body: unknown, read: (raw: Item) => T): T[
 
 /** Text order (C-NULL-2): code units, which is the order of ASCII keys and of the codes we sort. */
 export function by<T>(key: (item: T) => string): (a: T, b: T) => number {
-  return (a, b) => (key(a) < key(b) ? -1 : 1);
+  return (a, b) => {
+    const [x, y] = [key(a), key(b)];
+    if (x === y) {
+      return 0;
+    }
+    return x < y ? -1 : 1;
+  };
 }
