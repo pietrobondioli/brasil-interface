@@ -108,17 +108,21 @@ fn walk(
         ));
     }
     let day = parse(date).ok_or_else(|| invalid_input(function, "date.R2"))?;
-    // Each business day is at least one day away, so a walk that leaves the calendar is out of range.
+    let room = if step > 0 {
+        LAST_DAY - day
+    } else {
+        day - FIRST_DAY
+    };
+    if n > room {
+        return Err(out_of_range(function, rule, RANGE));
+    }
+    // Once the walk leaves the calendar it never comes back, so the end is the only check.
     let mut cur = day;
     let mut left = n;
     while left > 0 {
         cur += step;
         if calendar.business(cur) {
             left -= 1;
-        }
-        // Once the walk leaves the calendar it never comes back: `iso_date` refuses that date.
-        if !(FIRST_DAY..=LAST_DAY).contains(&cur) {
-            break;
         }
     }
     iso_date(cur).ok_or_else(|| out_of_range(function, rule, RANGE))
