@@ -23,7 +23,7 @@ defmodule BrasilInterface.NormaliseTest do
     assert {:error, _error} = canonical(String.duplicate("1", 256) <> "1")
     assert {:error, _error} = canonical(String.duplicate("\u{1F600}", 257))
 
-    assert {:ok, _} =
+    assert {:ok, _value} =
              Normalise.canonical(
                "test.fn",
                String.duplicate("1", 256),
