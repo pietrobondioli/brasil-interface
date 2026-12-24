@@ -25,28 +25,24 @@ public class BoletoTests
     [Fact]
     public void GetInfoNamesTheRulesOfANonBarcodeAndOfABadCheckDigit()
     {
-        Assert.Equal("boleto.R14", Assert.Throws<BrasilInterfaceException>(() => Boleto.GetInfo("abc")).Rule);
+        Assert.Equal("boleto.R2", Assert.Throws<BrasilInterfaceException>(() => Boleto.GetInfo("abc")).Rule);
 
         string valid = Boleto.Generate();
         string bad = valid[..4] + (valid[4] == '0' ? '1' : '0') + valid[5..];
         var e = Assert.Throws<BrasilInterfaceException>(() => Boleto.GetInfo(bad));
         Assert.Equal(ErrorKind.InvalidCheckDigit, e.Kind);
-        Assert.Equal("boleto.R14", e.Rule);
+        Assert.Equal("boleto.R4", e.Rule);
     }
 
     [Fact]
-    public void GenerateAndGetInfoRefuseNullOptionsByFunction()
+    public void GenerateAndGetInfoTreatNullOptionsAsAbsent()
     {
-        var generate = Assert.Throws<BrasilInterfaceException>(() => Boleto.Generate(null));
-        Assert.Equal(ErrorKind.InvalidArgument, generate.Kind);
-        Assert.Equal("boleto.generate", generate.Function);
-
-        var info = Assert.Throws<BrasilInterfaceException>(() => Boleto.GetInfo(Boleto.Generate(), null));
-        Assert.Equal("boleto.getInfo", info.Function);
+        Assert.NotNull(Boleto.Generate(null));
+        Assert.NotNull(Boleto.GetInfo(Boleto.Generate(), null));
     }
 
     [Fact]
-    public void AnAsOfThatIsNotAnIsoDateNamesRuleR23()
+    public void AnAsOfThatIsNotAnIsoDateNamesItsRule()
     {
         // A barcode with factor 0000 has no due date and never reads asOf, so draw until one has a due date.
         string barcode = Boleto.Generate();
@@ -57,7 +53,7 @@ public class BoletoTests
 
         var e = Assert.Throws<BrasilInterfaceException>(() => Boleto.GetInfo(barcode, new Boleto.GetInfoOptions { AsOf = "2026-02-30" }));
         Assert.Equal(ErrorKind.InvalidArgument, e.Kind);
-        Assert.Equal("boleto.R23", e.Rule);
+        Assert.Equal("C-OPT-2", e.Rule);
     }
 
     [Fact]

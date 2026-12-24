@@ -103,7 +103,7 @@ public class PilotDomainTests
         string wrongCrc = code[..^4] + (code[^4..] == "0000" ? "FFFF" : "0000");
         BrasilInterfaceException crc = Thrown(() => PixCode.GetInfo(wrongCrc));
         Assert.Equal(ErrorKind.InvalidCheckDigit, crc.Kind);
-        Assert.Equal("pixCode.R30", crc.Rule);
+        Assert.Equal("pixCode.R9", crc.Rule);
         BrasilInterfaceException nullFields = Thrown(() => PixCode.Build(null));
         Assert.Equal("pixCode.R34", nullFields.Rule);
         Assert.Equal("fields", nullFields.Field);

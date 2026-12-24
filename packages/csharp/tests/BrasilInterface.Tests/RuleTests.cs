@@ -13,7 +13,7 @@ public class RuleTests
         Assert.Equal("date.R16", Thrown(() => BrDate.GetHolidays(0)).Rule);
         Assert.Contains(BrDate.GetHolidays(1), h => h.Date == "0001-01-01");
         Assert.True(BrDate.IsHoliday("0001-01-01"));
-        Assert.Equal("date.differenceInBusinessDays", Thrown(() => BrDate.DifferenceInBusinessDays("2026-12-23", "2026-12-28", null)).Function);
+        Assert.Equal(BrDate.DifferenceInBusinessDays("2026-12-23", "2026-12-28"), BrDate.DifferenceInBusinessDays("2026-12-23", "2026-12-28", null));
         Assert.Contains(BrDate.GetHolidays(2026), h => h.Date == "2026-12-25" && h.Scope == "BR");
 
         BrasilInterfaceException hold = Thrown(() => BrDate.IsHoliday("2026-12-25", new BrDate.IsHolidayOptions { Uf = "ES" }));
@@ -22,11 +22,11 @@ public class RuleTests
     }
 
     [Fact]
-    public void BusinessDayFunctionsRefuseNullOptionsAndNameTheirRules()
+    public void BusinessDayFunctionsTreatNullOptionsAsAbsentAndNameTheirRules()
     {
-        Assert.Equal("date.isBusinessDay", Thrown(() => BrDate.IsBusinessDay("2026-12-23", null)).Function);
-        Assert.Equal("date.addBusinessDays", Thrown(() => BrDate.AddBusinessDays("2026-12-23", 1, null)).Function);
-        Assert.Equal("date.subBusinessDays", Thrown(() => BrDate.SubBusinessDays("2026-12-23", 1, null)).Function);
+        Assert.Equal(BrDate.IsBusinessDay("2026-12-23"), BrDate.IsBusinessDay("2026-12-23", null));
+        Assert.Equal(BrDate.AddBusinessDays("2026-12-23", 1), BrDate.AddBusinessDays("2026-12-23", 1, null));
+        Assert.Equal(BrDate.SubBusinessDays("2026-12-23", 1), BrDate.SubBusinessDays("2026-12-23", 1, null));
 
         Assert.Equal("date.R2", Thrown(() => BrDate.AddBusinessDays("2026-02-30", 1)).Rule);
         Assert.Equal("date.R18", Thrown(() => BrDate.AddBusinessDays("9999-12-31", 1)).Rule);

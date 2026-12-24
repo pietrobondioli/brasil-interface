@@ -343,12 +343,12 @@ public class BrasilApiTests
         BrasilInterfaceApiException error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.CnpjAsync(new string('0', 257), null, script.Http));
         Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
         Assert.Equal("cnpj", error.Field);
-        Assert.Equal("C-NORM-8", error.Rule);
+        Assert.Equal("brasilApi.R3", error.Rule);
 
         error = await Assert.ThrowsAsync<BrasilInterfaceApiException>(() => BrasilApi.RegistroBrAvailabilityAsync(new string('a', 300) + ".br", null, script.Http));
         Assert.Equal(ApiErrorKind.InvalidArgument, error.Kind);
         Assert.Equal("domain", error.Field);
-        Assert.Equal("C-NORM-8", error.Rule);
+        Assert.Equal("brasilApi.R16", error.Rule);
         Assert.Empty(script.Uris);
     }
 

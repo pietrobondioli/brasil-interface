@@ -171,8 +171,7 @@ public class IeTests
         Assert.Equal("ie.R2", Assert.Throws<BrasilInterfaceException>(() => Ie.Format("1234", "SP")).Rule);
 
     [Fact]
-    public void GenerateRefusesNullOptionsByFunction() =>
-        Assert.Equal("ie.generate", Assert.Throws<BrasilInterfaceException>(() => Ie.Generate(null)).Function);
+    public void GenerateTreatsNullOptionsAsAbsent() => Assert.False(string.IsNullOrEmpty(Ie.Generate(null)));
 
     private static readonly string[] UfsOnHold =
     [
@@ -338,7 +337,7 @@ public class VoterIdTests
         Assert.Equal("voterId.R1", Assert.Throws<BrasilInterfaceException>(() => VoterId.Parse("12345")).Rule);
         Assert.Equal("voterId.R4", Assert.Throws<BrasilInterfaceException>(() => VoterId.GetInfo("123456780000")).Rule);
         BrasilInterfaceException dv = Assert.Throws<BrasilInterfaceException>(() => VoterId.GetInfo("102345670389"));
-        Assert.Equal("voterId.R8", dv.Rule);
+        Assert.Equal("voterId.R6", dv.Rule);
         Assert.Equal("voterId.getInfo", dv.Function);
     }
 

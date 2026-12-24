@@ -7,12 +7,12 @@ namespace BrasilInterface.Tests;
 public class RgTests
 {
     [Fact]
-    public void AnUnknownUfNamesRuleR1AndGenerateNamesItsFunction()
+    public void AnUnknownUfNamesItsRuleAndGenerateNamesItsFunction()
     {
-        Assert.Equal("rg.R1", Assert.Throws<BrasilInterfaceException>(() => Rg.IsValid("12345678", "XX")).Rule);
+        Assert.Equal("C-NORM-9", Assert.Throws<BrasilInterfaceException>(() => Rg.IsValid("12345678", "XX")).Rule);
         Assert.Equal(ErrorKind.InvalidInput, Assert.Throws<BrasilInterfaceException>(() => Rg.Format("A2345678", "SP")).Kind);
-        Assert.Equal("rg.generate", Assert.Throws<BrasilInterfaceException>(() => Rg.Generate(null)).Function);
-        Assert.Equal("rg.R1", Assert.Throws<BrasilInterfaceException>(() => Rg.Parse("12345678", "XX")).Rule);
+        Assert.False(string.IsNullOrEmpty(Rg.Generate(null)));
+        Assert.Equal("C-NORM-9", Assert.Throws<BrasilInterfaceException>(() => Rg.Parse("12345678", "XX")).Rule);
     }
 
     private static readonly Rg.IsValidOptions NoCheck = new() { CheckDigit = false };

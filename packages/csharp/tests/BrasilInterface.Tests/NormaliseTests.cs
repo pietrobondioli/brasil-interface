@@ -59,7 +59,7 @@ public class NormaliseTests
     [Fact]
     public void BrokenRuleDoesNotFoldLettersOfAShapeThatIsNotUpper()
     {
-        Assert.Equal("x.R3", Normalise.BrokenRule("a", new Shape("", false, "AB", [], "x.R1")));
+        Assert.Equal("x.R3", Normalise.BrokenRule("a", new Shape("", false, "AB", [], "x.R1", new Steps("x.R2", "x.R3", "x.R4"))));
     }
 
     [Fact]
