@@ -344,4 +344,11 @@ mod tests {
             assert_eq!(retry_after(bad), None, "{bad}");
         }
     }
+
+    #[test]
+    fn a_two_digit_year_in_the_future_waits_until_then() {
+        // Year 2060 is decades away from now, so the wait is long, not 0.
+        let wait = retry_after("Sunday, 06-Nov-60 08:49:37 GMT").unwrap();
+        assert!(wait > Duration::from_secs(365 * 86_400), "{wait:?}");
+    }
 }

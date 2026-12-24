@@ -302,7 +302,11 @@ fn whole(value: &Value) -> Option<i64> {
     if float.fract().abs().total_cmp(&0.0).is_ne() {
         return None;
     }
-    let saturated = if float < 0.0 { i64::MIN } else { i64::MAX };
+    let saturated = if float.is_sign_negative() {
+        i64::MIN
+    } else {
+        i64::MAX
+    };
     Some(format!("{float:.0}").parse().unwrap_or(saturated))
 }
 

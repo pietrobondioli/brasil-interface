@@ -72,7 +72,6 @@ pub fn list() -> Vec<MunicipalityInfo> {
 /// [`ErrorKind::InvalidInput`](crate::ErrorKind::InvalidInput) when the value is not one of the 67 DDDs.
 pub fn list_by_area_code(ddd: &str) -> Result<Vec<MunicipalityInfo>, Error> {
     let wanted = bounded(ddd)
-        .filter(|d| d.len() == 2 && all_digits(d))
         .ok_or_else(|| invalid_input("municipality.listByAreaCode", "municipality.R11"))?;
     let codes: Vec<&str> = AREA_ROWS
         .iter()

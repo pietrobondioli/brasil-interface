@@ -172,6 +172,15 @@ mod tests {
     }
 
     #[test]
+    fn explain_refuses_a_bad_shape_but_reports_a_bad_check_digit() {
+        assert!(explain("abc", &mut Recorder::default()).is_err());
+        let mut recorder = Recorder::default();
+        let (_, ok) = explain("52998224726", &mut recorder).unwrap();
+        assert!(!ok);
+        assert!(!recorder.checks.is_empty());
+    }
+
+    #[test]
     fn a_cap_of_256_code_points_counts_characters_not_bytes() {
         // 256 code points, 746 bytes: the value is valid once its U+3000 spaces are trimmed (pixKey.isValid.0039).
         let value = format!("52998224725{}", "\u{3000}".repeat(245));

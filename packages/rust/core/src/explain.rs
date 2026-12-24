@@ -232,6 +232,39 @@ mod tests {
     }
 
     #[test]
+    fn a_later_sum_that_skips_the_wrong_digit_says_nothing() {
+        let term = |position| Term {
+            position: Some(position),
+            value: 0,
+            weight: 1,
+            product: 0,
+            added: 0,
+        };
+        let mut recorder = Recorder::default();
+        let wrong = Check {
+            rule: "t.R1",
+            positions: vec![5],
+            steps: vec![],
+            accepted: vec![],
+            ok: false,
+        };
+        recorder.check(|| wrong);
+        recorder.step(|| Step::Sum {
+            rule: "t.R2",
+            terms: vec![term(7)],
+            total: 0,
+        });
+        recorder.check(|| Check {
+            rule: "t.R2",
+            positions: vec![],
+            steps: vec![],
+            accepted: vec![],
+            ok: true,
+        });
+        assert!(notes(&recorder.checks[1]).is_empty());
+    }
+
+    #[test]
     fn a_rule_that_holds_or_fails_is_reported_as_it_is() {
         let mut valid = Recorder::default();
         assert!(cpf::explain("52998224725", &mut valid).unwrap().1);
